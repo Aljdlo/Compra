@@ -7,33 +7,34 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Compra">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#fbf4f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#2a0e15" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
-<link rel="manifest" href="manifest.json?v=3">
+<meta name="theme-color" content="#fdf9fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3b1620" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<link rel="manifest" href="manifest.json?v=4">
 <title>Compra</title>
 <style>
 /* ===== Paleta (misma línea que Gastos) ===== */
-:root{--bg:#fbf4f5;--card:#fff;--text:#2a0d13;--muted:#8a6a70;--line:#ecd9dd;--ac:#b03a52;--on-ac:#fff;--ac-soft:rgba(176,58,82,.12);--gold:#d9a02a;--gold-tx:#9a6a06;--gold-soft:rgba(217,160,42,.18);--red:#e5484d;--logo1:#c96a73;--logo2:#d9a02a;
---glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.8);--glass-in:rgba(255,255,255,.55);--glass-top:rgba(251,244,245,.72);--pop:rgba(255,255,255,.97);--glow1:rgba(225,95,115,.22);--sh:0 8px 28px rgba(74,15,28,.12);--hi:inset 0 1px 0 rgba(255,255,255,.9);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0e15;--card:#3a161e;--text:#faf1f2;--muted:#c9a6ab;--line:#4d232c;--ac:#f1b1b2;--on-ac:#3a0d15;--ac-soft:rgba(241,177,178,.16);--gold:#e8b84a;--gold-tx:#f0c35a;--gold-soft:rgba(232,184,74,.18);--red:#ff6369;--logo1:#f1b1b2;--logo2:#e8b84a;
---glass:rgba(255,255,255,.08);--glass-b:rgba(255,255,255,.14);--glass-in:rgba(255,255,255,.09);--glass-top:rgba(42,14,21,.72);--pop:rgba(58,20,28,.98);--glow1:rgba(200,65,85,.42);--sh:0 10px 30px rgba(0,0,0,.35);--hi:inset 0 1px 0 rgba(255,255,255,.18);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#2a0e15;--card:#3a161e;--text:#faf1f2;--muted:#c9a6ab;--line:#4d232c;--ac:#f1b1b2;--on-ac:#3a0d15;--ac-soft:rgba(241,177,178,.16);--gold:#e8b84a;--gold-tx:#f0c35a;--gold-soft:rgba(232,184,74,.18);--red:#ff6369;--logo1:#f1b1b2;--logo2:#e8b84a;
---glass:rgba(255,255,255,.08);--glass-b:rgba(255,255,255,.14);--glass-in:rgba(255,255,255,.09);--glass-top:rgba(42,14,21,.72);--pop:rgba(58,20,28,.98);--glow1:rgba(200,65,85,.42);--sh:0 10px 30px rgba(0,0,0,.35);--hi:inset 0 1px 0 rgba(255,255,255,.18);color-scheme:dark}
+:root{--bg:#fdf9fa;--card:#fff;--text:#2a0d13;--muted:#8a6a70;--line:#ecd9dd;--ac:#b03a52;--on-ac:#fff;--ac-soft:rgba(176,58,82,.12);--gold:#d9a02a;--gold-tx:#9a6a06;--gold-soft:rgba(217,160,42,.18);--red:#e5484d;--logo1:#c96a73;--logo2:#d9a02a;
+--glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.8);--glass-in:rgba(255,255,255,.55);--glass-top:rgba(253,249,250,.74);--pop:rgba(255,255,255,.97);--glow1:rgba(235,120,135,.18);--sh:0 8px 28px rgba(74,15,28,.12);--hi:inset 0 1px 0 rgba(255,255,255,.9);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#3b1620;--card:#4b1f29;--text:#faf1f2;--muted:#c9a6ab;--line:#612e39;--ac:#f1b1b2;--on-ac:#3a0d15;--ac-soft:rgba(241,177,178,.16);--gold:#e8b84a;--gold-tx:#f0c35a;--gold-soft:rgba(232,184,74,.18);--red:#ff6369;--logo1:#f1b1b2;--logo2:#e8b84a;
+--glass:rgba(255,255,255,.08);--glass-b:rgba(255,255,255,.14);--glass-in:rgba(255,255,255,.09);--glass-top:rgba(59,22,32,.74);--pop:rgba(74,28,38,.98);--glow1:rgba(215,85,105,.45);--sh:0 10px 30px rgba(0,0,0,.35);--hi:inset 0 1px 0 rgba(255,255,255,.18);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#3b1620;--card:#4b1f29;--text:#faf1f2;--muted:#c9a6ab;--line:#612e39;--ac:#f1b1b2;--on-ac:#3a0d15;--ac-soft:rgba(241,177,178,.16);--gold:#e8b84a;--gold-tx:#f0c35a;--gold-soft:rgba(232,184,74,.18);--red:#ff6369;--logo1:#f1b1b2;--logo2:#e8b84a;
+--glass:rgba(255,255,255,.08);--glass-b:rgba(255,255,255,.14);--glass-in:rgba(255,255,255,.09);--glass-top:rgba(59,22,32,.74);--pop:rgba(74,28,38,.98);--glow1:rgba(215,85,105,.45);--sh:0 10px 30px rgba(0,0,0,.35);--hi:inset 0 1px 0 rgba(255,255,255,.18);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none !important}
 html{background:var(--bg)}
 body{margin:0;background:transparent;color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;max-width:560px;margin-inline:auto;padding:0 16px calc(110px + env(safe-area-inset-bottom));min-height:100vh}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 34% at 12% 0%,var(--glow1),transparent 72%),radial-gradient(50% 30% at 98% 22%,rgba(232,184,74,.18),transparent 72%),radial-gradient(70% 38% at 25% 100%,rgba(241,177,178,.18),transparent 72%)}
 button{font:inherit;cursor:pointer;color:inherit}
-.glass,.recent-head,.dia,.modal,.tabbar,.menu{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--glass-b);box-shadow:var(--hi),var(--sh)}
+.glass,.ver-fila,.recent-head,.dia,.modal,.tabbar,.menu{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--glass-b);box-shadow:var(--hi),var(--sh)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--card);--glass-top:var(--bg);--glass-in:var(--bg);--glass-b:var(--line)}}
 
 /* ===== Cabecera ===== */
 .top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:12px;margin:0 -16px 14px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;background:var(--glass-top);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 1px 0 var(--glass-b)}
 .menu-btn{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding:0;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--hi),var(--sh)}
-.menu-btn svg{width:30px;height:30px;display:block}
+.menu-btn{overflow:hidden;padding:0 !important}
+.menu-btn img{width:100%;height:100%;display:block;object-fit:cover;transform:scale(1.12)}
 .menu-btn{background:linear-gradient(145deg,#661624,#2e0a11);border-color:rgba(255,255,255,.18);--logo1:#f1b1b2;--logo2:#efbb4c}
 .l1{stroke:var(--logo1)}.l2{stroke:var(--logo2)}.l2f{fill:var(--logo2)}
 h1{margin:0;min-width:0;line-height:1.1}
@@ -146,11 +147,22 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .modal-botones{display:flex;gap:10px;margin-top:20px}
 .modal-botones button{flex:1;padding:14px;border-radius:16px;font-size:16px;font-weight:700;border:1px solid var(--glass-b);background:var(--glass-in);color:var(--text)}
 .modal-botones .pri{background:var(--ac);border-color:var(--ac);color:var(--on-ac);box-shadow:var(--hi)}
+
+/* ===== Nube y versión ===== */
+.pie{margin:48px 0 6px;padding-top:26px;border-top:1px solid var(--line);display:grid;gap:16px}
+.nube{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto;background:none;border:0;color:var(--muted);font-size:15px;padding:6px 14px;border-radius:14px}
+.nube:active{background:var(--ac-soft)}
+.nube.mal{color:var(--red)}
+.ver-fila{display:flex;justify-content:space-between;align-items:center;width:100%;padding:18px 20px;border-radius:30px;font-size:17px;color:var(--text);text-align:left}
+.ver-num{display:flex;align-items:center;gap:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ver-num b{font-weight:400;font-size:22px;line-height:1;opacity:.7}
+.ver-big{font-size:24px;font-weight:800;margin-top:10px}
+#verCambios{margin:14px 0 0;padding-left:20px;line-height:1.45;display:grid;gap:6px}
 </style>
 </head>
 <body>
 <header class="top">
-<div class="menu-btn" aria-hidden="true"><svg viewBox="70 70 372 372" aria-hidden="true"><path class="l1" d="M372 150 A160 160 0 1 0 380 352" fill="none" stroke-width="34" stroke-linecap="round"/><g class="l2" transform="translate(-8 -12)" fill="none" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M196 236 h132 l-14 82 a14 14 0 0 1 -14 12 h-76 a14 14 0 0 1 -14 -12 z"/><path d="M226 236 a36 36 0 0 1 72 0"/></g><circle class="l2f" cx="392" cy="146" r="28"/></svg></div>
+<div class="menu-btn" aria-hidden="true"><img src="icon-192.png?v=4" alt=""></div>
 <h1><small>Compra</small><span id="titulo">Carro de la compra</span></h1>
 </header>
 <section id="vista-carro">
@@ -165,6 +177,10 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 </div>
 <div id="list"></div>
 <div class="status" id="status">Conectando…</div>
+<div class="pie">
+  <button class="nube" id="nube" type="button" aria-label="Sincronizar con la nube"><span aria-hidden="true">☁️</span><span id="nubeTxt">Conectando…</span></button>
+  <button class="ver-fila" id="verBtn" type="button"><span>Versión de Compra</span><span class="ver-num"><span id="verNum"></span><b>›</b></span></button>
+</div>
 </section>
 
 <section id="vista-semana" hidden>
@@ -204,6 +220,16 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
   </div>
 </section>
 
+<div class="modal-bg" id="verModal" hidden>
+  <div class="modal">
+    <h3>Versión de Compra</h3>
+    <div class="ver-big" id="verBig"></div>
+    <div class="sub" id="verFecha"></div>
+    <ul id="verCambios"></ul>
+    <div class="modal-botones"><button class="pri" id="verCerrar">Cerrar</button></div>
+  </div>
+</div>
+
 <div class="modal-bg" id="edModal" hidden>
   <div class="modal">
     <h3 id="edTitulo">Editar</h3>
@@ -226,7 +252,8 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, getDoc }
+import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, getDoc,
+  getDocsFromServer, waitForPendingWrites, disableNetwork, enableNetwork }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -447,7 +474,7 @@ function marcar(it) {
 }
 
 function save(fn) {
-  fn().catch(() => { $("status").textContent = "No se pudo guardar. Inténtalo de nuevo."; });
+  fn().catch(() => { $("status").textContent = "No se pudo guardar. Inténtalo de nuevo."; pintarNube("Error al sincronizar", false); });
 }
 
 function editarProducto(it) {
@@ -825,6 +852,64 @@ onSnapshot(col,
   (snap) => { items = snap.docs.map((d) => ({ ...d.data(), id: d.id })); render(); },
   () => { $("status").textContent = "Error de conexión. Revisa las reglas de Firestore."; }
 );
+
+// ---------- Versión de la app ----------
+// Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
+const VER = { a: "26", m: "12", n: 1, f: "14 dic 2026", c: [
+  "Nuevo diseño en tonos granate, rosa y dorado, con modo claro y oscuro.",
+  "Nuevo icono de la app.",
+  "Barra inferior para cambiar entre Lista, Semana y Platos; se quita el menú lateral.",
+  "La parte de arriba del iPhone se integra con la cabecera.",
+  "Indicador de la nube al final de la lista: púlsalo para sincronizar de nuevo."
+] };
+const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
+$("verNum").textContent = verS();
+$("verBtn").onclick = () => {
+  $("verBig").textContent = "Compra " + verS();
+  $("verFecha").textContent = "Fecha de actualización: " + VER.f;
+  const ul = $("verCambios"); ul.innerHTML = "";
+  VER.c.forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+  $("verModal").hidden = false;
+};
+$("verCerrar").onclick = () => { $("verModal").hidden = true; };
+$("verModal").onclick = (e) => { if (e.target === $("verModal")) $("verModal").hidden = true; };
+
+// ---------- Estado de la nube ----------
+let servidorVisto = false;
+let sincronizando = false;
+function pintarNube(texto, ok) {
+  $("nubeTxt").textContent = texto;
+  $("nube").classList.toggle("mal", ok === false);
+}
+onSnapshot(col, { includeMetadataChanges: true },
+  (s) => {
+    if (sincronizando) return;
+    if (s.metadata.hasPendingWrites) pintarNube("Sincronizando…", null);
+    else if (!s.metadata.fromCache) { servidorVisto = true; pintarNube("Guardado en la nube", true); }
+    else if (servidorVisto || navigator.onLine === false) pintarNube("Sin conexión con la nube", false);
+  },
+  () => pintarNube("Error al sincronizar", false)
+);
+setTimeout(() => { if (!servidorVisto) pintarNube("Sin conexión con la nube", false); }, 10000);
+window.addEventListener("offline", () => pintarNube("Sin conexión con la nube", false));
+window.addEventListener("online", () => sincronizar());
+
+function conLimite(p, ms) { return Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("tiempo")), ms))]); }
+async function sincronizar() {
+  if (sincronizando) return;
+  sincronizando = true;
+  pintarNube("Sincronizando…", null);
+  try {
+    await disableNetwork(db); await enableNetwork(db);
+    await conLimite(waitForPendingWrites(db), 10000);
+    await conLimite(getDocsFromServer(col), 10000);
+    servidorVisto = true; pintarNube("Guardado en la nube", true);
+  } catch (e) {
+    pintarNube("Sin conexión con la nube", false);
+  }
+  sincronizando = false;
+}
+$("nube").onclick = sincronizar;
 </script>
 </body>
 </html>
