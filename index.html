@@ -75,6 +75,20 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .status:empty{display:none}
 .hint{color:var(--muted);font-size:14px;padding:12px 6px}
 
+/* Cuadros */
+.rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.item.cuadro{flex-direction:column;align-items:center;gap:2px;margin:0;padding:10px 6px 6px;border-radius:20px;min-height:136px;text-align:center}
+.cuadro .check{position:absolute;top:7px;left:7px;width:24px;height:24px}
+.cuadro .del{position:absolute;top:3px;right:3px;width:28px;height:28px;font-size:14px}
+.cuadro .cuerpo{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:16px 2px 2px;color:var(--text);min-width:0}
+.cuadro .dibujo{font-size:38px;line-height:1.1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.cuadro .cnombre{font-size:14px;font-weight:600;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cuadro .qty{font-size:12px;margin:0;padding:1px 7px}
+.cuadro .store-btn{padding:2px 6px;min-height:26px;justify-content:center}
+.cuadro .store-btn svg{height:20px}
+.cuadro .menu{right:auto;left:50%;transform:translateX(-50%)}
+.rejilla .cuadro:nth-child(3n+1) .menu{left:0;transform:none}
+.rejilla .cuadro:nth-child(3n) .menu{left:auto;right:0;transform:none}
 /* Supermercado */
 .store-btn{background:none;border:0;padding:2px;color:var(--muted);display:flex;align-items:center;flex:none}
 .store-btn svg{height:24px;width:auto;display:block;border-radius:6px}
@@ -318,6 +332,59 @@ function adivinarCategoria(nombre) {
 }
 
 
+// ---------- Dibujo de cada producto ----------
+// Se mira en orden: la primera palabra que coincide gana. Si ninguna coincide, se usa el de la categoría.
+const DIBUJOS = [
+  ["🪥", ["pasta de dientes","cepillo de dientes","dentifrico"]],
+  ["🧻", ["papel higienico","papel de cocina","papel cocina","servilleta","panuelo"]],
+  ["🍟", ["patatas (fritas|chips)","patatas de bolsa"]], ["🍿", ["palomitas","snack","ganchitos","aperitivo"]],
+  ["🥫", ["tomate (frito|triturado)","salsa de tomate","en lata","lata de","conserva","caldo","escabeche","ketchup","mayonesa","mostaza","salsa"]],
+  ["🍞", ["pan de molde","pan rallado","pan bimbo","pan de "]], ["🥖", ["baguette","barra de pan","barra\\b","chapata"]], ["🥐", ["croissant","cruasan"]],
+  ["🍦", ["helado"]], ["🍕", ["pizza"]], ["🍤", ["croqueta","empanadilla","nugget","san jacobo","varitas","palitos de merluza","calamares a la romana","gamba","langostino","marisco"]],
+  ["🧊", ["hielo","congelad"]],
+  ["🍌", ["platano","banana"]], ["🍎", ["manzana"]], ["🍐", ["pera\\b","peras\\b"]], ["🍊", ["naranja","mandarina","clementina"]],
+  ["🍋", ["limon","lima\\b"]], ["🍓", ["fresa","freson","frambuesa"]], ["🍇", ["uva"]], ["🍈", ["melon\\b"]], ["🍉", ["sandia"]],
+  ["🍑", ["melocoton","nectarina","paraguayo","albaricoque"]], ["🍒", ["cereza"]], ["🥝", ["kiwi"]], ["🍍", ["pina\\b"]],
+  ["🥭", ["mango"]], ["🥑", ["aguacate"]], ["🥥", ["coco\\b"]], ["🫐", ["arandano"]], ["🍅", ["tomate"]],
+  ["🥔", ["patata"]], ["🥕", ["zanahoria"]], ["🌽", ["maiz"]], ["🫑", ["pimient(o|os)\\b"]], ["🌶️", ["guindilla","chile\\b","jalapeno"]],
+  ["🥒", ["pepino","pepinillo","calabacin"]], ["🎃", ["calabaza"]], ["🍆", ["berenjena"]],
+  ["🥬", ["lechuga","ensalada","canonigo","rucula","espinaca","acelga","col\\b","repollo","puerro","apio"]], ["🥦", ["brocoli","coliflor"]],
+  ["🧄", ["ajo\\b","ajos\\b"]], ["🧅", ["cebolla","cebolleta","chalota"]], ["🍄", ["champinon","seta"]], ["🫚", ["jengibre"]],
+  ["🫛", ["guisante","judias? verdes?","habas?\\b"]], ["🫘", ["alubia","garbanzo","lenteja","legumbre","judion"]],
+  ["🥜", ["cacahuete","frutos secos","almendra","nuez","nueces","pipas","pistacho","anacardo"]], ["🌰", ["castana"]],
+  ["🌯", ["fajita","burrito","wrap","tortillas? de (trigo|maiz)"]], ["🥚", ["huevo"]],
+  ["🍔", ["hamburguesa"]], ["🌭", ["salchicha","frankfurt"]], ["🥓", ["bacon","beicon","panceta"]],
+  ["🍖", ["jamon","york","fiambre","chorizo","salchichon","mortadela","pavo","longaniza","morcilla","sobrasada","fuet"]],
+  ["🍗", ["pollo","pechuga","muslo","contramuslo","alitas"]],
+  ["🥩", ["ternera","carne","filete","entrecot","chuleta","solomillo","cerdo","cordero","costilla","picada","albondiga","secreto","presa\\b","lomo","conejo"]],
+  ["🦑", ["calamar","chipiron","sepia","pulpo"]], ["🦪", ["mejillon","almeja","berberecho","ostra"]], ["🦀", ["cangrejo","surimi"]],
+  ["🐟", ["atun","sardina","anchoa","boqueron","salmon","merluza","bacalao","lubina","dorada","pescado","caballa","rape","emperador","trucha"]],
+  ["🧀", ["queso","tranchete","edam","mozzarella","parmesano"]], ["🧈", ["mantequilla","margarina"]],
+  ["🍮", ["natilla","flan","cuajada","pudin"]], ["🥛", ["leche","yogur","kefir","actimel","batido","nata\\b"]],
+  ["🍝", ["espagueti","macarron","pasta\\b","fideo","tallarin","lasana","canelon","tortellini","ravioli","noodle"]],
+  ["🍚", ["arroz"]], ["🍪", ["galleta"]], ["🍫", ["chocolate","cacao","colacao","nesquik","bombon"]], ["🥣", ["cereal","muesli","avena","copos"]],
+  ["🧁", ["magdalena","bizcocho","donut","palmera","napolitana","ensaimada","bollo","bolleria","tarta"]],
+  ["🍯", ["miel\\b","mermelada","confitura","nutella"]], ["🫒", ["aceite","aceituna"]], ["🧂", ["sal\\b","azucar","pimienta","especia","oregano","comino","pimenton","canela","harina","levadura"]],
+  ["☕", ["cafe"]], ["🍵", ["\\bte\\b","infusion","manzanilla","poleo"]],
+  ["🍺", ["cerveza"]], ["🍷", ["vino","tinto","cava\\b","sidra","vermut"]], ["🥃", ["ginebra","ron\\b","whisky","vodka","licor"]],
+  ["🧃", ["zumo","mosto"]], ["🥤", ["refresco","coca ?cola","fanta","pepsi","sprite","nestea","aquarius","tonica","gaseosa","kas\\b","limonada","isotonic","red bull","bebida"]],
+  ["💧", ["agua(s)?\\b"]],
+  ["🧴", ["detergente","suavizante","lejia","friegasuelos","fregasuelos","lavavajillas","limpia","sanitol","jabon","gel\\b","gel de","champu","acondicionador","desodorante","colonia","crema"]],
+  ["🧽", ["estropajo","bayeta","esponja"]], ["🗑️", ["basura"]], ["🧻", ["toallita"]], ["🩹", ["tirita","compresa","tampon","algodon"]],
+];
+const DIBUJO_CAT = { "Frutas y verduras": "🥗", "Carne y pescado": "🍖", "Lácteos y huevos": "🥛", "Pan y pasta": "🍞", "Despensa": "🥫", "Congelados": "🧊", "Bebidas": "🥤", "Limpieza e higiene": "🧼", "Otros": "🛒" };
+const cacheDibujo = {};
+function dibujoDe(nombre, cat) {
+  const t = normalizar(nombre || "");
+  if (cacheDibujo[t]) return cacheDibujo[t];
+  let r = DIBUJO_CAT[cat] || "🛒";
+  fuera: for (const [e, palabras] of DIBUJOS) {
+    for (const p of palabras) { if (new RegExp("(^|[^a-z])" + p).test(t)) { r = e; break fuera; } }
+  }
+  return (cacheDibujo[t] = r);
+}
+
+
 // ---------- Cantidades ----------
 const UNIDADES = ["ud", "g", "kg"];
 
@@ -433,22 +500,28 @@ function render() {
     if (!group.length) return;
     any = true;
     const h = document.createElement("h2"); h.textContent = c; box.appendChild(h);
+    const rejilla = document.createElement("div"); rejilla.className = "rejilla"; box.appendChild(rejilla);
     group.sort((a, b) => (a.t || 0) - (b.t || 0));
     group.forEach((it) => {
-      const d = document.createElement("div"); d.className = "item";
+      const d = document.createElement("div"); d.className = "item cuadro";
       const ck = document.createElement("button"); ck.className = "check";
       ck.setAttribute("aria-label", "Marcar como comprado");
       ck.onclick = () => marcar(it);
-      const n = crearNombre(it); n.classList.add("edit"); n.onclick = () => editarProducto(it);
       const x = document.createElement("button"); x.className = "del"; x.textContent = "✕"; x.setAttribute("aria-label", "Borrar");
       x.onclick = () => save(() => deleteDoc(doc(db, "compra", it.id)));
+      const cuerpo = document.createElement("button"); cuerpo.className = "cuerpo"; cuerpo.setAttribute("aria-label", "Editar " + it.name);
+      cuerpo.onclick = () => editarProducto(it);
+      const ic = document.createElement("span"); ic.className = "dibujo"; ic.textContent = dibujoDe(it.name, it.cat);
+      const n = document.createElement("span"); n.className = "cnombre"; n.textContent = it.name;
+      cuerpo.append(ic, n);
+      if (it.qty) { const q = document.createElement("span"); q.className = "qty"; q.textContent = formatoCant(it.qty, it.unit); cuerpo.appendChild(q); }
       const sb = document.createElement("button"); sb.className = "store-btn";
       sb.setAttribute("aria-label", "Elegir supermercado");
       sb.innerHTML = it.store && LOGOS[it.store] ? LOGOS[it.store] : STORE_ICON;
       sb.onclick = (e) => { e.stopPropagation(); openMenu = openMenu === it.id ? null : it.id; render(); };
-      d.append(ck, n, sb, x);
+      d.append(ck, x, cuerpo, sb);
       if (openMenu === it.id) d.appendChild(crearMenu(it));
-      box.appendChild(d);
+      rejilla.appendChild(d);
     });
   });
   $("status").textContent = any ? "" : "La lista está vacía. ¡Añade algo arriba!";
@@ -870,8 +943,9 @@ onSnapshot(col,
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 4, f: "14 dic 2026", c: [
-  "\"Comprado recientemente\" lleva una pequeña flecha que indica si está desplegado o recogido."
+const VER = { a: "26", m: "12", n: 6, f: "15 dic 2026", c: [
+  "Celeste se actualiza sola al abrirla, sin tener que borrar y volver a crear el acceso directo.",
+  "Si no hay conexión, se abre igualmente con la última versión guardada."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
@@ -934,6 +1008,9 @@ async function sincronizar() {
   sincronizando = false;
 }
 $("nube").onclick = sincronizar;
+</script>
+<script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
 </script>
 </body>
 </html>
