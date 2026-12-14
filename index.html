@@ -31,16 +31,16 @@ button{font:inherit;cursor:pointer;color:inherit}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--card);--glass-top:var(--bg);--glass-in:var(--bg);--glass-b:var(--line)}}
 
 /* ===== Cabecera ===== */
-.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:12px;margin:0 -16px 14px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;background:var(--glass-top);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 1px 0 var(--glass-b)}
-.menu-btn{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding:0;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--hi),var(--sh)}
+.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:12px;margin:0 -16px 14px;padding:calc(22px + env(safe-area-inset-top)) 16px 10px;background:var(--glass-top);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 1px 0 var(--glass-b)}
+.menu-btn{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;padding:0;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--hi),var(--sh)}
 .menu-btn{overflow:hidden;padding:0 !important}
 .menu-btn img{width:100%;height:100%;display:block;object-fit:cover;transform:scale(1.12)}
 .menu-btn{background:linear-gradient(145deg,#661624,#2e0a11);border-color:rgba(255,255,255,.18);--logo1:#f1b1b2;--logo2:#efbb4c}
 .l1{stroke:var(--logo1)}.l2{stroke:var(--logo2)}.l2f{fill:var(--logo2)}
 h1{margin:0;min-width:0;line-height:1.1}
 .top .menu-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.25)}
-h1 small{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-#titulo{display:block;font-size:clamp(21px,6.2vw,26px);font-weight:800;letter-spacing:-.01em;color:var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1 small{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:1.2}
+#titulo{display:block;font-size:18px;font-weight:700;line-height:1.2;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ===== Añadir ===== */
 .add{display:flex;gap:10px;margin-bottom:10px}
@@ -148,6 +148,10 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .modal-botones button{flex:1;padding:14px;border-radius:16px;font-size:16px;font-weight:700;border:1px solid var(--glass-b);background:var(--glass-in);color:var(--text)}
 .modal-botones .pri{background:var(--ac);border-color:var(--ac);color:var(--on-ac);box-shadow:var(--hi)}
 
+/* ===== Saludo ===== */
+.saludo{text-align:center;padding:22px 16px;border-radius:28px;margin-bottom:14px}
+.saludo .fecha-hoy{font-size:13px;color:var(--muted);margin-bottom:4px}
+.saludo .hola{font-size:clamp(24px,8vw,32px);line-height:1.1;font-weight:800;letter-spacing:.02em;color:var(--ac)}
 /* ===== Nube y versión ===== */
 .pie{margin:48px 0 6px;padding-top:26px;border-top:1px solid var(--line);display:grid;gap:16px}
 .nube{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto;background:none;border:0;color:var(--muted);font-size:15px;padding:6px 14px;border-radius:14px}
@@ -166,6 +170,10 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 <h1><small>Compra</small><span id="titulo">Carro de la compra</span></h1>
 </header>
 <section id="vista-carro">
+<div class="saludo glass">
+  <div class="fecha-hoy" id="fechaHoy"></div>
+  <div class="hola" id="hola"></div>
+</div>
 <div class="add">
   <input type="text" id="txt" placeholder="Añadir producto…" autocomplete="off" enterkeyhint="done">
   <button class="btn" id="addBtn" aria-label="Añadir">+</button>
@@ -855,12 +863,10 @@ onSnapshot(col,
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 1, f: "14 dic 2026", c: [
-  "Nuevo diseño en tonos granate, rosa y dorado, con modo claro y oscuro.",
-  "Nuevo icono de la app.",
-  "Barra inferior para cambiar entre Lista, Semana y Platos; se quita el menú lateral.",
-  "La parte de arriba del iPhone se integra con la cabecera.",
-  "Indicador de la nube al final de la lista: púlsalo para sincronizar de nuevo."
+const VER = { a: "26", m: "12", n: 2, f: "14 dic 2026", c: [
+  "La cabecera tiene las mismas proporciones que Cayetana: logo y título más pequeños y más aire bajo la hora.",
+  "Nuevo bloque en la Lista con la fecha de hoy y un saludo de buenos días, buenas tardes o buenas noches.",
+  "Fondo más claro y nuevo icono de la app."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
@@ -873,6 +879,19 @@ $("verBtn").onclick = () => {
 };
 $("verCerrar").onclick = () => { $("verModal").hidden = true; };
 $("verModal").onclick = (e) => { if (e.target === $("verModal")) $("verModal").hidden = true; };
+
+// ---------- Saludo con la fecha ----------
+function pintarSaludo() {
+  const h = new Date();
+  let f = h.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  f = f.charAt(0).toUpperCase() + f.slice(1);
+  $("fechaHoy").textContent = f;
+  const hr = h.getHours();
+  $("hola").textContent = hr >= 6 && hr < 14 ? "Buenos días" : hr >= 14 && hr < 21 ? "Buenas tardes" : "Buenas noches";
+}
+pintarSaludo();
+setInterval(pintarSaludo, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pintarSaludo(); });
 
 // ---------- Estado de la nube ----------
 let servidorVisto = false;
