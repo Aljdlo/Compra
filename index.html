@@ -89,6 +89,8 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 /* Recientes */
 .recent{margin:4px 0 10px}
 .recent-head{display:block;background:none;border:0;padding:8px 6px;font-size:15px;font-weight:600;color:var(--muted);text-align:left}
+.recent-head::after{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:10px;vertical-align:1px;transition:transform .2s}
+.recent-head.open::after{transform:rotate(45deg);vertical-align:3px}
 .recent .item{margin:8px 0 0;background:var(--glass-in)}
 .recent .name{color:var(--muted)}
 .back{background:var(--ac-soft);border:0;color:var(--ac);border-radius:50%;width:32px;height:32px;font-size:20px;font-weight:600;line-height:1;flex:none;padding:0 0 2px}
@@ -456,6 +458,8 @@ function render() {
 function renderRecientes() {
   const hechos = items.filter((i) => i.done).sort((a, b) => fechaUso(b) - fechaUso(a)).slice(0, MAX_RECIENTES);
   $("recentHead").textContent = "Comprado recientemente";
+  $("recentHead").classList.toggle("open", recentOpen);
+  $("recentHead").setAttribute("aria-expanded", recentOpen ? "true" : "false");
   const rl = $("recentList"); rl.innerHTML = ""; rl.hidden = !recentOpen;
   if (!recentOpen) return;
   if (!hechos.length) {
@@ -866,11 +870,8 @@ onSnapshot(col,
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 3, f: "14 dic 2026", c: [
-  "La app pasa a llamarse Celeste.",
-  "La cabecera muestra solo el nombre de la pestaña.",
-  "\"Recientes\" pasa a ser \"Comprado recientemente\", solo como texto, y guarda los 10 últimos productos.",
-  "En Semana, el sábado y el domingo se distinguen del resto y todos los días son más compactos."
+const VER = { a: "26", m: "12", n: 4, f: "14 dic 2026", c: [
+  "\"Comprado recientemente\" lleva una pequeña flecha que indica si está desplegado o recogido."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
