@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Compra">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#5a1322" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f8eef0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c080c" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -16,11 +16,11 @@
 <style>
 /* ===== Paleta (misma línea que Gastos) ===== */
 :root{--bg:#f8eef0;--card:#fff;--text:#2a0d13;--muted:#7d5f65;--line:#ecd9dd;--ac:#7d1f30;--on-ac:#fff;--ac-soft:rgba(125,31,48,.12);--gold:#d9a02a;--gold-tx:#9a6a06;--gold-soft:rgba(217,160,42,.18);--red:#e5484d;--logo1:#c96a73;--logo2:#d9a02a;
---glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.8);--glass-in:rgba(255,255,255,.55);--glass-top:rgba(248,238,240,.72);--pop:rgba(255,255,255,.97);--head:#5a1322;--sh:0 8px 28px rgba(74,15,28,.12);--hi:inset 0 1px 0 rgba(255,255,255,.9);color-scheme:light}
+--glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.8);--glass-in:rgba(255,255,255,.55);--glass-top:rgba(248,238,240,.72);--pop:rgba(255,255,255,.97);--sh:0 8px 28px rgba(74,15,28,.12);--hi:inset 0 1px 0 rgba(255,255,255,.9);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#170609;--card:#2a0f15;--text:#faf1f2;--muted:#b8959a;--line:#3d1a21;--ac:#f1b1b2;--on-ac:#3a0d15;--ac-soft:rgba(241,177,178,.16);--gold:#e8b84a;--gold-tx:#f0c35a;--gold-soft:rgba(232,184,74,.18);--red:#ff6369;--logo1:#f1b1b2;--logo2:#e8b84a;
---glass:rgba(255,255,255,.065);--glass-b:rgba(255,255,255,.14);--glass-in:rgba(255,255,255,.07);--glass-top:rgba(23,6,9,.72);--pop:rgba(40,12,18,.98);--head:#1c080c;--sh:0 10px 30px rgba(0,0,0,.35);--hi:inset 0 1px 0 rgba(255,255,255,.18);color-scheme:dark}}
+--glass:rgba(255,255,255,.065);--glass-b:rgba(255,255,255,.14);--glass-in:rgba(255,255,255,.07);--glass-top:rgba(23,6,9,.72);--pop:rgba(40,12,18,.98);--sh:0 10px 30px rgba(0,0,0,.35);--hi:inset 0 1px 0 rgba(255,255,255,.18);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#170609;--card:#2a0f15;--text:#faf1f2;--muted:#b8959a;--line:#3d1a21;--ac:#f1b1b2;--on-ac:#3a0d15;--ac-soft:rgba(241,177,178,.16);--gold:#e8b84a;--gold-tx:#f0c35a;--gold-soft:rgba(232,184,74,.18);--red:#ff6369;--logo1:#f1b1b2;--logo2:#e8b84a;
---glass:rgba(255,255,255,.065);--glass-b:rgba(255,255,255,.14);--glass-in:rgba(255,255,255,.07);--glass-top:rgba(23,6,9,.72);--pop:rgba(40,12,18,.98);--head:#1c080c;--sh:0 10px 30px rgba(0,0,0,.35);--hi:inset 0 1px 0 rgba(255,255,255,.18);color-scheme:dark}
+--glass:rgba(255,255,255,.065);--glass-b:rgba(255,255,255,.14);--glass-in:rgba(255,255,255,.07);--glass-top:rgba(23,6,9,.72);--pop:rgba(40,12,18,.98);--sh:0 10px 30px rgba(0,0,0,.35);--hi:inset 0 1px 0 rgba(255,255,255,.18);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none !important}
 html{background:var(--bg)}
@@ -31,15 +31,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--card);--glass-top:var(--bg);--glass-in:var(--bg);--glass-b:var(--line)}}
 
 /* ===== Cabecera ===== */
-.top{position:sticky;top:0;z-index:15;background:var(--head) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:0 6px 18px rgba(40,6,12,.18) !important;display:flex;align-items:center;gap:12px;margin:0 -16px 14px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;background:var(--glass-top);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 1px 0 var(--glass-b)}
+.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:12px;margin:0 -16px 14px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;background:var(--glass-top);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 1px 0 var(--glass-b)}
 .menu-btn{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding:0;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--hi),var(--sh)}
 .menu-btn svg{width:30px;height:30px;display:block}
 .menu-btn{background:linear-gradient(145deg,#661624,#2e0a11);border-color:rgba(255,255,255,.18);--logo1:#f1b1b2;--logo2:#efbb4c}
 .l1{stroke:var(--logo1)}.l2{stroke:var(--logo2)}.l2f{fill:var(--logo2)}
 h1{margin:0;min-width:0;line-height:1.1}
-.top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--head)}
-.top h1 small{color:rgba(241,177,178,.75) !important}
-.top #titulo{color:#f8d3d4 !important}
 .top .menu-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.25)}
 h1 small{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 #titulo{display:block;font-size:clamp(21px,6.2vw,26px);font-weight:800;letter-spacing:-.01em;color:var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
