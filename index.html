@@ -76,7 +76,7 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .hint{color:var(--muted);font-size:14px;padding:12px 6px}
 
 /* Cuadros */
-.rejilla{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .item.cuadro{flex-direction:column;align-items:center;gap:0;margin:0;padding:6px 4px 7px;border-radius:20px;text-align:center}
 .cuadro .check{position:absolute;top:7px;left:7px;width:24px;height:24px;z-index:1}
 .cuadro .del{position:absolute;top:3px;right:3px;width:28px;height:28px;font-size:14px;z-index:1}
@@ -105,11 +105,20 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .menu-opt.none{color:var(--red);font-size:14px;font-weight:600}
 
 /* Recientes */
-.recent{margin:4px 0 10px}
-.recent-head{display:block;background:none;border:0;padding:8px 6px;font-size:15px;font-weight:600;color:var(--muted);text-align:left}
-.recent-head::after{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:10px;vertical-align:1px;transition:transform .2s}
+.recent{margin:6px 0 4px}
+.fila-cant{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.fila-cant .cant-fila{margin:0;flex:none}
+.fila-cant .cant input[type=text]{width:96px}
+.fila-cant .seg button{padding:8px 11px}
+.recent-head{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;background:none;border:0;padding:6px 2px;font-size:13px;font-weight:600;line-height:1.2;color:var(--muted);text-align:right}
+@media (max-width:370px){.fila-cant .cant input[type=text]{width:74px;padding:10px}.fila-cant .seg button{padding:8px 8px}.recent-head{font-size:12px}}
+.recent-head::after{content:"";flex:none;display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:7px;vertical-align:1px;transition:transform .2s}
 .recent-head.open::after{transform:rotate(45deg);vertical-align:3px}
-.recent .item{margin:8px 0 0;background:var(--glass-in)}
+.recent .item{margin:5px 0 0;padding:5px 8px 5px 12px;gap:8px;border-radius:14px;background:var(--glass-in)}
+.recent .item .name{font-size:14px}
+.recent .back{width:26px;height:26px;font-size:17px}
+.recent .del{width:26px;height:26px;font-size:14px}
+.recent .logo svg{height:16px}
 .recent .name{color:var(--muted)}
 .back{background:var(--ac-soft);border:0;color:var(--ac);border-radius:50%;width:32px;height:32px;font-size:20px;font-weight:600;line-height:1;flex:none;padding:0 0 2px}
 
@@ -201,9 +210,11 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
   <input type="text" id="txt" placeholder="Añadir producto…" autocomplete="off" enterkeyhint="done">
   <button class="btn" id="addBtn" aria-label="Añadir">+</button>
 </div>
-<div class="cant-fila" id="cantCarroBox"></div>
-<div class="recent">
+<div class="fila-cant">
+  <div class="cant-fila" id="cantCarroBox"></div>
   <button class="recent-head" id="recentHead"></button>
+</div>
+<div class="recent">
   <div id="recentList" hidden></div>
 </div>
 <div id="list"></div>
@@ -309,7 +320,7 @@ const $ = (i) => document.getElementById(i);
 let items = [];
 let recentOpen = false;
 try { recentOpen = localStorage.getItem("recentOpen") === "1"; } catch (e) {}
-const MAX_RECIENTES = 10;
+const MAX_RECIENTES = 6;
 
 // Reglas para adivinar la sección. Se mira en orden: la primera que coincide gana.
 const REGLAS = [
@@ -531,12 +542,12 @@ function render() {
   const box = $("list"); box.innerHTML = "";
   const pendientes = items.filter((i) => !i.done);
   let any = false;
-  // Un solo bloque de cuadros, ordenado por categorías, para que las filas queden completas
-  const rejilla = document.createElement("div"); rejilla.className = "rejilla"; box.appendChild(rejilla);
   CATS.forEach((c) => {
     const group = pendientes.filter((i) => (CATS.includes(i.cat) ? i.cat : "Otros") === c);
     if (!group.length) return;
     any = true;
+    const h = document.createElement("h2"); h.textContent = c; box.appendChild(h);
+    const rejilla = document.createElement("div"); rejilla.className = "rejilla"; box.appendChild(rejilla);
     group.sort((a, b) => (a.t || 0) - (b.t || 0));
     group.forEach((it) => {
       const d = document.createElement("div"); d.className = "item cuadro";
@@ -552,8 +563,6 @@ function render() {
       const n = document.createElement("span"); n.className = "cnombre"; n.textContent = it.name;
       cuerpo.append(ic, n);
       if (it.qty) { const q = document.createElement("span"); q.className = "qty"; q.textContent = formatoCant(it.qty, it.unit); cuerpo.appendChild(q); }
-      const cat = document.createElement("span"); cat.className = "ccat"; cat.textContent = CAT_CORTA[c] || c;
-      cuerpo.appendChild(cat);
       d.append(ck, x, cuerpo);
       if (it.store && LOGOS[it.store]) { const l = document.createElement("span"); l.className = "csuper"; l.innerHTML = LOGOS[it.store]; d.appendChild(l); }
       rejilla.appendChild(d);
@@ -978,10 +987,9 @@ onSnapshot(col,
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 8, f: "15 dic 2026", c: [
-  "El supermercado se elige al pulsar el producto, en la misma ventana donde se edita.",
-  "Cuadros más compactos y dibujos más grandes.",
-  "Las filas se llenan siempre: los productos siguen el orden de categorías sin dejar huecos, y cada cuadro indica su categoría."
+const VER = { a: "26", m: "12", n: 9, f: "15 dic 2026", c: [
+  "\"Comprado recientemente\" pasa a la fila de la cantidad, y al desplegarlo la lista es más pequeña y guarda los 6 últimos.",
+  "Las familias vuelven a ir como título encima de sus productos, fuera de los cuadros."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
