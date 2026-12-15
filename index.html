@@ -76,20 +76,23 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .hint{color:var(--muted);font-size:14px;padding:12px 6px}
 
 /* Cuadros */
-.rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.item.cuadro{flex-direction:column;align-items:center;gap:2px;margin:0;padding:10px 6px 6px;border-radius:20px;min-height:136px;text-align:center}
-.cuadro .check{position:absolute;top:7px;left:7px;width:24px;height:24px}
-.cuadro .del{position:absolute;top:3px;right:3px;width:28px;height:28px;font-size:14px}
-.cuadro .cuerpo{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:16px 2px 2px;color:var(--text);min-width:0}
-.cuadro .dibujo{font-size:38px;line-height:1.1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
-.cuadro .dibujo svg{width:44px;height:44px;display:block}
+.rejilla{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.item.cuadro{flex-direction:column;align-items:center;gap:0;margin:0;padding:6px 4px 7px;border-radius:20px;text-align:center}
+.cuadro .check{position:absolute;top:7px;left:7px;width:24px;height:24px;z-index:1}
+.cuadro .del{position:absolute;top:3px;right:3px;width:28px;height:28px;font-size:14px;z-index:1}
+.cuadro .cuerpo{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:12px 2px 0;color:var(--text);min-width:0}
+.cuadro .dibujo{font-size:50px;line-height:1.05;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.cuadro .dibujo svg{width:56px;height:56px;display:block}
 .cuadro .cnombre{font-size:14px;font-weight:600;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cuadro .qty{font-size:12px;margin:0;padding:1px 7px}
-.cuadro .store-btn{padding:2px 6px;min-height:26px;justify-content:center}
-.cuadro .store-btn svg{height:20px}
-.cuadro .menu{right:auto;left:50%;transform:translateX(-50%)}
-.rejilla .cuadro:nth-child(3n+1) .menu{left:0;transform:none}
-.rejilla .cuadro:nth-child(3n) .menu{left:auto;right:0;transform:none}
+.cuadro .ccat{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+.cuadro .csuper{position:absolute;top:9px;right:32px;display:flex}
+.cuadro .csuper svg{height:16px;width:auto;border-radius:4px}
+.supers{display:flex;flex-wrap:wrap;gap:8px}
+.super-opt{display:flex;align-items:center;justify-content:center;min-width:58px;height:46px;padding:6px 10px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg)}
+.super-opt svg{height:30px;width:auto;border-radius:6px}
+.super-opt.on{border-color:var(--ac);background:var(--ac-soft)}
+.super-opt.ninguno{font-size:14px;font-weight:600;color:var(--muted)}
 /* Supermercado */
 .store-btn{background:none;border:0;padding:2px;color:var(--muted);display:flex;align-items:center;flex:none}
 .store-btn svg{height:24px;width:auto;display:block;border-radius:6px}
@@ -265,6 +268,10 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
     <input type="text" id="edNombre" autocomplete="off">
     <div class="etq">Cantidad (opcional)</div>
     <div id="edCant"></div>
+    <div id="edSuperBox" hidden>
+      <div class="etq">Supermercado</div>
+      <div class="supers" id="edSuper"></div>
+    </div>
     <div class="modal-botones">
       <button id="edCancelar">Cancelar</button>
       <button class="pri" id="edGuardar">Guardar</button>
@@ -386,6 +393,7 @@ const DIBUJOS = [
   ["🧴", ["detergente","suavizante","lejia","friegasuelos","fregasuelos","lavavajillas","limpia","sanitol","jabon","gel\\b","gel de","champu","acondicionador","desodorante","colonia","crema"]],
   ["🧽", ["estropajo","bayeta","esponja"]], ["🗑️", ["basura"]], ["🧻", ["toallita"]], ["🩹", ["tirita","compresa","tampon","algodon"]],
 ];
+const CAT_CORTA = { "Frutas y verduras": "Fruta y verdura", "Carne y pescado": "Carne y pescado", "Lácteos y huevos": "Lácteos", "Pan y pasta": "Pan y pasta", "Despensa": "Despensa", "Congelados": "Congelados", "Bebidas": "Bebidas", "Limpieza e higiene": "Limpieza", "Otros": "Otros" };
 const DIBUJO_CAT = { "Frutas y verduras": "🥗", "Carne y pescado": "🍖", "Lácteos y huevos": "🥛", "Pan y pasta": "🍞", "Despensa": "🥫", "Congelados": "🧊", "Bebidas": "🥤", "Limpieza e higiene": "🧼", "Otros": "🛒" };
 const cacheDibujo = {};
 function dibujoDe(nombre, cat) {
@@ -454,15 +462,29 @@ function crearNombre(it) {
 const edCant = crearCantidad();
 $("edCant").appendChild(edCant.el);
 let edAlGuardar = null;
-function abrirEditor(titulo, nombre, qty, unit, alGuardar) {
+let edSuper = null; // null = este editor no lleva supermercado
+function pintarSupers() {
+  const box = $("edSuper"); box.innerHTML = "";
+  [...STORES, ""].forEach((nombre) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.className = "super-opt" + (edSuper === nombre ? " on" : "") + (nombre ? "" : " ninguno");
+    if (nombre) { b.innerHTML = LOGOS[nombre]; b.setAttribute("aria-label", nombre); } else b.textContent = "Ninguno";
+    b.onclick = () => { edSuper = nombre; pintarSupers(); };
+    box.appendChild(b);
+  });
+}
+function abrirEditor(titulo, nombre, qty, unit, alGuardar, superActual) {
   $("edTitulo").textContent = titulo; $("edNombre").value = nombre;
+  edSuper = superActual === undefined ? null : (superActual || "");
+  $("edSuperBox").hidden = edSuper === null;
+  if (edSuper !== null) pintarSupers();
   edCant.poner(qty, unit); edAlGuardar = alGuardar; $("edModal").hidden = false;
 }
 function guardarEditor() {
   const nombre = $("edNombre").value.trim(); if (!nombre) return;
   const c = edCant.valor();
   const f = edAlGuardar; $("edModal").hidden = true;
-  if (f) f(nombre, c.qty, c.unit);
+  if (f) f(nombre, c.qty, c.unit, edSuper);
 }
 $("edGuardar").onclick = guardarEditor;
 $("edCancelar").onclick = () => { $("edModal").hidden = true; };
@@ -509,12 +531,12 @@ function render() {
   const box = $("list"); box.innerHTML = "";
   const pendientes = items.filter((i) => !i.done);
   let any = false;
+  // Un solo bloque de cuadros, ordenado por categorías, para que las filas queden completas
+  const rejilla = document.createElement("div"); rejilla.className = "rejilla"; box.appendChild(rejilla);
   CATS.forEach((c) => {
-    const group = pendientes.filter((i) => i.cat === c);
+    const group = pendientes.filter((i) => (CATS.includes(i.cat) ? i.cat : "Otros") === c);
     if (!group.length) return;
     any = true;
-    const h = document.createElement("h2"); h.textContent = c; box.appendChild(h);
-    const rejilla = document.createElement("div"); rejilla.className = "rejilla"; box.appendChild(rejilla);
     group.sort((a, b) => (a.t || 0) - (b.t || 0));
     group.forEach((it) => {
       const d = document.createElement("div"); d.className = "item cuadro";
@@ -530,12 +552,10 @@ function render() {
       const n = document.createElement("span"); n.className = "cnombre"; n.textContent = it.name;
       cuerpo.append(ic, n);
       if (it.qty) { const q = document.createElement("span"); q.className = "qty"; q.textContent = formatoCant(it.qty, it.unit); cuerpo.appendChild(q); }
-      const sb = document.createElement("button"); sb.className = "store-btn";
-      sb.setAttribute("aria-label", "Elegir supermercado");
-      sb.innerHTML = it.store && LOGOS[it.store] ? LOGOS[it.store] : STORE_ICON;
-      sb.onclick = (e) => { e.stopPropagation(); openMenu = openMenu === it.id ? null : it.id; render(); };
-      d.append(ck, x, cuerpo, sb);
-      if (openMenu === it.id) d.appendChild(crearMenu(it));
+      const cat = document.createElement("span"); cat.className = "ccat"; cat.textContent = CAT_CORTA[c] || c;
+      cuerpo.appendChild(cat);
+      d.append(ck, x, cuerpo);
+      if (it.store && LOGOS[it.store]) { const l = document.createElement("span"); l.className = "csuper"; l.innerHTML = LOGOS[it.store]; d.appendChild(l); }
       rejilla.appendChild(d);
     });
   });
@@ -581,11 +601,11 @@ function save(fn) {
 }
 
 function editarProducto(it) {
-  abrirEditor("Editar producto", it.name, it.qty, it.unit, (nombre, qty, unit) => {
-    const datos = { name: nombre, qty: qty || null, unit: qty ? unit : null };
+  abrirEditor("Editar producto", it.name, it.qty, it.unit, (nombre, qty, unit, tienda) => {
+    const datos = { name: nombre, qty: qty || null, unit: qty ? unit : null, store: tienda || "" };
     if (normalizar(nombre) !== normalizar(it.name)) datos.cat = adivinarCategoria(nombre);
     save(() => updateDoc(doc(db, "compra", it.id), datos));
-  });
+   }, it.store || "");
 }
 
 function add() {
@@ -958,8 +978,10 @@ onSnapshot(col,
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 7, f: "15 dic 2026", c: [
-  "Dibujos nuevos: yogur, brick de caldo de pollo, brick de caldo de pescado, spray verde para Sanitol y dosificador de jabón verde para Fairy."
+const VER = { a: "26", m: "12", n: 8, f: "15 dic 2026", c: [
+  "El supermercado se elige al pulsar el producto, en la misma ventana donde se edita.",
+  "Cuadros más compactos y dibujos más grandes.",
+  "Las filas se llenan siempre: los productos siguen el orden de categorías sin dejar huecos, y cada cuadro indica su categoría."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
