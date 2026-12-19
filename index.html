@@ -184,7 +184,14 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .user-btn{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;font-weight:700;font-size:16px;color:var(--text)}
 .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;color:#f8d3d4;background:linear-gradient(145deg,#a5293f,#5a1322);box-shadow:0 0 0 1.5px var(--glass-b)}
 .user-pop{position:absolute;right:12px;top:calc(100% - 4px);z-index:30;background:var(--pop);border:1px solid var(--glass-b);border-radius:16px;padding:6px;min-width:190px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.user-pop button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--red);font-weight:600;font-size:16px;padding:12px;border-radius:10px}
+.user-pop button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);font-weight:600;font-size:16px;padding:12px;border-radius:10px}
+.user-pop .rd{color:var(--red)}
+.user-pop .sep{border-top:1px solid var(--line);border-radius:0 0 10px 10px;margin-top:4px}
+.pop-l{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:8px 12px 2px}
+.av{overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.cuadro .anota{display:flex;align-items:center;justify-content:center;gap:4px;font-size:10.5px;line-height:1.2;color:var(--muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cuadro .anota img{width:14px;height:14px;border-radius:50%;object-fit:cover;flex:none}
 .login{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
 .login::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 34% at 12% 0%,var(--glow1),transparent 72%),radial-gradient(70% 38% at 25% 100%,rgba(241,177,178,.18),transparent 72%)}
 .login-box{position:relative;width:100%;max-width:360px;display:grid;gap:12px;padding:26px 20px;border-radius:30px}
@@ -217,7 +224,13 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 <div class="menu-btn" aria-hidden="true"><img src="icon-192.png?v=4" alt=""></div>
 <h1><span id="titulo">Carro de la compra</span></h1>
 <button class="user-btn" id="userBtn" hidden aria-label="Usuario"><span class="av" id="userIni"></span><span id="userName"></span></button>
-<div class="user-pop" id="userPop" hidden><button id="salirBtn">Cerrar sesión</button></div>
+<div class="user-pop" id="userPop" hidden>
+  <div class="pop-l">Foto de perfil</div>
+  <button id="fotoBtn">Añadir foto</button>
+  <button id="quitarFotoBtn" class="rd" hidden>Quitar foto</button>
+  <button id="salirBtn" class="rd sep">Cerrar sesión</button>
+</div>
+<input type="file" id="fotoInput" accept="image/*" hidden>
 </header>
 <section id="vista-carro">
 <div class="saludo glass">
@@ -345,6 +358,7 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const col = collection(db, "compra");
 let usuario = ""; // "Alex" o "Ana" cuando hay sesión
+let fotos = {}; // fotos de perfil por usuario
 
 const CATS = ["Frutas y verduras","Carne y pescado","Lácteos y huevos","Pan y pasta","Despensa","Congelados","Bebidas","Limpieza e higiene","Otros"];
 const $ = (i) => document.getElementById(i);
@@ -575,6 +589,26 @@ function crearMenu(it) {
 
 function fechaUso(i) { return i.doneAt || i.t || 0; }
 
+// Pequeña nota bajo el nombre: quién lo añadió y cuándo
+function cuandoTexto(t) {
+  if (!t) return "";
+  const d = new Date(t), h = new Date();
+  const hm = d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+  const dias = Math.round((new Date(h.getFullYear(), h.getMonth(), h.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+  if (dias === 0) return "hoy " + hm;
+  if (dias === 1) return "ayer " + hm;
+  return d.getDate() + " " + d.toLocaleDateString("es-ES", { month: "short" }).replace(".", "");
+}
+function anotacion(it) {
+  const cuando = cuandoTexto(it.t);
+  if (!it.by && !cuando) return null;
+  const s = document.createElement("span"); s.className = "anota";
+  const f = it.by ? fotos[normalizar(it.by)] : null;
+  if (f) { const im = document.createElement("img"); im.src = f; im.alt = ""; s.appendChild(im); }
+  s.append((it.by ? it.by + " · " : "") + cuando);
+  return s;
+}
+
 function render() {
   const box = $("list"); box.innerHTML = "";
   const pendientes = items.filter((i) => !i.done);
@@ -599,6 +633,7 @@ function render() {
       if (dib.startsWith("<svg")) ic.innerHTML = dib; else ic.textContent = dib; // los SVG son nuestros, no del usuario
       const n = document.createElement("span"); n.className = "cnombre"; n.textContent = it.name;
       cuerpo.append(ic, n);
+      const nota = anotacion(it); if (nota) cuerpo.appendChild(nota);
       if (it.qty) { const q = document.createElement("span"); q.className = "qty"; q.textContent = formatoCant(it.qty, it.unit); cuerpo.appendChild(q); }
       d.append(ck, x, cuerpo);
       if (it.store && LOGOS[it.store]) { const l = document.createElement("span"); l.className = "csuper"; l.innerHTML = LOGOS[it.store]; d.appendChild(l); }
@@ -625,7 +660,7 @@ function renderRecientes() {
     const d = document.createElement("div"); d.className = "item";
     const n = crearNombre(it);
     const b = document.createElement("button"); b.className = "back"; b.textContent = "+"; b.setAttribute("aria-label", "Volver a la lista");
-    b.onclick = () => save(() => updateDoc(doc(db, "compra", it.id), { done: false }));
+    b.onclick = () => save(() => updateDoc(doc(db, "compra", it.id), { done: false, by: usuario, t: Date.now() }));
     const x = document.createElement("button"); x.className = "del"; x.textContent = "✕"; x.setAttribute("aria-label", "Borrar del todo");
     x.onclick = () => save(() => deleteDoc(doc(db, "compra", it.id)));
     const partes = [n];
@@ -663,12 +698,12 @@ function add() {
   const previo = items.find((i) => i.done && normalizar(i.name) === normalizar(v));
   if (previo) {
     const extra = qty ? { qty, unit } : {};
-    save(() => updateDoc(doc(db, "compra", previo.id), Object.assign({ done: false }, extra)));
+    save(() => updateDoc(doc(db, "compra", previo.id), Object.assign({ done: false, by: usuario, t: Date.now() }, extra)));
     return;
   }
   const id = "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   const categoria = adivinarCategoria(v);
-  save(() => setDoc(doc(db, "compra", id), { name: v, cat: categoria, done: false, t: Date.now(), qty: qty || null, unit: qty ? unit : null }));
+  save(() => setDoc(doc(db, "compra", id), { name: v, cat: categoria, done: false, t: Date.now(), by: usuario, qty: qty || null, unit: qty ? unit : null }));
 }
 
 $("addBtn").onclick = add;
@@ -1023,11 +1058,9 @@ function iniciarLista() { onSnapshot(col,
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 11, f: "18 dic 2026", c: [
-  "Usuarios Alex y Ana: se entra con usuario y contraseña, sin correo, igual que en Gastos.",
-  "El saludo es personal: \"Buenas tardes, Alex\".",
-  "Arriba a la derecha aparece quién ha entrado; al tocarlo puedes cerrar sesión.",
-  "La lista, la semana y los platos siguen siendo compartidos entre los dos."
+const VER = { a: "26", m: "12", n: 12, f: "19 dic 2026", c: [
+  "Cada usuario puede poner, cambiar o quitar su foto de perfil tocando su nombre arriba a la derecha.",
+  "Debajo de cada producto de la lista aparece quién lo añadió y cuándo, con su foto si la tiene."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
@@ -1100,13 +1133,13 @@ const correo = (n) => n.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\
 const nombreDe = (u) => { const n = ((u && u.email) || "").split("@")[0]; return n.charAt(0).toUpperCase() + n.slice(1); };
 function iniciarDatos() {
   if (datosIniciados) return; datosIniciados = true;
-  iniciarLista(); iniciarNube(); iniciarPlatos(); cargarSemana();
+  iniciarLista(); iniciarNube(); iniciarPlatos(); cargarSemana(); iniciarFotos();
 }
 onAuthStateChanged(auth, (u) => {
   if (u) {
     usuario = nombreDe(u);
     $("login").hidden = true;
-    $("userName").textContent = usuario; $("userIni").textContent = usuario.charAt(0);
+    $("userName").textContent = usuario; pintarUsuario();
     $("userBtn").hidden = false;
     pintarSaludo(); iniciarDatos();
   } else {
@@ -1132,6 +1165,51 @@ $("lgPass").addEventListener("keydown", (e) => { if (e.key === "Enter") entrar()
 $("lgUser").addEventListener("keydown", (e) => { if (e.key === "Enter") $("lgPass").focus(); });
 $("userBtn").onclick = (e) => { e.stopPropagation(); $("userPop").hidden = !$("userPop").hidden; };
 document.addEventListener("click", (e) => { if (!$("userPop").hidden && !$("userPop").contains(e.target)) $("userPop").hidden = true; });
+
+// ---------- Foto de perfil (igual que en Gastos: recorte cuadrado de 256 px) ----------
+const usuariosCol = collection(db, "usuarios");
+const claveUsuario = () => normalizar(usuario);
+function iniciarFotos() {
+  onSnapshot(usuariosCol, (snap) => {
+    fotos = {};
+    snap.docs.forEach((d) => { const f = d.data().foto; if (f) fotos[d.id] = f; });
+    pintarUsuario(); render();
+  }, () => {});
+}
+function pintarUsuario() {
+  const f = fotos[claveUsuario()], av = $("userIni");
+  av.innerHTML = "";
+  if (f) { const im = document.createElement("img"); im.src = f; im.alt = ""; av.appendChild(im); }
+  else av.textContent = usuario.charAt(0);
+  $("fotoBtn").textContent = f ? "Cambiar foto" : "Añadir foto";
+  $("quitarFotoBtn").hidden = !f;
+}
+function guardarFoto(f) {
+  const k = claveUsuario(); if (!k) return;
+  if (f) fotos[k] = f; else delete fotos[k];
+  pintarUsuario(); render();
+  setDoc(doc(db, "usuarios", k), { foto: f || "", ft: Date.now() })
+    .then(() => pintarNube("Guardado en la nube", true))
+    .catch(() => pintarNube("Error al sincronizar", false));
+}
+$("fotoBtn").onclick = () => { $("userPop").hidden = true; $("fotoInput").click(); };
+$("quitarFotoBtn").onclick = () => { $("userPop").hidden = true; guardarFoto(""); };
+$("fotoInput").onchange = (e) => {
+  const el = e.target, file = el.files[0]; el.value = ""; if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const s = Math.min(im.width, im.height), c = document.createElement("canvas");
+      c.width = c.height = 256;
+      c.getContext("2d").drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 256, 256);
+      guardarFoto(c.toDataURL("image/jpeg", 0.85));
+    };
+    im.onerror = () => pintarNube("No se pudo leer la imagen", false);
+    im.src = r.result;
+  };
+  r.readAsDataURL(file);
+};
 $("salirBtn").onclick = () => { $("userPop").hidden = true; signOut(auth).then(() => location.reload()); };
 </script>
 <script>
