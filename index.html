@@ -185,23 +185,20 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .msem-cab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px 10px;font-size:16px;font-weight:800;color:var(--muted);border-bottom:1px solid var(--line)}
 .msem.actual .msem-cab{color:var(--ac)}
 .msem-badge{font-size:12px;font-weight:700;background:var(--ac);color:var(--on-ac);padding:4px 10px;border-radius:11px}
-.msem-rej{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr 1fr}
-.mdia{position:relative;min-width:0;min-height:0;overflow:hidden;padding:8px 5px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px;background:none;border-top:0;border-left:0;border-radius:0;text-align:left;color:var(--text);font:inherit;cursor:pointer}
-.mdia:nth-child(4n),.mdia:last-child{border-right:0}
-.mdia:last-child{border-right:1px solid var(--line)}
-.mdia:nth-child(n+5){border-bottom:0}
-.mdia.finde{background:rgba(232,184,74,.12)}
+.msem-rej{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:6px;padding:6px}
+.mdia{position:relative;min-width:0;min-height:0;overflow:hidden;padding:8px 5px 8px;border:1px solid var(--glass-b);border-radius:16px;display:flex;flex-direction:column;gap:10px;background:var(--glass-in);box-shadow:var(--hi);text-align:left;color:var(--text);font:inherit;cursor:pointer}
+.mdia.finde{background:rgba(232,184,74,.14);border-color:rgba(217,160,42,.40)}
 .mdia.fuera{opacity:.45}
 .mnum{display:flex;align-items:center;gap:6px;margin:0 0 2px 3px}
 .mnum small{font-size:12px;font-weight:500;letter-spacing:.05em;color:var(--muted)}
 .mnum b{font-size:16px;font-weight:600;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%}
 .mdia.finde .mnum small,.mdia.finde .mnum b{color:var(--gold-tx)}
-.mdia.hoy{background:var(--ac-soft);box-shadow:inset 0 0 0 2.5px var(--ac)}
+.mdia.hoy{border:2px solid var(--ac);background-image:linear-gradient(135deg,var(--ac-soft),rgba(232,184,74,.10) 85%);padding:7px 4px 7px}
 .mdia.hoy .mnum small{color:var(--ac)}
 .mdia.hoy .mnum b{background:var(--ac);color:var(--on-ac)}
-.mc{display:flex;flex-direction:column;min-height:0;font-size:14px;line-height:1.25;font-weight:600;padding:5px 4px 6px 6px;border-radius:9px;overflow:hidden}
+.mc{display:flex;flex-direction:column;min-height:0;font-size:13px;line-height:1.25;font-weight:400;padding:5px 4px 6px 6px;border-radius:9px;overflow:hidden}
 .mc .mt{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
-.mc .mq{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.mc .mq{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em}
 .mc .mt + .mq{margin-top:6px}
 .mbloque{display:flex;flex-direction:column;gap:3px;min-height:0}
 .metq{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding-left:2px}
@@ -1211,7 +1208,7 @@ function cargarMes() {
   const t = p.toLocaleDateString("es-ES", { month: "long", year: "numeric" });
   $("mesRango").textContent = t.charAt(0).toUpperCase() + t.slice(1);
   const ids = new Set();
-  lista.forEach((vie) => { ids.add(idSemana(lunesDeFecha(vie))); ids.add(idSemana(lunesDeFecha(sumarDias(vie, 6)))); });
+  lista.forEach((vie) => { ids.add(idSemana(lunesDeFecha(vie))); ids.add(idSemana(lunesDeFecha(sumarDias(vie, 6)))); ids.add(idSemana(lunesDeFecha(sumarDias(vie, 7)))); });
   ids.forEach((id) => {
     mesSubs.push(onSnapshot(doc(db, "menu", id), (snap) => { mesDatos[id] = snap.exists() ? snap.data() : {}; pintarMes(); }, () => {}));
   });
@@ -1235,12 +1232,13 @@ function pintarMes() {
     if (enCurso) { const e = document.createElement("span"); e.className = "msem-badge"; e.textContent = "Semana en curso"; cab.appendChild(e); }
     sem.appendChild(cab);
     const rej = document.createElement("div"); rej.className = "msem-rej";
-    ORDEN_MES.forEach((idx, k) => {
+    // 8 cuadros: de viernes a jueves y, en el hueco del final, el viernes siguiente (que abre la próxima semana)
+    ORDEN_MES.concat([4]).forEach((idx, k) => {
       const f = sumarDias(vie, k);
       const lunes = lunesDeFecha(f);
       const d = (mesDatos[idSemana(lunes)] || {})[DIA_ID[idx]];
       const cel = document.createElement("button");
-      cel.className = "mdia" + (idx >= 5 ? " finde" : "") + (f.getMonth() !== p.getMonth() ? " fuera" : "") + (idSemana(f) === hoyId ? " hoy" : "");
+      cel.className = "mdia" + (idx >= 5 ? " finde" : "") + (f.getMonth() !== p.getMonth() ? " fuera" : "") + (k === 7 ? " siguiente" : "") + (idSemana(f) === hoyId ? " hoy" : "");
       cel.setAttribute("aria-label", DIAS[idx] + " " + f.getDate());
       const num = document.createElement("span"); num.className = "mnum";
       const dn = document.createElement("small"); dn.textContent = CORTO[idx];
@@ -1348,12 +1346,9 @@ function iniciarLista() { onSnapshot(col,
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 20, f: "20 dic 2026", c: [
-  "Calendario: cada día tiene los bloques \"Comida\" y \"Cena\" con su etiqueta encima y algo más separados.",
-  "Cuando hay dos comidas o dos cenas, se ve el nombre (Ana: / Alex:) en una fila y la comida en otra.",
-  "Números de día algo más pequeños y nombres de los días sin negrita.",
-  "Botón \"+\" en la cabecera, junto a \"Comida mensual\", que abre la vista semanal para escribir las comidas.",
-  "La vista semanal va ahora de viernes a jueves, igual que el calendario."
+const VER = { a: "26", m: "12", n: 22, f: "20 dic 2026", c: [
+  "Calendario: cada día es ahora un recuadro redondeado, con el mismo estilo que la tarjeta de la semana en curso.",
+  "El día de hoy lleva el borde granate redondeado."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
