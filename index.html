@@ -278,6 +278,39 @@ html.snap-mes #modoMes > .semana-nav{scroll-snap-align:start;scroll-margin-top:2
 .ver-num b{font-weight:400;font-size:22px;line-height:1;opacity:.7}
 .ver-big{font-size:24px;font-weight:800;margin-top:10px}
 #verCambios{margin:14px 0 0;padding-left:20px;line-height:1.45;display:grid;gap:6px}
+
+/* ===== Liquid Glass (estilo iOS) ===== */
+:root{--sheen:linear-gradient(150deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.18) 38%,rgba(255,255,255,0) 60%,rgba(255,255,255,.14) 100%);--hi:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.55);--edge:rgba(255,255,255,.85);--tint-sh:0 8px 22px rgba(176,58,82,.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sheen:linear-gradient(150deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 38%,rgba(255,255,255,0) 60%,rgba(255,255,255,.05) 100%);--hi:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.16);--edge:rgba(255,255,255,.22);--tint-sh:0 8px 22px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--sheen:linear-gradient(150deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 38%,rgba(255,255,255,0) 60%,rgba(255,255,255,.05) 100%);--hi:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.16);--edge:rgba(255,255,255,.22);--tint-sh:0 8px 22px rgba(0,0,0,.35)}
+/* Superficies de cristal: más desenfoque, más color de fondo y brillo en el borde */
+.glass,.login-box,.ver-fila,.dia,.tabbar,.msem,.item,.saludo,.semana-nav button,.mdia{background-image:var(--sheen);-webkit-backdrop-filter:blur(30px) saturate(200%);backdrop-filter:blur(30px) saturate(200%);border-color:var(--edge)}
+.msem.actual,.dia.hoy{background-image:var(--sheen),linear-gradient(135deg,var(--ac-soft),rgba(232,184,74,.10) 85%)}
+.mdia.hoy{background-image:var(--sheen),linear-gradient(135deg,var(--ac-soft),rgba(232,184,74,.10) 85%);border-color:var(--ac)}
+.msem.actual{border-color:var(--ac)}
+.dia.finde,.mdia.finde{background-image:var(--sheen),linear-gradient(135deg,rgba(232,184,74,.18),rgba(232,184,74,.05) 80%)}
+.top{background-image:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0));-webkit-backdrop-filter:blur(30px) saturate(200%);backdrop-filter:blur(30px) saturate(200%);box-shadow:inset 0 -1px 0 var(--edge)}
+/* Menús y ventanas: cristal grueso translúcido */
+.modal,.user-pop,.menu{background:color-mix(in srgb,var(--pop) 72%,transparent);background-image:var(--sheen);-webkit-backdrop-filter:blur(40px) saturate(200%);backdrop-filter:blur(40px) saturate(200%);border:1px solid var(--edge);box-shadow:var(--hi),0 18px 50px rgba(40,8,16,.28)}
+.modal-bg{background:rgba(30,6,12,.22)}
+/* Botones de cristal tintado */
+.seg button.on,.plus-btn,.hoy-flot,.msem-badge,.modal-botones .pri,.dos-btn.on,.urge-seg button.on{background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0) 55%),color-mix(in srgb,var(--ac) 86%,transparent);color:var(--on-ac);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.08),var(--tint-sh)}
+.hoy-flot{border-radius:23px}
+.btn{background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 55%),linear-gradient(145deg,#f3cf6a,#d9a02a);border:1px solid rgba(255,255,255,.6)}
+.seg,.prio-btn,.dos-btn,.modal-botones button,.hoy-btn,input[type=text],.dia textarea,.rec-area,.login-box input{-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);box-shadow:var(--hi);border-color:var(--edge)}
+.modal input[type=text],.modal .seg,.login-box input{background:var(--glass-in)}
+/* Etiquetas de comida y cena como gotas de cristal tintado */
+.mc{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 .5px rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.mc.comida{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 60%),var(--gold-soft)}
+.mc.cena{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 60%),var(--ac-soft)}
+.tabbar .drawer-item.on{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 60%),var(--ac-soft);box-shadow:var(--hi)}
+/* Toque: se hunde un poco, como en iOS */
+button{transition:transform .18s cubic-bezier(.3,1.4,.5,1),filter .18s}
+button:active{transform:scale(.96)}
+.mdia:active{transform:scale(.98)}
+/* Fondo con algo más de color para que el cristal lo refracte */
+body::after{background:radial-gradient(60% 34% at 12% 0%,var(--glow1),transparent 72%),radial-gradient(50% 30% at 98% 22%,rgba(232,184,74,.22),transparent 72%),radial-gradient(70% 38% at 25% 100%,rgba(241,177,178,.24),transparent 72%),radial-gradient(45% 28% at 85% 70%,rgba(176,58,82,.10),transparent 72%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.modal,.user-pop,.menu{background:var(--pop)}}
 </style>
 </head>
 <body>
@@ -1346,9 +1379,10 @@ function iniciarLista() { onSnapshot(col,
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 22, f: "20 dic 2026", c: [
-  "Calendario: cada día es ahora un recuadro redondeado, con el mismo estilo que la tarjeta de la semana en curso.",
-  "El día de hoy lleva el borde granate redondeado."
+const VER = { a: "26", m: "12", n: 23, f: "20 dic 2026", c: [
+  "Nueva estética Liquid Glass de iOS en toda la app: cristal más desenfocado y con brillo en los bordes.",
+  "Botones de cristal tintado (+, Hoy, Guardar, selección activa) y ventanas y menús translúcidos.",
+  "Las etiquetas de comida y cena son gotas de cristal tintado, y los botones se hunden ligeramente al tocarlos."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
