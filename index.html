@@ -180,28 +180,36 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .ley.comida::before{background:var(--gold)}
 .ley.cena::before{background:var(--ac)}
 .mes{display:flex;flex-direction:column;gap:12px}
-.msem{border-radius:20px;overflow:hidden;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--hi),var(--sh);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%)}
+.msem{display:flex;flex-direction:column;height:var(--alto-sem,auto);min-height:420px;scroll-margin-top:var(--top-h,90px);border-radius:22px;overflow:hidden;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--hi),var(--sh);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%)}
 .msem.actual{border:2px solid var(--ac);background-image:linear-gradient(135deg,var(--ac-soft),rgba(232,184,74,.10) 85%)}
-.msem-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px 8px;font-size:13px;font-weight:800;color:var(--muted);border-bottom:1px solid var(--line)}
+.msem-cab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px 10px;font-size:16px;font-weight:800;color:var(--muted);border-bottom:1px solid var(--line)}
 .msem.actual .msem-cab{color:var(--ac)}
-.msem-badge{font-size:11px;font-weight:700;background:var(--ac);color:var(--on-ac);padding:3px 9px;border-radius:10px}
-.msem-rej{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.mdia{min-width:0;min-height:112px;padding:6px 5px 7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;background:none;border-top:0;border-left:0;border-radius:0;text-align:left;color:var(--text);font:inherit;cursor:pointer}
+.msem-badge{font-size:12px;font-weight:700;background:var(--ac);color:var(--on-ac);padding:4px 10px;border-radius:11px}
+.msem-rej{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr 1fr}
+.mdia{position:relative;min-width:0;min-height:0;overflow:hidden;padding:8px 5px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;background:none;border-top:0;border-left:0;border-radius:0;text-align:left;color:var(--text);font:inherit;cursor:pointer}
 .mdia:nth-child(4n),.mdia:last-child{border-right:0}
+.mdia:last-child{border-right:1px solid var(--line)}
 .mdia:nth-child(n+5){border-bottom:0}
 .mdia.finde{background:rgba(232,184,74,.12)}
 .mdia.fuera{opacity:.45}
-.mnum{display:flex;align-items:center;gap:5px;margin:0 0 1px 2px}
-.mnum small{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--muted)}
-.mnum b{font-size:14px;font-weight:800;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%}
+.mnum{display:flex;align-items:center;gap:6px;margin:0 0 2px 3px}
+.mnum small{font-size:12.5px;font-weight:800;letter-spacing:.05em;color:var(--muted)}
+.mnum b{font-size:19px;font-weight:800;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%}
 .mdia.finde .mnum small,.mdia.finde .mnum b{color:var(--gold-tx)}
+.mdia.hoy{background:var(--ac-soft);box-shadow:inset 0 0 0 2.5px var(--ac)}
+.mdia.hoy .mnum small{color:var(--ac)}
 .mdia.hoy .mnum b{background:var(--ac);color:var(--on-ac)}
-.mc{display:block;font-size:11.5px;line-height:1.22;font-weight:600;padding:4px 3px 4px 5px;border-radius:7px;overflow:hidden}
-.mc span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;hyphens:none}
+.mc{display:block;flex:0 1 auto;min-height:0;font-size:14.5px;line-height:1.25;font-weight:600;padding:6px 4px 6px 6px;border-radius:9px;overflow:hidden}
+.mc span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .mc.comida{background:var(--gold-soft);border-left:3px solid var(--gold);color:var(--text)}
 .mc.cena{background:var(--ac-soft);border-left:3px solid var(--ac);color:var(--text)}
 .mc.vacia{opacity:.38;color:var(--muted);font-weight:500}
 .mes-hint{text-align:center;padding-top:10px}
+html.snap-mes{scroll-snap-type:y proximity}
+html.snap-mes .msem{scroll-snap-align:start}
+html.snap-mes #modoSeg{scroll-snap-align:end;scroll-margin-bottom:-2000px}
+.hoy-flot{position:fixed;z-index:24;right:16px;bottom:calc(max(12px,calc(env(safe-area-inset-bottom) - 8px)) + 84px);height:46px;padding:0 20px;border-radius:23px;border:1px solid var(--glass-b);background:var(--ac);color:var(--on-ac);font-size:16px;font-weight:800;box-shadow:var(--hi),0 8px 22px rgba(74,15,28,.28)}
+.hoy-flot[hidden]{display:none}
 .dia.destello{animation:destello 1.4s ease}
 @keyframes destello{0%,40%{box-shadow:0 0 0 3px var(--ac),var(--sh)}100%{box-shadow:var(--hi),var(--sh)}}
 
@@ -326,10 +334,10 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
       <div class="semana-rango" id="mesRango"></div>
       <button id="mesNext" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button>
     </div>
-    <button class="hoy-btn" id="mesHoy" hidden>Volver a este mes</button>
     <div class="mes-leyenda"><span class="ley comida">Comida</span><span class="ley cena">Cena</span></div>
     <div class="mes" id="mes"></div>
     <div class="hint mes-hint">Toca un día para escribir o cambiar sus comidas.</div>
+    <button class="hoy-flot" id="mesHoy" hidden>Hoy</button>
   </div>
 </section>
 
@@ -823,6 +831,7 @@ function mostrarVista(v) {
   document.querySelectorAll(".drawer-item").forEach((b) => b.classList.toggle("on", b.dataset.vista === v));
   if (v === "semana") { if (datosIniciados) ponerModo(modoMenu); else pintarSemana(); }
   if (v === "platos") { platoAbierto = null; renderPlatos(); }
+  if (typeof modoMesVisible === "function" && datosIniciados) modoMesVisible();
 }
 
 document.querySelectorAll(".drawer-item").forEach((b) => { b.onclick = () => mostrarVista(b.dataset.vista); });
@@ -1172,7 +1181,6 @@ function cargarMes() {
   const { p, lista } = semanasDelMes();
   const t = p.toLocaleDateString("es-ES", { month: "long", year: "numeric" });
   $("mesRango").textContent = t.charAt(0).toUpperCase() + t.slice(1);
-  $("mesHoy").hidden = mesOffset === 0;
   const ids = new Set();
   lista.forEach((vie) => { ids.add(idSemana(lunesDeFecha(vie))); ids.add(idSemana(lunesDeFecha(sumarDias(vie, 6)))); });
   ids.forEach((id) => {
@@ -1224,7 +1232,7 @@ function pintarMes() {
   });
   if (mesIrAHoy && actual && !$("modoMes").hidden && vista === "semana") {
     mesIrAHoy = false;
-    requestAnimationFrame(() => window.scrollTo({ top: actual.getBoundingClientRect().top + window.scrollY - 96 }));
+    requestAnimationFrame(() => window.scrollTo({ top: actual.getBoundingClientRect().top + window.scrollY - alturaTop() }));
   }
 }
 
@@ -1252,13 +1260,33 @@ function ponerModo(m) {
   $("modoMes").hidden = m !== "mes";
   document.querySelectorAll("#modoSeg button").forEach((b) => b.classList.toggle("on", b.dataset.modo === m));
   if (vista === "semana") $("titulo").textContent = m === "mes" ? "Comida mensual" : "Comida semanal";
+  modoMesVisible();
   if (m === "mes") { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); volcarPendientes(); if (!mesCargado) cargarMes(); else { mesIrAHoy = mesOffset === 0; pintarMes(); } }
   else pintarSemana();
 }
 document.querySelectorAll("#modoSeg button").forEach((b) => { b.onclick = () => { ponerModo(b.dataset.modo); window.scrollTo(0, 0); }; });
 $("mesPrev").onclick = () => { mesOffset--; cargarMes(); };
 $("mesNext").onclick = () => { mesOffset++; cargarMes(); };
-$("mesHoy").onclick = () => { mesOffset = 0; cargarMes(); };
+$("mesHoy").onclick = () => {
+  if (mesOffset !== 0) { mesOffset = 0; cargarMes(); return; }
+  const a = document.querySelector(".msem.actual");
+  if (a) window.scrollTo({ top: a.getBoundingClientRect().top + window.scrollY - alturaTop(), behavior: "smooth" });
+};
+// Cada semana ocupa la pantalla entera (entre la cabecera y la barra de abajo)
+function alturaTop() { const t = document.querySelector(".top"); return (t ? t.getBoundingClientRect().height : 80) + 8; }
+function ajustarAltoMes() {
+  const tb = document.querySelector(".tabbar");
+  const libre = (tb ? tb.getBoundingClientRect().top : window.innerHeight) - alturaTop() - 10;
+  document.documentElement.style.setProperty("--alto-sem", Math.max(420, Math.round(libre)) + "px");
+  document.documentElement.style.setProperty("--top-h", alturaTop() + "px");
+}
+window.addEventListener("resize", () => { if (modoMenu === "mes") ajustarAltoMes(); });
+function modoMesVisible() {
+  const ver = vista === "semana" && modoMenu === "mes";
+  $("mesHoy").hidden = !ver;
+  document.documentElement.classList.toggle("snap-mes", ver);
+  if (ver) ajustarAltoMes();
+}
 
 $("semPrev").onclick = () => cambiarSemana(-1);
 $("semNext").onclick = () => cambiarSemana(1);
@@ -1276,10 +1304,11 @@ function iniciarLista() { onSnapshot(col,
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 18, f: "19 dic 2026", c: [
-  "La vista Mes va por semanas de viernes a jueves.",
-  "Cada semana ocupa dos filas (viernes a lunes y martes a jueves), con cuadros más anchos para leer bien la comida y la cena.",
-  "La semana en curso aparece resaltada y la vista se coloca en ella al abrirla."
+const VER = { a: "26", m: "12", n: 19, f: "20 dic 2026", c: [
+  "En la vista Mes cada semana ocupa toda la pantalla, con letras más grandes y claras.",
+  "Se sigue pasando de semana desplazando hacia arriba o abajo.",
+  "Botón \"Hoy\" abajo a la derecha que te lleva a la semana en curso.",
+  "El día de hoy queda remarcado con un recuadro granate."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
