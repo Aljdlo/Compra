@@ -186,30 +186,38 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .msem.actual .msem-cab{color:var(--ac)}
 .msem-badge{font-size:12px;font-weight:700;background:var(--ac);color:var(--on-ac);padding:4px 10px;border-radius:11px}
 .msem-rej{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr 1fr}
-.mdia{position:relative;min-width:0;min-height:0;overflow:hidden;padding:8px 5px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;background:none;border-top:0;border-left:0;border-radius:0;text-align:left;color:var(--text);font:inherit;cursor:pointer}
+.mdia{position:relative;min-width:0;min-height:0;overflow:hidden;padding:8px 5px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px;background:none;border-top:0;border-left:0;border-radius:0;text-align:left;color:var(--text);font:inherit;cursor:pointer}
 .mdia:nth-child(4n),.mdia:last-child{border-right:0}
 .mdia:last-child{border-right:1px solid var(--line)}
 .mdia:nth-child(n+5){border-bottom:0}
 .mdia.finde{background:rgba(232,184,74,.12)}
 .mdia.fuera{opacity:.45}
 .mnum{display:flex;align-items:center;gap:6px;margin:0 0 2px 3px}
-.mnum small{font-size:12.5px;font-weight:800;letter-spacing:.05em;color:var(--muted)}
-.mnum b{font-size:19px;font-weight:800;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%}
+.mnum small{font-size:12px;font-weight:500;letter-spacing:.05em;color:var(--muted)}
+.mnum b{font-size:16px;font-weight:600;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%}
 .mdia.finde .mnum small,.mdia.finde .mnum b{color:var(--gold-tx)}
 .mdia.hoy{background:var(--ac-soft);box-shadow:inset 0 0 0 2.5px var(--ac)}
 .mdia.hoy .mnum small{color:var(--ac)}
 .mdia.hoy .mnum b{background:var(--ac);color:var(--on-ac)}
-.mc{display:block;flex:0 1 auto;min-height:0;font-size:14.5px;line-height:1.25;font-weight:600;padding:6px 4px 6px 6px;border-radius:9px;overflow:hidden}
-.mc span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.mc{display:flex;flex-direction:column;min-height:0;font-size:14px;line-height:1.25;font-weight:600;padding:5px 4px 6px 6px;border-radius:9px;overflow:hidden}
+.mc .mt{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.mc .mq{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.mc .mt + .mq{margin-top:6px}
+.mbloque{display:flex;flex-direction:column;gap:3px;min-height:0}
+.metq{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding-left:2px}
+.metq.comida{color:var(--gold-tx)}
+.metq.cena{color:var(--ac)}
 .mc.comida{background:var(--gold-soft);border-left:3px solid var(--gold);color:var(--text)}
 .mc.cena{background:var(--ac-soft);border-left:3px solid var(--ac);color:var(--text)}
 .mc.vacia{opacity:.38;color:var(--muted);font-weight:500}
 .mes-hint{text-align:center;padding-top:10px}
 html.snap-mes{scroll-snap-type:y proximity}
 html.snap-mes .msem{scroll-snap-align:start}
-html.snap-mes #modoSeg{scroll-snap-align:end;scroll-margin-bottom:-2000px}
+html.snap-mes #modoMes > .semana-nav{scroll-snap-align:start;scroll-margin-top:2000px}
 .hoy-flot{position:fixed;z-index:24;right:16px;bottom:calc(max(12px,calc(env(safe-area-inset-bottom) - 8px)) + 84px);height:46px;padding:0 20px;border-radius:23px;border:1px solid var(--glass-b);background:var(--ac);color:var(--on-ac);font-size:16px;font-weight:800;box-shadow:var(--hi),0 8px 22px rgba(74,15,28,.28)}
 .hoy-flot[hidden]{display:none}
+.plus-btn{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--ac);color:var(--on-ac);font-size:24px;font-weight:600;line-height:1;padding:0 0 2px;display:grid;place-items:center;box-shadow:var(--hi),0 4px 12px rgba(74,15,28,.22)}
+.plus-btn[hidden]{display:none}
 .dia.destello{animation:destello 1.4s ease}
 @keyframes destello{0%,40%{box-shadow:0 0 0 3px var(--ac),var(--sh)}100%{box-shadow:var(--hi),var(--sh)}}
 
@@ -279,6 +287,7 @@ html.snap-mes #modoSeg{scroll-snap-align:end;scroll-margin-bottom:-2000px}
 <header class="top">
 <div class="menu-btn" aria-hidden="true"><img src="icon-192.png?v=4" alt=""></div>
 <h1><span id="titulo">Carro de la compra</span></h1>
+<button class="plus-btn" id="plusBtn" hidden aria-label="Escribir las comidas de la semana">+</button>
 <button class="user-btn" id="userBtn" hidden aria-label="Usuario"><span class="av" id="userIni"></span><span id="userName"></span></button>
 <div class="user-pop" id="userPop" hidden>
   <div class="pop-l">Foto de perfil</div>
@@ -317,14 +326,14 @@ html.snap-mes #modoSeg{scroll-snap-align:end;scroll-margin-bottom:-2000px}
 </section>
 
 <section id="vista-semana" hidden>
-  <div class="seg modo-seg" id="modoSeg"><button data-modo="semana" class="on">Semana</button><button data-modo="mes">Mes</button></div>
   <div id="modoSemana">
+  <button class="volver" id="volverMes">‹ Calendario</button>
   <div class="semana-nav">
     <button id="semPrev" aria-label="Semana anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"/></svg></button>
     <div class="semana-rango" id="semRango"></div>
     <button id="semNext" aria-label="Semana siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button>
   </div>
-  <button class="hoy-btn" id="semHoy" hidden>Volver a esta semana</button>
+  <button class="hoy-btn" id="semHoy" hidden>Volver a la semana en curso</button>
   <div class="estado-sem" id="semanaEstado"></div>
   <div id="semana"></div>
   </div>
@@ -829,7 +838,7 @@ function mostrarVista(v) {
   $("vista-platos").hidden = v !== "platos";
   $("titulo").textContent = { carro: "Carro de la compra", semana: "Comida semanal", platos: "Nuestros platos favoritos" }[v];
   document.querySelectorAll(".drawer-item").forEach((b) => b.classList.toggle("on", b.dataset.vista === v));
-  if (v === "semana") { if (datosIniciados) ponerModo(modoMenu); else pintarSemana(); }
+  if (v === "semana") { if (datosIniciados) ponerModo("mes"); else pintarSemana(); }
   if (v === "platos") { platoAbierto = null; renderPlatos(); }
   if (typeof modoMesVisible === "function" && datosIniciados) modoMesVisible();
 }
@@ -840,9 +849,10 @@ document.querySelectorAll(".drawer-item").forEach((b) => { b.onclick = () => mos
 const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
 const DIA_ID = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"];
 const TIPOS = [["comida", "Comida", "Dos comidas"], ["cena", "Cena", "Dos cenas"]];
-let semanaRef = null;
-let semanaOffset = 0; // 0 = esta semana, -1 = la anterior, 1 = la siguiente
+let semanaRef = null; // marca de la semana que se está viendo
+let semanaOffset = 0; // 0 = esta semana (de viernes a jueves), -1 = la anterior, 1 = la siguiente
 let desuscribirSemana = null;
+const refPorDia = {}; // cada día se guarda en el documento de su semana lunes-domingo
 let migrado = false;
 let semana = {};
 const campos = {};
@@ -874,6 +884,11 @@ function lunesDe(offset) {
   h.setDate(h.getDate() - ((h.getDay() + 6) % 7) + offset * 7);
   return h;
 }
+function viernesDe(offset) { // viernes que abre la semana de comidas (viernes a jueves)
+  const h = new Date(); h.setHours(12, 0, 0, 0);
+  h.setDate(h.getDate() - ((h.getDay() + 2) % 7) + offset * 7);
+  return h;
+}
 function sumarDias(fecha, n) { const d = new Date(fecha); d.setDate(d.getDate() + n); return d; }
 function idSemana(lunes) {
   const m = String(lunes.getMonth() + 1).padStart(2, "0");
@@ -893,7 +908,7 @@ function volcarPendientes() { // guarda ya lo que quedaba por guardar
 }
 
 function crearCampo(dia, clave, placeholder, etiquetaAria) {
-  const ref = semanaRef; // cada cuadro recuerda a qué semana pertenece
+  const ref = refPorDia[dia]; // cada cuadro recuerda en qué documento se guarda
   const ta = document.createElement("textarea"); ta.rows = 1;
   ta.placeholder = placeholder;
   ta.setAttribute("aria-label", etiquetaAria);
@@ -911,19 +926,21 @@ function crearCampo(dia, clave, placeholder, etiquetaAria) {
   return ta;
 }
 
-function construirSemana(lunes) {
+function construirSemana(vie) {
   const box = $("semana"); box.innerHTML = "";
   Object.keys(campos).forEach((k) => delete campos[k]);
   Object.keys(bloques).forEach((k) => delete bloques[k]);
-  const hoy = semanaOffset === 0 ? (new Date().getDay() + 6) % 7 : -1; // lunes = 0
-  DIAS.forEach((nombre, idx) => {
+  const hoyId = idSemana(new Date());
+  ORDEN_MES.forEach((idx, k) => {
+    const nombre = DIAS[idx];
     const dia = DIA_ID[idx];
-    const fecha = sumarDias(lunes, idx);
-    const ref = semanaRef;
-    const card = document.createElement("div"); card.className = "dia" + (idx >= 5 ? " finde" : "") + (idx === hoy ? " hoy" : "");
+    const fecha = sumarDias(vie, k);
+    const esHoy = idSemana(fecha) === hoyId;
+    const ref = refPorDia[dia];
+    const card = document.createElement("div"); card.className = "dia" + (idx >= 5 ? " finde" : "") + (esHoy ? " hoy" : "");
     const h = document.createElement("h3"); h.textContent = nombre + " ";
     const f = document.createElement("span"); f.className = "fecha";
-    f.textContent = fecha.getDate() + " de " + fecha.toLocaleDateString("es-ES", { month: "long" }) + (idx === hoy ? " · hoy" : "");
+    f.textContent = fecha.getDate() + " de " + fecha.toLocaleDateString("es-ES", { month: "long" }) + (esHoy ? " · hoy" : "");
     h.appendChild(f); card.appendChild(h);
 
     TIPOS.forEach(([tipo, etiqueta, textoBoton]) => {
@@ -969,23 +986,32 @@ async function migrarMenuAntiguo(ref) {
 
 function cargarSemana() {
   if (desuscribirSemana) desuscribirSemana();
-  const lunes = lunesDe(semanaOffset);
-  const ref = doc(db, "menu", idSemana(lunes));
-  semanaRef = ref; semana = {};
-  $("semRango").textContent = textoFecha("lunes", lunes) + " – " + textoFecha("domingo", sumarDias(lunes, 6));
+  const vie = viernesDe(semanaOffset);
+  const jue = sumarDias(vie, 6);
+  const refA = doc(db, "menu", idSemana(lunesDeFecha(vie))); // viernes, sábado y domingo
+  const refB = doc(db, "menu", idSemana(lunesDeFecha(jue))); // lunes a jueves
+  const marca = {}; semanaRef = marca; semana = {};
+  ["viernes", "sabado", "domingo"].forEach((d) => { refPorDia[d] = refA; });
+  ["lunes", "martes", "miercoles", "jueves"].forEach((d) => { refPorDia[d] = refB; });
+  const mesTxt = (f) => f.toLocaleDateString("es-ES", { month: "long" });
+  $("semRango").textContent = mesTxt(vie) === mesTxt(jue)
+    ? "Viernes " + vie.getDate() + " – jueves " + jue.getDate() + " de " + mesTxt(jue)
+    : "Viernes " + vie.getDate() + " de " + mesTxt(vie) + " – jueves " + jue.getDate() + " de " + mesTxt(jue);
   $("semHoy").hidden = semanaOffset === 0;
   $("semanaEstado").textContent = ""; $("semanaEstado").className = "estado-sem";
-  construirSemana(lunes);
+  construirSemana(vie);
   pintarSemana();
-  desuscribirSemana = onSnapshot(ref,
+  const subs = [[refA, ["viernes", "sabado", "domingo"]], [refB, ["lunes", "martes", "miercoles", "jueves"]]].map(([ref, dias]) => onSnapshot(ref,
     (snap) => {
-      if (ref !== semanaRef) return;
+      if (marca !== semanaRef) return;
       if (!snap.exists() && semanaOffset === 0) migrarMenuAntiguo(ref);
-      semana = snap.exists() ? snap.data() : {};
+      const datos = snap.exists() ? snap.data() : {};
+      dias.forEach((d) => { if (datos[d]) semana[d] = datos[d]; else delete semana[d]; });
       pintarSemana();
     },
     (e) => mostrarEstado("⚠️ No se puede leer la semana (" + ((e && e.code) || "error") + "). Revisa las reglas de Firebase.", true)
-  );
+  ));
+  desuscribirSemana = () => subs.forEach((f) => f());
 }
 
 function cambiarSemana(delta) {
@@ -1144,22 +1170,25 @@ function iniciarPlatos() { onSnapshot(platosCol,
 ); }
 
 // ---------- Vista mensual (cuadros por día) ----------
-let modoMenu = "semana";
-try { if (localStorage.getItem("modoMenu") === "mes") modoMenu = "mes"; } catch (e) {}
+let modoMenu = "mes"; // la pestaña Semana abre el calendario; "+" abre la vista semanal
 let mesOffset = 0; // 0 = este mes
 let mesSubs = [];
 let mesDatos = {};
 let mesCargado = false;
 
 function primeroDeMes(offset) { const h = new Date(); h.setHours(12, 0, 0, 0); h.setDate(1); h.setMonth(h.getMonth() + offset); return h; }
-function textoComida(d, tipo) {
-  if (!d) return "";
+function textoComida(d, tipo) { // lista de [nombre o "", texto]
+  if (!d) return [];
   if (d[tipo + "_dos"]) {
-    const a = (d[tipo + "_alex"] || "").trim(), b = (d[tipo + "_ana"] || "").trim();
-    if (a && b) return a === b ? a : "Alex: " + a + " · Ana: " + b;
-    return a ? "Alex: " + a : b ? "Ana: " + b : (d[tipo] || "").trim();
+    const ana = (d[tipo + "_ana"] || "").trim(), alex = (d[tipo + "_alex"] || "").trim();
+    if (ana && alex && ana === alex) return [["", ana]];
+    const r = [];
+    if (ana) r.push(["Ana", ana]);
+    if (alex) r.push(["Alex", alex]);
+    if (r.length) return r;
   }
-  return (d[tipo] || "").trim();
+  const t = (d[tipo] || "").trim();
+  return t ? [["", t]] : [];
 }
 
 // La semana de comidas va de viernes a jueves
@@ -1217,11 +1246,17 @@ function pintarMes() {
       const dn = document.createElement("small"); dn.textContent = CORTO[idx];
       const nn = document.createElement("b"); nn.textContent = f.getDate();
       num.append(dn, nn); cel.appendChild(num);
-      TIPOS.forEach(([tipo]) => {
-        const txt = textoComida(d, tipo);
-        const c = document.createElement("span"); c.className = "mc " + tipo + (txt ? "" : " vacia");
-        const ct = document.createElement("span"); ct.textContent = txt || "—"; c.appendChild(ct);
-        cel.appendChild(c);
+      TIPOS.forEach(([tipo, etiqueta]) => {
+        const partes = textoComida(d, tipo);
+        const bl = document.createElement("span"); bl.className = "mbloque";
+        const et = document.createElement("small"); et.className = "metq " + tipo; et.textContent = etiqueta;
+        const c = document.createElement("span"); c.className = "mc " + tipo + (partes.length ? "" : " vacia");
+        if (!partes.length) { const ct = document.createElement("span"); ct.className = "mt"; ct.textContent = "—"; c.appendChild(ct); }
+        partes.forEach(([quien, txt]) => {
+          if (quien) { const q = document.createElement("span"); q.className = "mq"; q.textContent = quien + ":"; c.appendChild(q); }
+          const ct = document.createElement("span"); ct.className = "mt"; ct.textContent = txt; c.appendChild(ct);
+        });
+        bl.append(et, c); cel.appendChild(bl);
       });
       cel.onclick = () => irADia(lunes, idx);
       rej.appendChild(cel);
@@ -1236,35 +1271,43 @@ function pintarMes() {
   }
 }
 
-// Al tocar un día del mes se abre su semana y se va a ese día
+// Al tocar un día del mes se abre su semana (viernes a jueves) y se va a ese día
 function irADia(lunes, idx) {
-  const dif = Math.round((lunes - lunesDe(0)) / (7 * 864e5));
+  const f = sumarDias(lunes, idx);
+  const vieF = sumarDias(f, -((f.getDay() + 2) % 7));
   volcarPendientes();
-  semanaOffset = dif;
+  semanaOffset = Math.round((vieF - viernesDe(0)) / (7 * 864e5));
   ponerModo("semana");
   cargarSemana();
-  const card = $("semana").children[idx];
+  const card = $("semana").children[ORDEN_MES.indexOf(idx)];
   if (card) {
     requestAnimationFrame(() => {
-      const y = card.getBoundingClientRect().top + window.scrollY - 92;
+      const y = card.getBoundingClientRect().top + window.scrollY - alturaTop();
       window.scrollTo({ top: y, behavior: "smooth" });
       card.classList.remove("destello"); void card.offsetWidth; card.classList.add("destello");
     });
   }
 }
+// Botón "+" de la cabecera: abre la vista semanal en la semana en curso
+function abrirSemanaActual() {
+  volcarPendientes();
+  semanaOffset = 0;
+  ponerModo("semana");
+  cargarSemana();
+  window.scrollTo(0, 0);
+}
 
 function ponerModo(m) {
   modoMenu = m;
-  try { localStorage.setItem("modoMenu", m); } catch (e) {}
   $("modoSemana").hidden = m !== "semana";
   $("modoMes").hidden = m !== "mes";
-  document.querySelectorAll("#modoSeg button").forEach((b) => b.classList.toggle("on", b.dataset.modo === m));
   if (vista === "semana") $("titulo").textContent = m === "mes" ? "Comida mensual" : "Comida semanal";
   modoMesVisible();
   if (m === "mes") { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); volcarPendientes(); if (!mesCargado) cargarMes(); else { mesIrAHoy = mesOffset === 0; pintarMes(); } }
   else pintarSemana();
 }
-document.querySelectorAll("#modoSeg button").forEach((b) => { b.onclick = () => { ponerModo(b.dataset.modo); window.scrollTo(0, 0); }; });
+$("plusBtn").onclick = abrirSemanaActual;
+$("volverMes").onclick = () => { ponerModo("mes"); };
 $("mesPrev").onclick = () => { mesOffset--; cargarMes(); };
 $("mesNext").onclick = () => { mesOffset++; cargarMes(); };
 $("mesHoy").onclick = () => {
@@ -1284,6 +1327,7 @@ window.addEventListener("resize", () => { if (modoMenu === "mes") ajustarAltoMes
 function modoMesVisible() {
   const ver = vista === "semana" && modoMenu === "mes";
   $("mesHoy").hidden = !ver;
+  $("plusBtn").hidden = !ver;
   document.documentElement.classList.toggle("snap-mes", ver);
   if (ver) ajustarAltoMes();
 }
@@ -1304,11 +1348,12 @@ function iniciarLista() { onSnapshot(col,
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 19, f: "20 dic 2026", c: [
-  "En la vista Mes cada semana ocupa toda la pantalla, con letras más grandes y claras.",
-  "Se sigue pasando de semana desplazando hacia arriba o abajo.",
-  "Botón \"Hoy\" abajo a la derecha que te lleva a la semana en curso.",
-  "El día de hoy queda remarcado con un recuadro granate."
+const VER = { a: "26", m: "12", n: 20, f: "20 dic 2026", c: [
+  "Calendario: cada día tiene los bloques \"Comida\" y \"Cena\" con su etiqueta encima y algo más separados.",
+  "Cuando hay dos comidas o dos cenas, se ve el nombre (Ana: / Alex:) en una fila y la comida en otra.",
+  "Números de día algo más pequeños y nombres de los días sin negrita.",
+  "Botón \"+\" en la cabecera, junto a \"Comida mensual\", que abre la vista semanal para escribir las comidas.",
+  "La vista semanal va ahora de viernes a jueves, igual que el calendario."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
