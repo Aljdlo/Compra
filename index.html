@@ -903,7 +903,8 @@ function mostrarEstado(texto, error) {
 }
 
 function guardarCampo(ref, dia, clave, valor) {
-  setDoc(ref, { [dia]: { [clave]: valor } }, { merge: true })
+  const campo = dia === "viernes2" ? "viernes" : dia; // el viernes siguiente se guarda como "viernes" de su semana
+  setDoc(ref, { [campo]: { [clave]: valor } }, { merge: true })
     .then(() => mostrarEstado("✓ Guardado", false))
     .catch((e) => mostrarEstado("⚠️ No se pudo guardar (" + ((e && e.code) || "error") + "). Revisa las reglas de Firebase.", true));
 }
@@ -961,9 +962,10 @@ function construirSemana(vie) {
   Object.keys(campos).forEach((k) => delete campos[k]);
   Object.keys(bloques).forEach((k) => delete bloques[k]);
   const hoyId = idSemana(new Date());
-  ORDEN_MES.forEach((idx, k) => {
+  // 8 tarjetas: de viernes a jueves y, al final, el viernes siguiente (el mismo que abre la próxima semana)
+  ORDEN_MES.concat([4]).forEach((idx, k) => {
     const nombre = DIAS[idx];
-    const dia = DIA_ID[idx];
+    const dia = k === 7 ? "viernes2" : DIA_ID[idx];
     const fecha = sumarDias(vie, k);
     const esHoy = idSemana(fecha) === hoyId;
     const ref = refPorDia[dia];
@@ -1022,7 +1024,7 @@ function cargarSemana() {
   const refB = doc(db, "menu", idSemana(lunesDeFecha(jue))); // lunes a jueves
   const marca = {}; semanaRef = marca; semana = {};
   ["viernes", "sabado", "domingo"].forEach((d) => { refPorDia[d] = refA; });
-  ["lunes", "martes", "miercoles", "jueves"].forEach((d) => { refPorDia[d] = refB; });
+  ["lunes", "martes", "miercoles", "jueves", "viernes2"].forEach((d) => { refPorDia[d] = refB; });
   const mesTxt = (f) => f.toLocaleDateString("es-ES", { month: "long" });
   $("semRango").textContent = mesTxt(vie) === mesTxt(jue)
     ? "Viernes " + vie.getDate() + " – jueves " + jue.getDate() + " de " + mesTxt(jue)
@@ -1031,12 +1033,12 @@ function cargarSemana() {
   $("semanaEstado").textContent = ""; $("semanaEstado").className = "estado-sem";
   construirSemana(vie);
   pintarSemana();
-  const subs = [[refA, ["viernes", "sabado", "domingo"]], [refB, ["lunes", "martes", "miercoles", "jueves"]]].map(([ref, dias]) => onSnapshot(ref,
+  const subs = [[refA, ["viernes", "sabado", "domingo"]], [refB, ["lunes", "martes", "miercoles", "jueves", "viernes2"]]].map(([ref, dias]) => onSnapshot(ref,
     (snap) => {
       if (marca !== semanaRef) return;
       if (!snap.exists() && semanaOffset === 0) migrarMenuAntiguo(ref);
       const datos = snap.exists() ? snap.data() : {};
-      dias.forEach((d) => { if (datos[d]) semana[d] = datos[d]; else delete semana[d]; });
+      dias.forEach((d) => { const c = d === "viernes2" ? "viernes" : d; if (datos[c]) semana[d] = datos[c]; else delete semana[d]; });
       pintarSemana();
     },
     (e) => mostrarEstado("⚠️ No se puede leer la semana (" + ((e && e.code) || "error") + "). Revisa las reglas de Firebase.", true)
@@ -1053,7 +1055,7 @@ function cambiarSemana(delta) {
 
 function pintarSemana() {
   // 1) mostrar un campo o dos según el botón
-  DIA_ID.forEach((dia) => TIPOS.forEach(([tipo]) => {
+  DIA_ID.concat(["viernes2"]).forEach((dia) => TIPOS.forEach(([tipo]) => {
     const b = bloques[dia + "." + tipo]; if (!b) return;
     const dos = !!(semana[dia] || {})[tipo + "_dos"];
     b.unico.hidden = dos; b.dual.hidden = !dos;
@@ -1379,10 +1381,9 @@ function iniciarLista() { onSnapshot(col,
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 23, f: "20 dic 2026", c: [
-  "Nueva estética Liquid Glass de iOS en toda la app: cristal más desenfocado y con brillo en los bordes.",
-  "Botones de cristal tintado (+, Hoy, Guardar, selección activa) y ventanas y menús translúcidos.",
-  "Las etiquetas de comida y cena son gotas de cristal tintado, y los botones se hunden ligeramente al tocarlos."
+const VER = { a: "26", m: "12", n: 24, f: "20 dic 2026", c: [
+  "La vista semanal donde se escriben las comidas muestra también el viernes siguiente al final, igual que el calendario.",
+  "Lo que escribas en ese viernes es lo mismo que verás al abrir la semana siguiente."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
