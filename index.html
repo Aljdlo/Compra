@@ -361,6 +361,66 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hist-linea .hist-dib,.hist-linea .hist-dib svg{width:26px;height:26px;font-size:19px}
 .hist-linea .q{color:var(--muted);font-size:12px;font-weight:600;text-align:right}
 .hist-vacio{color:var(--muted);text-align:center;padding:24px 8px;font-weight:600}
+
+/* Contraste en modo oscuro (26.12.00030) */
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .msem{background:rgba(30,8,14,.62);background-image:none;border-color:rgba(255,255,255,.14)}
+:root:not([data-theme="light"]) .msem.actual{background:rgba(30,8,14,.62);background-image:linear-gradient(135deg,rgba(241,177,178,.10),rgba(232,184,74,.05) 85%);border-color:var(--ac)}
+:root:not([data-theme="light"]) .msem-cab{color:#f4dde1;border-bottom-color:rgba(255,255,255,.10)}
+:root:not([data-theme="light"]) .msem.actual .msem-cab{color:#ffc9cb}
+:root:not([data-theme="light"]) .mdia{background:rgba(18,4,9,.45);background-image:none;border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+:root:not([data-theme="light"]) .mdia.finde{background:rgba(18,4,9,.45);background-image:linear-gradient(135deg,rgba(232,184,74,.10),rgba(232,184,74,.03) 80%);border-color:rgba(232,184,74,.30)}
+:root:not([data-theme="light"]) .mdia.hoy{background:rgba(18,4,9,.45);background-image:linear-gradient(135deg,rgba(241,177,178,.14),rgba(232,184,74,.06) 85%);border-color:var(--ac)}
+:root:not([data-theme="light"]) .mdia.pasado{background:rgba(10,2,5,.42);background-image:none;border-color:rgba(255,255,255,.07);filter:none}
+:root:not([data-theme="light"]) .mdia.pasado .mc,:root:not([data-theme="light"]) .mdia.pasado .metq{opacity:.62}
+:root:not([data-theme="light"]) .mnum small{color:#e6c9ce;font-weight:700}
+:root:not([data-theme="light"]) .mnum b{color:#fff;font-weight:700}
+:root:not([data-theme="light"]) .mdia.finde .mnum small,:root:not([data-theme="light"]) .mdia.finde .mnum b{color:#f6cd6a}
+:root:not([data-theme="light"]) .mdia.pasado .mnum small,:root:not([data-theme="light"]) .mdia.pasado .mnum b{color:#a98d92}
+:root:not([data-theme="light"]) .mdia.hoy .mnum small{color:#ffc9cb}
+:root:not([data-theme="light"]) .metq{font-weight:700}
+:root:not([data-theme="light"]) .metq.comida{color:#f6cd6a}
+:root:not([data-theme="light"]) .metq.cena{color:#ffb4b8}
+:root:not([data-theme="light"]) .mc{font-size:13.5px;font-weight:500;color:#fff}
+:root:not([data-theme="light"]) .mc.comida{background:rgba(232,184,74,.17);border-left-color:#f0bd4c;color:#fff}
+:root:not([data-theme="light"]) .mc.cena{background:rgba(241,140,150,.17);border-left-color:#f59aa2;color:#fff}
+:root:not([data-theme="light"]) .mc.vacia{opacity:.45;color:#d9bcc1;background:rgba(255,255,255,.05)}
+:root:not([data-theme="light"]) .mc .mq{color:#ffe7a8}
+:root:not([data-theme="light"]) .mc.cena .mq{color:#ffd0d3}
+:root:not([data-theme="light"]) .tabbar{background:rgba(34,9,16,.78);background-image:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,0) 60%);border-color:rgba(255,255,255,.14)}
+:root:not([data-theme="light"]) .tabbar .drawer-item{color:#e9cdd2}
+:root:not([data-theme="light"]) .tabbar .drawer-item.on{color:#fff;background:rgba(241,177,178,.22);background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 60%)}
+:root:not([data-theme="light"]) .dia{background:rgba(30,8,14,.55);background-image:none}
+:root:not([data-theme="light"]) .dia .mc,:root:not([data-theme="light"]) .dia textarea{color:#fff}
+}
+:root[data-theme="dark"] .msem{background:rgba(30,8,14,.62);background-image:none;border-color:rgba(255,255,255,.14)}
+:root[data-theme="dark"] .msem.actual{background:rgba(30,8,14,.62);background-image:linear-gradient(135deg,rgba(241,177,178,.10),rgba(232,184,74,.05) 85%);border-color:var(--ac)}
+:root[data-theme="dark"] .msem-cab{color:#f4dde1;border-bottom-color:rgba(255,255,255,.10)}
+:root[data-theme="dark"] .msem.actual .msem-cab{color:#ffc9cb}
+:root[data-theme="dark"] .mdia{background:rgba(18,4,9,.45);background-image:none;border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+:root[data-theme="dark"] .mdia.finde{background:rgba(18,4,9,.45);background-image:linear-gradient(135deg,rgba(232,184,74,.10),rgba(232,184,74,.03) 80%);border-color:rgba(232,184,74,.30)}
+:root[data-theme="dark"] .mdia.hoy{background:rgba(18,4,9,.45);background-image:linear-gradient(135deg,rgba(241,177,178,.14),rgba(232,184,74,.06) 85%);border-color:var(--ac)}
+:root[data-theme="dark"] .mdia.pasado{background:rgba(10,2,5,.42);background-image:none;border-color:rgba(255,255,255,.07);filter:none}
+:root[data-theme="dark"] .mdia.pasado .mc,:root[data-theme="dark"] .mdia.pasado .metq{opacity:.62}
+:root[data-theme="dark"] .mnum small{color:#e6c9ce;font-weight:700}
+:root[data-theme="dark"] .mnum b{color:#fff;font-weight:700}
+:root[data-theme="dark"] .mdia.finde .mnum small,:root[data-theme="dark"] .mdia.finde .mnum b{color:#f6cd6a}
+:root[data-theme="dark"] .mdia.pasado .mnum small,:root[data-theme="dark"] .mdia.pasado .mnum b{color:#a98d92}
+:root[data-theme="dark"] .mdia.hoy .mnum small{color:#ffc9cb}
+:root[data-theme="dark"] .metq{font-weight:700}
+:root[data-theme="dark"] .metq.comida{color:#f6cd6a}
+:root[data-theme="dark"] .metq.cena{color:#ffb4b8}
+:root[data-theme="dark"] .mc{font-size:13.5px;font-weight:500;color:#fff}
+:root[data-theme="dark"] .mc.comida{background:rgba(232,184,74,.17);border-left-color:#f0bd4c;color:#fff}
+:root[data-theme="dark"] .mc.cena{background:rgba(241,140,150,.17);border-left-color:#f59aa2;color:#fff}
+:root[data-theme="dark"] .mc.vacia{opacity:.45;color:#d9bcc1;background:rgba(255,255,255,.05)}
+:root[data-theme="dark"] .mc .mq{color:#ffe7a8}
+:root[data-theme="dark"] .mc.cena .mq{color:#ffd0d3}
+:root[data-theme="dark"] .tabbar{background:rgba(34,9,16,.78);background-image:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,0) 60%);border-color:rgba(255,255,255,.14)}
+:root[data-theme="dark"] .tabbar .drawer-item{color:#e9cdd2}
+:root[data-theme="dark"] .tabbar .drawer-item.on{color:#fff;background:rgba(241,177,178,.22);background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 60%)}
+:root[data-theme="dark"] .dia{background:rgba(30,8,14,.55);background-image:none}
+:root[data-theme="dark"] .dia .mc,:root[data-theme="dark"] .dia textarea{color:#fff}
 </style>
 </head>
 <body>
@@ -1628,10 +1688,9 @@ $("histModal").onclick = (e) => { if (e.target === $("histModal")) cerrarHistori
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 29, f: "21 dic 2026", c: [
-  "Historial de compras: pulsa el botón de arriba a la izquierda. Separado por años, con lo más comprado, compras por mes y quién lo compró.",
-  "Cada producto que marcas como comprado se guarda en el historial. Si lo vuelves a poner en la lista enseguida, se quita del historial.",
-  "29 dibujos nuevos (versión anterior): atún, ketchup, barbacoa, gel, champú, jamón, salchichas, cerveza, fruta y más."
+const VER = { a: "26", m: "12", n: 30, f: "21 dic 2026", c: [
+  "Más contraste en modo oscuro: los cuadros del calendario son más oscuros y los textos, más claros y algo más gruesos.",
+  "Las etiquetas COMIDA y CENA y los días se leen mejor, y la barra de abajo también."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
