@@ -465,6 +465,23 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ing-vacio{color:var(--muted);font-size:14px;margin:0 6px}
 .rec-txt{white-space:pre-wrap;line-height:1.45;font-size:15.5px;padding:12px 14px;border-radius:16px;border:1px solid var(--glass-b);background:var(--glass-in);box-shadow:var(--hi);overflow-wrap:break-word}
 .rec-txt.vacia{color:var(--muted);font-size:14px}
+
+/* Lista de platos compacta estilo Ajustes (26.12.00033) */
+.buscar-fijo{position:sticky;top:var(--top-h,82px);z-index:14;margin:-14px -16px 8px;padding:10px 16px 8px;background:var(--glass-top);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+.buscar-fijo .buscar-plato{margin:0}
+#platosItems{border-radius:22px;overflow:hidden;background:var(--glass);background-image:var(--sheen);border:1px solid var(--edge,var(--glass-b));box-shadow:var(--hi),var(--sh);-webkit-backdrop-filter:blur(30px) saturate(200%);backdrop-filter:blur(30px) saturate(200%)}
+#platosItems:empty{display:none}
+.pl-fila{display:grid;grid-template-columns:34px 1fr auto 14px;align-items:center;gap:12px;width:100%;padding:0 14px 0 12px;min-height:52px;border:0;background:none;color:var(--text);text-align:left;font:inherit;cursor:pointer;position:relative}
+.pl-fila + .pl-fila::before{content:"";position:absolute;top:0;left:58px;right:0;height:1px;background:var(--line)}
+.pl-fila:active{background:var(--ac-soft)}
+.pl-ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:20px;line-height:1;background:var(--ac-soft);overflow:hidden}
+.pl-ico svg{width:28px;height:28px}
+.pl-nom{font-size:16.5px;font-weight:500;padding:13px 0;min-width:0;overflow-wrap:break-word}
+.pl-sub{font-size:13px;color:var(--muted);font-weight:500;white-space:nowrap}
+.pl-chev{color:var(--muted);font-size:20px;line-height:1;opacity:.7}
+.plato-mas{position:fixed;z-index:24;right:16px;bottom:calc(max(12px,calc(env(safe-area-inset-bottom) - 8px)) + 84px);width:54px;height:54px;border-radius:50%;font-size:30px;font-weight:500;line-height:1;padding:0;display:grid;place-items:center;border:1px solid rgba(255,255,255,.45);color:var(--on-ac);background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0) 55%),color-mix(in srgb,var(--ac) 88%,transparent);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px rgba(74,15,28,.3)}
+.plato-mas:active{transform:scale(.94)}
+#platosLista{padding-bottom:70px}
 </style>
 </head>
 <body>
@@ -539,11 +556,8 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 <section id="vista-platos" hidden>
   <div id="platosLista">
-    <div class="add">
-      <input type="text" id="platoNuevo" placeholder="Nuevo plato…" autocomplete="off" enterkeyhint="done">
-      <button class="btn" id="platoAdd" aria-label="Crear plato">+</button>
-    </div>
-    <div class="buscar-plato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="platoBuscar" placeholder="Buscar plato o ingrediente…" autocomplete="off" enterkeyhint="search"><button id="platoBuscarX" aria-label="Borrar búsqueda" hidden>✕</button></div>
+    <button class="plato-mas" id="platoAdd" aria-label="Nuevo plato">+</button>
+    <div class="buscar-fijo"><div class="buscar-plato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="platoBuscar" placeholder="Buscar plato o ingrediente…" autocomplete="off" enterkeyhint="search"><button id="platoBuscarX" aria-label="Borrar búsqueda" hidden>✕</button></div></div>
     <div class="estado-sem" id="platosStatus"></div>
     <div id="platosItems"></div>
   </div>
@@ -567,6 +581,13 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
   </div>
 </section>
 
+<div class="modal-bg" id="nuevoPlatoModal" hidden>
+  <div class="modal">
+    <h3>Nuevo plato</h3>
+    <input type="text" id="platoNuevo" placeholder="Nombre del plato" autocomplete="off" enterkeyhint="done" style="margin-top:12px">
+    <div class="modal-botones"><button id="nuevoPlatoCancelar">Cancelar</button><button class="pri" id="nuevoPlatoOk">Crear</button></div>
+  </div>
+</div>
 <div class="modal-bg" id="pasarModal" hidden>
   <div class="modal">
     <h3>Pasar a la lista</h3>
@@ -1365,13 +1386,17 @@ function renderPlatos() {
   $("platoBuscarX").hidden = !q;
   const visibles = [...platos].filter((p) => !q || normalizar(p.name || "").includes(q) || (p.ing || []).some((x) => normalizar(x.name || "").includes(q)));
   visibles.sort((a, b) => (a.name || "").localeCompare(b.name || "", "es")).forEach((p) => {
-    const d = document.createElement("div"); d.className = "item plato";
-    const n = document.createElement("span"); n.className = "name"; n.textContent = p.name;
+    const d = document.createElement("button"); d.className = "pl-fila";
+    const ico = document.createElement("span"); ico.className = "pl-ico";
+    let dib = dibujoDe(p.name, "");
+    if (dib === "🛒" && (p.ing || []).length) dib = dibujoDe(p.ing[0].name, adivinarCategoria(p.ing[0].name));
+    if (dib === "🛒") dib = "🍽️";
+    if (dib.startsWith("<svg")) ico.innerHTML = dib; else ico.textContent = dib; // los SVG son nuestros
+    const n = document.createElement("span"); n.className = "pl-nom"; n.textContent = p.name;
     const cuantos = (p.ing || []).length;
-    const sub = document.createElement("span"); sub.className = "sub";
-    sub.textContent = cuantos ? cuantos + (cuantos === 1 ? " ingrediente" : " ingredientes") : "";
-    const ch = document.createElement("span"); ch.className = "chev"; ch.textContent = "›";
-    d.append(n, sub, ch);
+    const sub = document.createElement("span"); sub.className = "pl-sub"; sub.textContent = cuantos ? String(cuantos) : "";
+    const ch = document.createElement("span"); ch.className = "pl-chev"; ch.textContent = "›";
+    d.append(ico, n, sub, ch);
     d.onclick = () => { platoAbierto = p.id; editPlato = false; renderPlatos(); window.scrollTo(0, 0); };
     lista.appendChild(d);
   });
@@ -1436,6 +1461,8 @@ function nuevoPlato() {
   const v = $("platoNuevo").value.trim(); if (!v) return;
   $("platoNuevo").value = "";
   const id = "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  $("nuevoPlatoModal").hidden = true;
+  platoAbierto = id; editPlato = true;
   setDoc(doc(db, "platos", id), { name: v, ing: [], receta: "", t: Date.now() })
     .catch((e) => { errorPlatos = "⚠️ No se pudo guardar (" + ((e && e.code) || "error") + "). Revisa las reglas de Firebase."; renderPlatos(); });
 }
@@ -1449,7 +1476,10 @@ function anadirIngrediente() {
   guardarPlato(p.id, { ing: [...(p.ing || []), { name: v, qty: qty || null, unit: qty ? unit : null }] });
 }
 
-$("platoAdd").onclick = nuevoPlato;
+$("platoAdd").onclick = () => { $("platoNuevo").value = ""; $("nuevoPlatoModal").hidden = false; setTimeout(() => $("platoNuevo").focus(), 60); };
+$("nuevoPlatoOk").onclick = nuevoPlato;
+$("nuevoPlatoCancelar").onclick = () => { $("nuevoPlatoModal").hidden = true; };
+$("nuevoPlatoModal").onclick = (e) => { if (e.target === $("nuevoPlatoModal")) $("nuevoPlatoModal").hidden = true; };
 $("platoNuevo").addEventListener("keydown", (e) => { if (e.key === "Enter") nuevoPlato(); });
 $("ingAdd").onclick = anadirIngrediente;
 $("ingNombre").addEventListener("keydown", (e) => { if (e.key === "Enter") anadirIngrediente(); });
@@ -1838,10 +1868,10 @@ $("histModal").onclick = (e) => { if (e.target === $("histModal")) cerrarHistori
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 32, f: "21 dic 2026", c: [
-  "Cada plato se abre en modo lectura: nombre sin recuadro, ingredientes en lista compacta con su dibujo y receta como texto.",
-  "Botón «Editar» arriba a la derecha para cambiar el nombre, los ingredientes y la receta (y «Listo» para terminar).",
-  "El botón «Pasar ingredientes a la lista» va debajo del nombre y es más pequeño."
+const VER = { a: "26", m: "12", n: 33, f: "21 dic 2026", c: [
+  "Lista de platos compacta, como los Ajustes del iPhone: un solo bloque con dibujo, nombre, nº de ingredientes y flecha.",
+  "El buscador queda siempre fijo arriba al desplazarte.",
+  "«Nuevo plato» ahora es un botón «+» abajo a la derecha; al crearlo se abre directamente para editarlo."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
