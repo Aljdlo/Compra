@@ -196,13 +196,13 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .mdia.hoy{border:2px solid var(--ac);background-image:linear-gradient(135deg,var(--ac-soft),rgba(232,184,74,.10) 85%);padding:7px 4px 7px}
 .mdia.hoy .mnum small{color:var(--ac)}
 .mdia.hoy .mnum b{background:var(--ac);color:var(--on-ac)}
-.mc{display:flex;flex-direction:column;min-height:0;font-size:13px;line-height:1.25;font-weight:400;padding:5px 4px 6px 6px;border-radius:9px;overflow:hidden}
+.mc{display:flex;flex-direction:column;min-height:0;font-size:11.5px;line-height:1.17;font-weight:400;padding:3px 3px 4px 5px;border-radius:8px;overflow:hidden}
 .mc .mt{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
-.mc .mq{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.mc .mq{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.02em}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mc .mq{color:#fff}}
 :root[data-theme="dark"] .mc .mq{color:#fff}
-.mc .mt + .mq{margin-top:6px}
-.mbloque{display:flex;flex-direction:column;gap:3px;min-height:0}
+.mc .mt + .mq{margin-top:3px}
+.mbloque{display:flex;flex-direction:column;gap:2px;min-height:0}
 .metq{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding-left:2px}
 .metq.comida{color:var(--gold-tx)}
 .metq.cena{color:var(--ac)}
@@ -381,7 +381,7 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :root:not([data-theme="light"]) .metq{font-weight:700}
 :root:not([data-theme="light"]) .metq.comida{color:#f6cd6a}
 :root:not([data-theme="light"]) .metq.cena{color:#ffb4b8}
-:root:not([data-theme="light"]) .mc{font-size:13.5px;font-weight:500;color:#fff}
+:root:not([data-theme="light"]) .mc{font-weight:500;color:#fff}
 :root:not([data-theme="light"]) .mc.comida{background:rgba(232,184,74,.17);border-left-color:#f0bd4c;color:#fff}
 :root:not([data-theme="light"]) .mc.cena{background:rgba(241,140,150,.17);border-left-color:#f59aa2;color:#fff}
 :root:not([data-theme="light"]) .mc.vacia{opacity:.45;color:#d9bcc1;background:rgba(255,255,255,.05)}
@@ -410,7 +410,7 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :root[data-theme="dark"] .metq{font-weight:700}
 :root[data-theme="dark"] .metq.comida{color:#f6cd6a}
 :root[data-theme="dark"] .metq.cena{color:#ffb4b8}
-:root[data-theme="dark"] .mc{font-size:13.5px;font-weight:500;color:#fff}
+:root[data-theme="dark"] .mc{font-weight:500;color:#fff}
 :root[data-theme="dark"] .mc.comida{background:rgba(232,184,74,.17);border-left-color:#f0bd4c;color:#fff}
 :root[data-theme="dark"] .mc.cena{background:rgba(241,140,150,.17);border-left-color:#f59aa2;color:#fff}
 :root[data-theme="dark"] .mc.vacia{opacity:.45;color:#d9bcc1;background:rgba(255,255,255,.05)}
@@ -421,6 +421,27 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :root[data-theme="dark"] .tabbar .drawer-item.on{color:#fff;background:rgba(241,177,178,.22);background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 60%)}
 :root[data-theme="dark"] .dia{background:rgba(30,8,14,.55);background-image:none}
 :root[data-theme="dark"] .dia .mc,:root[data-theme="dark"] .dia textarea{color:#fff}
+
+/* Buscador de platos y pasar ingredientes (26.12.00031) */
+.buscar-plato{display:flex;align-items:center;gap:8px;margin:2px 0 10px;padding:0 12px;border-radius:16px;background:var(--glass-in);border:1px solid var(--glass-b);box-shadow:var(--hi)}
+.buscar-plato svg{width:19px;height:19px;flex:none;color:var(--muted)}
+.buscar-plato input{flex:1;min-width:0;border:0 !important;background:none !important;box-shadow:none !important;padding:12px 0;font-size:16px;color:var(--text);outline:none;-webkit-appearance:none;appearance:none}
+.buscar-plato input::-webkit-search-cancel-button{display:none}
+.buscar-plato button{border:0;background:var(--line);color:var(--text);width:24px;height:24px;border-radius:50%;font-size:12px;flex:none;padding:0}
+.pasar-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 4px;padding:13px;border-radius:16px;font-size:15.5px;font-weight:700;border:1px solid var(--ac);background:var(--ac-soft);color:var(--ac);box-shadow:var(--hi)}
+.pasar-btn svg{width:20px;height:20px}
+.pasar-btn:disabled{opacity:.4}
+.pasar-sub{margin:2px 0 10px;color:var(--muted);font-size:14px}
+.pasar-todos{border:0;background:none;color:var(--ac);font-weight:700;font-size:15px;padding:4px 2px 10px}
+.pasar-fila{display:grid;grid-template-columns:26px 34px 1fr auto;align-items:center;gap:10px;padding:9px 6px;border-top:1px solid var(--line);cursor:pointer}
+.pasar-fila input{position:absolute;opacity:0;pointer-events:none}
+.pasar-fila .chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;color:transparent;font-size:14px;font-weight:900}
+.pasar-fila input:checked + .chk{background:var(--ac);border-color:var(--ac);color:var(--on-ac)}
+.pasar-fila .pn{font-weight:600;font-size:15.5px}
+.pasar-fila .pq{font-size:12.5px;color:var(--muted);font-weight:600}
+.pasar-fila .ya{font-size:11.5px;font-weight:700;color:var(--gold-tx);background:var(--gold-soft);padding:3px 8px;border-radius:9px;white-space:nowrap}
+.pasar-fila .hist-dib{width:32px;height:32px;font-size:23px}
+.pasar-fila .hist-dib svg{width:32px;height:32px}
 </style>
 </head>
 <body>
@@ -499,6 +520,7 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
       <input type="text" id="platoNuevo" placeholder="Nuevo plato…" autocomplete="off" enterkeyhint="done">
       <button class="btn" id="platoAdd" aria-label="Crear plato">+</button>
     </div>
+    <div class="buscar-plato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="platoBuscar" placeholder="Buscar plato o ingrediente…" autocomplete="off" enterkeyhint="search"><button id="platoBuscarX" aria-label="Borrar búsqueda" hidden>✕</button></div>
     <div class="estado-sem" id="platosStatus"></div>
     <div id="platosItems"></div>
   </div>
@@ -508,6 +530,7 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
     <div class="estado-sem" id="platoEstado"></div>
     <div class="etq">Ingredientes</div>
     <div id="platoIngs"></div>
+    <button class="pasar-btn" id="platoPasar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1l1.6-7.3H6.6"/></svg>Pasar ingredientes a la lista</button>
     <div class="add">
       <input type="text" id="ingNombre" placeholder="Añadir ingrediente…" autocomplete="off" enterkeyhint="done">
       <button class="btn" id="ingAdd" aria-label="Añadir ingrediente">+</button>
@@ -519,6 +542,15 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
   </div>
 </section>
 
+<div class="modal-bg" id="pasarModal" hidden>
+  <div class="modal">
+    <h3>Pasar a la lista</h3>
+    <p class="pasar-sub" id="pasarSub"></p>
+    <button class="pasar-todos" id="pasarTodos">Seleccionar todos</button>
+    <div id="pasarLista"></div>
+    <div class="modal-botones"><button id="pasarCancelar">Cancelar</button><button class="pri" id="pasarOk" disabled>Añadir</button></div>
+  </div>
+</div>
 <div class="modal-bg" id="histModal" hidden>
   <div class="modal hist">
     <h3>Historial de compras</h3>
@@ -1304,7 +1336,10 @@ function renderPlatos() {
   $("platoDetalle").hidden = !platoAbierto;
 
   const lista = $("platosItems"); lista.innerHTML = "";
-  [...platos].sort((a, b) => (a.name || "").localeCompare(b.name || "", "es")).forEach((p) => {
+  const q = normalizar($("platoBuscar").value.trim());
+  $("platoBuscarX").hidden = !q;
+  const visibles = [...platos].filter((p) => !q || normalizar(p.name || "").includes(q) || (p.ing || []).some((x) => normalizar(x.name || "").includes(q)));
+  visibles.sort((a, b) => (a.name || "").localeCompare(b.name || "", "es")).forEach((p) => {
     const d = document.createElement("div"); d.className = "item plato";
     const n = document.createElement("span"); n.className = "name"; n.textContent = p.name;
     const cuantos = (p.ing || []).length;
@@ -1317,7 +1352,7 @@ function renderPlatos() {
   });
   const st = $("platosStatus");
   if (errorPlatos) { st.textContent = errorPlatos; st.className = "estado-sem error"; }
-  else { st.textContent = platos.length ? "" : "Aún no hay platos. Añade el primero arriba."; st.className = "estado-sem"; }
+  else { st.textContent = !platos.length ? "Aún no hay platos. Añade el primero arriba." : (q && !visibles.length ? "Ningún plato coincide con «" + $("platoBuscar").value.trim() + "»." : ""); st.className = "estado-sem"; }
 
   if (abierto) pintarDetalle(abierto);
 }
@@ -1331,6 +1366,7 @@ function pintarDetalle(p) {
 
   const cont = $("platoIngs"); cont.innerHTML = "";
   const ing = p.ing || [];
+  $("platoPasar").disabled = !ing.length;
   if (!ing.length) {
     const h = document.createElement("div"); h.className = "hint"; h.textContent = "Aún no hay ingredientes."; cont.appendChild(h);
   }
@@ -1373,6 +1409,75 @@ $("platoNuevo").addEventListener("keydown", (e) => { if (e.key === "Enter") nuev
 $("ingAdd").onclick = anadirIngrediente;
 $("ingNombre").addEventListener("keydown", (e) => { if (e.key === "Enter") anadirIngrediente(); });
 $("platoVolver").onclick = () => { volcarPlatos(); platoAbierto = null; renderPlatos(); };
+// Buscador de platos (busca por nombre del plato o por sus ingredientes)
+$("platoBuscar").addEventListener("input", () => renderPlatos());
+$("platoBuscarX").onclick = () => { $("platoBuscar").value = ""; renderPlatos(); $("platoBuscar").focus(); };
+
+// Pasar ingredientes de un plato a la lista de la compra
+let pasarSel = [];
+function enLista(nombre) { return items.some((i) => !i.done && normalizar(i.name) === normalizar(nombre)); }
+function abrirPasar() {
+  const p = platos.find((x) => x.id === platoAbierto); if (!p) return;
+  const ing = p.ing || []; if (!ing.length) return;
+  volcarPlatos();
+  pasarSel = ing.map(() => false);
+  $("pasarSub").textContent = "Elige qué ingredientes de «" + p.name + "» quieres añadir a la lista de la compra.";
+  const cont = $("pasarLista"); cont.innerHTML = "";
+  ing.forEach((x, i) => {
+    const fila = document.createElement("label"); fila.className = "pasar-fila";
+    const c = document.createElement("input"); c.type = "checkbox";
+    const chk = document.createElement("span"); chk.className = "chk"; chk.textContent = "✓";
+    c.onchange = () => { pasarSel[i] = c.checked; contarPasar(); };
+    const txt = document.createElement("span");
+    const pn = document.createElement("div"); pn.className = "pn"; pn.textContent = x.name; txt.appendChild(pn);
+    if (x.qty) { const pq = document.createElement("div"); pq.className = "pq"; pq.textContent = x.qty + " " + (x.unit || "ud"); txt.appendChild(pq); }
+    const extra = document.createElement("span");
+    if (enLista(x.name)) { extra.className = "ya"; extra.textContent = "Ya en la lista"; }
+    fila.append(c, chk, dibujoHist(x.name, adivinarCategoria(x.name)), txt, extra);
+    // el input va dentro del label: tocar la fila marca o desmarca
+    fila.insertBefore(c, chk);
+    cont.appendChild(fila);
+  });
+  contarPasar();
+  $("pasarModal").hidden = false;
+}
+function contarPasar() {
+  const n = pasarSel.filter(Boolean).length;
+  $("pasarOk").disabled = !n;
+  $("pasarOk").textContent = n ? "Añadir " + n : "Añadir";
+  $("pasarTodos").textContent = n === pasarSel.length ? "Quitar todos" : "Seleccionar todos";
+}
+$("pasarTodos").onclick = () => {
+  const todos = pasarSel.filter(Boolean).length !== pasarSel.length;
+  document.querySelectorAll("#pasarLista input").forEach((c, i) => { c.checked = todos; pasarSel[i] = todos; });
+  contarPasar();
+};
+function cerrarPasar() { $("pasarModal").hidden = true; }
+$("pasarCancelar").onclick = cerrarPasar;
+$("pasarModal").onclick = (e) => { if (e.target === $("pasarModal")) cerrarPasar(); };
+$("pasarOk").onclick = () => {
+  const p = platos.find((x) => x.id === platoAbierto); if (!p) return cerrarPasar();
+  let anadidos = 0, yaEstaban = 0;
+  (p.ing || []).forEach((x, i) => {
+    if (!pasarSel[i]) return;
+    const nombre = (x.name || "").trim(); if (!nombre) return;
+    if (enLista(nombre)) { yaEstaban++; return; }
+    const cant = x.qty ? { qty: x.qty, unit: x.unit || "ud" } : {};
+    const previo = items.find((it) => it.done && normalizar(it.name) === normalizar(nombre));
+    if (previo) save(() => updateDoc(doc(db, "compra", previo.id), Object.assign({ done: false, by: usuario, t: Date.now(), prio: "", nourge: false }, cant)));
+    else {
+      const id = "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + i;
+      save(() => setDoc(doc(db, "compra", id), { name: nombre, cat: adivinarCategoria(nombre), done: false, t: Date.now(), by: usuario, prio: "", qty: x.qty || null, unit: x.qty ? (x.unit || "ud") : null }));
+    }
+    anadidos++;
+  });
+  cerrarPasar();
+  const msg = (anadidos ? (anadidos === 1 ? "1 ingrediente añadido" : anadidos + " ingredientes añadidos") + " a la lista." : "") + (yaEstaban ? " " + yaEstaban + (yaEstaban === 1 ? " ya estaba" : " ya estaban") + " en la lista." : "");
+  const est = $("platoEstado"); est.textContent = "✓ " + msg.trim(); est.className = "estado-sem ok";
+  clearTimeout(abrirPasar.t); abrirPasar.t = setTimeout(() => { if (est.textContent.startsWith("✓")) { est.textContent = ""; est.className = "estado-sem"; } }, 4000);
+};
+$("platoPasar").onclick = abrirPasar;
+
 $("platoBorrar").onclick = () => {
   if (!platoAbierto || !window.confirm("¿Eliminar este plato con sus ingredientes y su receta?")) return;
   const id = platoAbierto; platoAbierto = null; renderPlatos();
@@ -1528,7 +1633,7 @@ function ponerModo(m) {
   modoMenu = m;
   $("modoSemana").hidden = m !== "semana";
   $("modoMes").hidden = m !== "mes";
-  if (vista === "semana") $("titulo").textContent = m === "mes" ? "Comida mensual" : "Comida semanal";
+  if (vista === "semana") $("titulo").textContent = "Comida semanal";
   modoMesVisible();
   if (m === "mes") { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); volcarPendientes(); if (!mesCargado) cargarMes(); else { mesIrAHoy = mesOffset === 0; pintarMes(); } }
   else pintarSemana();
@@ -1688,9 +1793,11 @@ $("histModal").onclick = (e) => { if (e.target === $("histModal")) cerrarHistori
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 30, f: "21 dic 2026", c: [
-  "Más contraste en modo oscuro: los cuadros del calendario son más oscuros y los textos, más claros y algo más gruesos.",
-  "Las etiquetas COMIDA y CENA y los días se leen mejor, y la barra de abajo también."
+const VER = { a: "26", m: "12", n: 31, f: "21 dic 2026", c: [
+  "Comidas y cenas del calendario con letra más pequeña y compacta.",
+  "La pestaña Semana se llama siempre «Comida semanal».",
+  "Buscador en Nuestros platos favoritos (por nombre del plato o por ingrediente).",
+  "Botón «Pasar ingredientes a la lista» dentro de cada plato: eliges cuáles y se añaden a la compra."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
