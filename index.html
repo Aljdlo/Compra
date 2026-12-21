@@ -442,6 +442,29 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pasar-fila .ya{font-size:11.5px;font-weight:700;color:var(--gold-tx);background:var(--gold-soft);padding:3px 8px;border-radius:9px;white-space:nowrap}
 .pasar-fila .hist-dib{width:32px;height:32px;font-size:23px}
 .pasar-fila .hist-dib svg{width:32px;height:32px}
+
+/* Detalle de plato: lectura / edición (26.12.00032) */
+#platoDetalle.leyendo .solo-edit{display:none !important}
+#platoDetalle:not(.leyendo) .solo-lee{display:none !important}
+.plato-cab{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
+.plato-cab .volver{margin:0}
+.editar-btn{border:1px solid var(--glass-b);background:var(--glass-in);color:var(--ac);font-weight:700;font-size:15px;padding:7px 16px;border-radius:999px;box-shadow:var(--hi)}
+.editar-btn.on{background:var(--ac);border-color:var(--ac);color:var(--on-ac)}
+.plato-titulo{font-size:24px;font-weight:800;line-height:1.15;margin:4px 4px 8px;overflow-wrap:break-word}
+.pasar-btn{display:inline-flex;width:auto;margin:0 4px 4px;padding:7px 14px;font-size:14px;border-radius:999px;gap:6px}
+.pasar-btn svg{width:17px;height:17px}
+.ing-lista{border:1px solid var(--glass-b);background:var(--glass-in);border-radius:16px;overflow:hidden;box-shadow:var(--hi)}
+.ing-lista:empty{display:none}
+.ing-fila{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:10px;padding:7px 12px;min-height:40px;border-top:1px solid var(--line);font-size:15px}
+.ing-fila:first-child{border-top:0}
+.ing-fila .hist-dib,.ing-fila .hist-dib svg{width:26px;height:26px;font-size:19px}
+.ing-fila .iq{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.ing-fila .inom{min-width:0;overflow-wrap:break-word}
+.ing-fila.editable{grid-template-columns:26px 1fr auto 28px;cursor:pointer}
+.ing-fila .del{width:28px;height:28px;border-radius:50%;border:0;background:none;color:var(--muted);font-size:14px;padding:0}
+.ing-vacio{color:var(--muted);font-size:14px;margin:0 6px}
+.rec-txt{white-space:pre-wrap;line-height:1.45;font-size:15.5px;padding:12px 14px;border-radius:16px;border:1px solid var(--glass-b);background:var(--glass-in);box-shadow:var(--hi);overflow-wrap:break-word}
+.rec-txt.vacia{color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -525,20 +548,22 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
     <div id="platosItems"></div>
   </div>
   <div id="platoDetalle" hidden>
-    <button class="volver" id="platoVolver">‹ Nuestros platos</button>
-    <input type="text" id="platoNombre" aria-label="Nombre del plato" autocomplete="off">
+    <div class="plato-cab"><button class="volver" id="platoVolver">‹ Nuestros platos</button><button class="editar-btn" id="platoEditar">Editar</button></div>
+    <div class="plato-titulo solo-lee" id="platoTitulo"></div>
+    <input type="text" id="platoNombre" class="solo-edit" aria-label="Nombre del plato" autocomplete="off">
+    <div class="solo-lee"><button class="pasar-btn" id="platoPasar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1l1.6-7.3H6.6"/></svg>Pasar ingredientes a la lista</button></div>
     <div class="estado-sem" id="platoEstado"></div>
     <div class="etq">Ingredientes</div>
-    <div id="platoIngs"></div>
-    <button class="pasar-btn" id="platoPasar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1l1.6-7.3H6.6"/></svg>Pasar ingredientes a la lista</button>
-    <div class="add">
+    <div id="platoIngs" class="ing-lista"></div>
+    <div class="add solo-edit">
       <input type="text" id="ingNombre" placeholder="Añadir ingrediente…" autocomplete="off" enterkeyhint="done">
       <button class="btn" id="ingAdd" aria-label="Añadir ingrediente">+</button>
     </div>
-    <div class="cant-fila" id="cantIngBox"></div>
+    <div class="cant-fila solo-edit" id="cantIngBox"></div>
     <div class="etq">Receta</div>
-    <textarea class="rec-area" id="platoReceta" placeholder="Escribe aquí los pasos de la receta…"></textarea>
-    <button class="link-btn" id="platoBorrar">Eliminar este plato</button>
+    <div class="rec-txt solo-lee" id="platoRecTxt"></div>
+    <textarea class="rec-area solo-edit" id="platoReceta" placeholder="Escribe aquí los pasos de la receta…"></textarea>
+    <button class="link-btn solo-edit" id="platoBorrar">Eliminar este plato</button>
   </div>
 </section>
 
@@ -1347,7 +1372,7 @@ function renderPlatos() {
     sub.textContent = cuantos ? cuantos + (cuantos === 1 ? " ingrediente" : " ingredientes") : "";
     const ch = document.createElement("span"); ch.className = "chev"; ch.textContent = "›";
     d.append(n, sub, ch);
-    d.onclick = () => { platoAbierto = p.id; renderPlatos(); };
+    d.onclick = () => { platoAbierto = p.id; editPlato = false; renderPlatos(); window.scrollTo(0, 0); };
     lista.appendChild(d);
   });
   const st = $("platosStatus");
@@ -1357,35 +1382,55 @@ function renderPlatos() {
   if (abierto) pintarDetalle(abierto);
 }
 
+let editPlato = false;
 function pintarDetalle(p) {
+  const det = $("platoDetalle");
+  det.classList.toggle("leyendo", !editPlato);
+  const eb = $("platoEditar"); eb.textContent = editPlato ? "Listo" : "Editar"; eb.classList.toggle("on", editPlato);
+  $("platoTitulo").textContent = p.name;
   const nom = $("platoNombre");
   if (document.activeElement !== nom && nom.value !== p.name) nom.value = p.name;
   const rec = $("platoReceta");
   if (document.activeElement !== rec && rec.value !== (p.receta || "")) rec.value = p.receta || "";
-  autoAlto(rec);
+  if (editPlato) autoAlto(rec);
+  const rt = $("platoRecTxt"); rt.textContent = (p.receta || "").trim() || "Sin receta todavía. Pulsa Editar para escribirla."; rt.classList.toggle("vacia", !(p.receta || "").trim());
 
   const cont = $("platoIngs"); cont.innerHTML = "";
   const ing = p.ing || [];
   $("platoPasar").disabled = !ing.length;
+  const vacio = det.querySelector(".ing-vacio"); if (vacio) vacio.remove();
   if (!ing.length) {
-    const h = document.createElement("div"); h.className = "hint"; h.textContent = "Aún no hay ingredientes."; cont.appendChild(h);
+    const hnt = document.createElement("div"); hnt.className = "ing-vacio"; hnt.textContent = editPlato ? "Aún no hay ingredientes. Añádelos abajo." : "Aún no hay ingredientes. Pulsa Editar para añadirlos.";
+    cont.after(hnt);
   }
   ing.forEach((x, i) => {
-    const d = document.createElement("div"); d.className = "item";
-    const n = crearNombre(x); n.classList.add("edit");
-    n.onclick = () => abrirEditor("Editar ingrediente", x.name, x.qty, x.unit, (nombre, qty, unit) => {
-      const actual = ((platos.find((q) => q.id === p.id) || {}).ing || []).slice();
-      actual[i] = { name: nombre, qty: qty || null, unit: qty ? unit : null };
-      guardarPlato(p.id, { ing: actual });
-    });
-    const b = document.createElement("button"); b.className = "del"; b.textContent = "✕"; b.setAttribute("aria-label", "Quitar ingrediente");
-    b.onclick = () => {
-      const actual = ((platos.find((q) => q.id === p.id) || {}).ing || []).filter((_, j) => j !== i);
-      guardarPlato(p.id, { ing: actual });
-    };
-    d.append(n, b); cont.appendChild(d);
+    const d = document.createElement("div"); d.className = "ing-fila" + (editPlato ? " editable" : "");
+    const n = document.createElement("span"); n.className = "inom"; n.textContent = x.name;
+    const q = document.createElement("span"); q.className = "iq"; q.textContent = x.qty ? x.qty + " " + (x.unit || "ud") : "";
+    d.append(dibujoHist(x.name, adivinarCategoria(x.name)), n, q);
+    if (editPlato) {
+      d.onclick = () => abrirEditor("Editar ingrediente", x.name, x.qty, x.unit, (nombre, qty, unit) => {
+        const actual = ((platos.find((z) => z.id === p.id) || {}).ing || []).slice();
+        actual[i] = { name: nombre, qty: qty || null, unit: qty ? unit : null };
+        guardarPlato(p.id, { ing: actual });
+      });
+      const b = document.createElement("button"); b.className = "del"; b.textContent = "✕"; b.setAttribute("aria-label", "Quitar ingrediente");
+      b.onclick = (e) => {
+        e.stopPropagation();
+        const actual = ((platos.find((z) => z.id === p.id) || {}).ing || []).filter((_, j) => j !== i);
+        guardarPlato(p.id, { ing: actual });
+      };
+      d.appendChild(b);
+    }
+    cont.appendChild(d);
   });
 }
+$("platoEditar").onclick = () => {
+  if (editPlato) volcarPlatos();
+  editPlato = !editPlato;
+  renderPlatos();
+  if (!editPlato) window.scrollTo(0, 0);
+};
 
 function nuevoPlato() {
   const v = $("platoNuevo").value.trim(); if (!v) return;
@@ -1408,7 +1453,7 @@ $("platoAdd").onclick = nuevoPlato;
 $("platoNuevo").addEventListener("keydown", (e) => { if (e.key === "Enter") nuevoPlato(); });
 $("ingAdd").onclick = anadirIngrediente;
 $("ingNombre").addEventListener("keydown", (e) => { if (e.key === "Enter") anadirIngrediente(); });
-$("platoVolver").onclick = () => { volcarPlatos(); platoAbierto = null; renderPlatos(); };
+$("platoVolver").onclick = () => { volcarPlatos(); platoAbierto = null; editPlato = false; renderPlatos(); };
 // Buscador de platos (busca por nombre del plato o por sus ingredientes)
 $("platoBuscar").addEventListener("input", () => renderPlatos());
 $("platoBuscarX").onclick = () => { $("platoBuscar").value = ""; renderPlatos(); $("platoBuscar").focus(); };
@@ -1793,11 +1838,10 @@ $("histModal").onclick = (e) => { if (e.target === $("histModal")) cerrarHistori
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 31, f: "21 dic 2026", c: [
-  "Comidas y cenas del calendario con letra más pequeña y compacta.",
-  "La pestaña Semana se llama siempre «Comida semanal».",
-  "Buscador en Nuestros platos favoritos (por nombre del plato o por ingrediente).",
-  "Botón «Pasar ingredientes a la lista» dentro de cada plato: eliges cuáles y se añaden a la compra."
+const VER = { a: "26", m: "12", n: 32, f: "21 dic 2026", c: [
+  "Cada plato se abre en modo lectura: nombre sin recuadro, ingredientes en lista compacta con su dibujo y receta como texto.",
+  "Botón «Editar» arriba a la derecha para cambiar el nombre, los ingredientes y la receta (y «Listo» para terminar).",
+  "El botón «Pasar ingredientes a la lista» va debajo del nombre y es más pequeño."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
