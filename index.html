@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Celeste">
+<meta name="apple-mobile-web-app-title" content="Telmo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#fdf9fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3b1620" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
-<link rel="manifest" href="manifest.json?v=4">
-<title>Celeste</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=5">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+<link rel="manifest" href="manifest.json?v=5">
+<title>Telmo</title>
 <style>
 /* ===== Paleta (misma línea que Gastos) ===== */
 :root{--bg:#fdf9fa;--card:#fff;--text:#2a0d13;--muted:#8a6a70;--line:#ecd9dd;--ac:#b03a52;--on-ac:#fff;--ac-soft:rgba(176,58,82,.12);--gold:#d9a02a;--gold-tx:#9a6a06;--gold-soft:rgba(217,160,42,.18);--red:#e5484d;--logo1:#c96a73;--logo2:#d9a02a;
@@ -496,7 +496,7 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 </head>
 <body>
 <header class="top">
-<button class="menu-btn" id="menuBtn" aria-label="Menú" aria-haspopup="true"><img src="icon-192.png?v=4" alt=""></button>
+<button class="menu-btn" id="menuBtn" aria-label="Menú" aria-haspopup="true"><img src="icon-192.png?v=5" alt=""></button>
 <div class="user-pop izq" id="menuPop" hidden>
   <button id="histBtn">🧾 Historial de compras</button>
 </div>
@@ -554,7 +554,7 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <div class="status" id="status">Conectando…</div>
 <div class="pie">
   <button class="nube" id="nube" type="button" aria-label="Sincronizar con la nube"><span aria-hidden="true">☁️</span><span id="nubeTxt">Conectando…</span></button>
-  <button class="ver-fila" id="verBtn" type="button"><span>Versión de Celeste</span><span class="ver-num"><span id="verNum"></span><b>›</b></span></button>
+  <button class="ver-fila" id="verBtn" type="button"><span>Versión de Telmo</span><span class="ver-num"><span id="verNum"></span><b>›</b></span></button>
 </div>
 </section>
 
@@ -636,7 +636,7 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 </div>
 <div class="modal-bg" id="verModal" hidden>
   <div class="modal">
-    <h3>Versión de Celeste</h3>
+    <h3>Versión de Telmo</h3>
     <div class="ver-big" id="verBig"></div>
     <div class="sub" id="verFecha"></div>
     <ul id="verCambios"></ul>
@@ -666,8 +666,8 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 <div class="login" id="login" hidden>
   <div class="login-box">
-    <img src="icon-192.png?v=4" alt="">
-    <h2>Entrar en Celeste</h2>
+    <img src="icon-192.png?v=5" alt="">
+    <h2>Entrar en Telmo</h2>
     <input id="lgUser" type="text" placeholder="Usuario" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
     <input id="lgPass" type="password" placeholder="Contraseña" autocomplete="current-password">
     <div class="login-err" id="lgErr"></div>
@@ -1924,13 +1924,13 @@ $("histModal").onclick = (e) => { if (e.target === $("histModal")) cerrarHistori
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 36, f: "22 dic 2026", c: [
-  "Telmo, el osito, sale ahora en la tarjeta de saludo de la Lista."
+const VER = { a: "26", m: "12", n: 37, f: "22 dic 2026", c: [
+  "La app pasa a llamarse Telmo, con icono nuevo (T con carrito)."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
 $("verBtn").onclick = () => {
-  $("verBig").textContent = "Celeste " + verS();
+  $("verBig").textContent = "Telmo " + verS();
   $("verFecha").textContent = "Fecha de actualización: " + VER.f;
   const ul = $("verCambios"); ul.innerHTML = "";
   VER.c.forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });

@@ -1,5 +1,5 @@
-// Celeste: primero intenta la red (así ves siempre la última versión) y, sin conexión, usa la copia guardada.
-const C = "celeste-v1", F = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png"];
+// Telmo: primero intenta la red (así ves siempre la última versión) y, sin conexión, usa la copia guardada.
+const C = "telmo-v1", F = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(C).then((c) => c.addAll(F)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== C).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
