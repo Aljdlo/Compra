@@ -508,15 +508,15 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .seg .tb-lente .gota,.prio-fila .tb-lente .gota{background:radial-gradient(120% 90% at 50% -20%,rgba(255,255,255,.3),rgba(255,255,255,0) 60%),color-mix(in srgb,var(--c) 24%,transparent)}
 
 /* Botón de añadir */
-#addBtn{position:relative;padding:0;transition:transform .35s cubic-bezier(.3,1.7,.5,1),box-shadow .3s}
-#addBtn::before{content:"";position:absolute;inset:-1px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),#30d158;opacity:0;transition:opacity .35s}
-#addBtn svg{position:absolute;inset:0;margin:auto;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#addBtn .mas{transition:transform .35s,opacity .2s}
-#addBtn .visto{stroke:#052e12;stroke-width:3;stroke-dasharray:22;stroke-dashoffset:22;opacity:0}
-#addBtn.hecho{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 24px rgba(48,209,88,.5)}
-#addBtn.hecho::before{opacity:1;transition-duration:.12s}
-#addBtn.hecho .mas{transform:rotate(90deg) scale(.4);opacity:0}
-#addBtn.hecho .visto{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .32s .12s ease-out}
+.btn-mas{position:relative;padding:0;transition:transform .35s cubic-bezier(.3,1.7,.5,1),box-shadow .3s}
+.btn-mas::before{content:"";position:absolute;inset:-1px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),#30d158;opacity:0;transition:opacity .35s}
+.btn-mas svg{position:absolute;inset:0;margin:auto;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.btn-mas .mas{transition:transform .35s,opacity .2s}
+.btn-mas .visto{stroke:#052e12;stroke-width:3;stroke-dasharray:22;stroke-dashoffset:22;opacity:0}
+.btn-mas.hecho{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 24px rgba(48,209,88,.5)}
+.btn-mas.hecho::before{opacity:1;transition-duration:.12s}
+.btn-mas.hecho .mas{transform:rotate(90deg) scale(.4);opacity:0}
+.btn-mas.hecho .visto{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .32s .12s ease-out}
 .onda{position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none}
 .onda div{position:absolute;border-radius:50%;will-change:transform,opacity;background:radial-gradient(closest-side,transparent 52%,rgba(0,150,70,.28) 64%,rgba(53,186,0,.5) 76%,rgba(140,235,90,.62) 86%,rgba(196,255,120,.7) 93%,rgba(196,255,120,0) 100%)}
 
@@ -554,16 +554,10 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .li-flag{display:grid;color:#ff9500}
 .li-flag svg{width:20px;height:20px;fill:currentColor}
 .li .menu-btn{width:40px;height:40px}
-.li-quien{display:flex;align-items:center;gap:6px;margin:0 4px 14px;font-size:14px;font-weight:600;color:var(--muted)}
+.li-quien{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;font-weight:600;color:var(--muted)}
+#tuDetalle .plato-cab{gap:8px;margin-bottom:12px}
+#tuDetalle .volver{white-space:nowrap}
 .li-quien svg{width:17px;height:17px}
-.li-cosa{display:grid;grid-template-columns:28px minmax(0,1fr) auto 32px;align-items:center;gap:10px;padding:7px 8px 7px 12px;min-height:50px;border-top:1px solid var(--line)}
-.li-cosa:first-child{border-top:0}
-.li-cosa .txt{display:flex;align-items:center;gap:9px;min-height:36px;padding:0;border:0;background:none;color:inherit;font-size:16px;text-align:left;overflow-wrap:anywhere}
-.li-cosa .hist-dib,.li-cosa .hist-dib svg{width:28px;height:28px;font-size:21px;flex:none}
-.li-cosa.hecha .txt{color:var(--muted);text-decoration:line-through}
-.li-cosa.hecha .hist-dib{opacity:.45}
-.li-cosa.hecha .check{background:var(--ac);border-color:var(--ac)}
-.li-cosa .iq{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
 .lm-seg button{flex:1;padding:11px 6px}
 .lm-seg + .pasar-sub{margin:10px 4px 0;min-height:40px}
 .cp-lista{margin:0 0 14px;padding:0;list-style:none}
@@ -607,7 +601,7 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 </div>
 <div class="add">
   <input type="text" id="txt" placeholder="Añadir producto…" autocomplete="off" enterkeyhint="done">
-  <button class="btn" id="addBtn" aria-label="Añadir"><svg class="mas" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="visto" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.7 4.7L19 7.5"/></svg></button>
+  <button class="btn btn-mas" id="addBtn" aria-label="Añadir"><svg class="mas" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="visto" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.7 4.7L19 7.5"/></svg></button>
 </div>
 <div class="prio-fila">
   <button class="prio-btn ya" id="prioYa" type="button" aria-pressed="false">⚡ Comprar ya</button>
@@ -688,15 +682,18 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
     <div id="tuItems"></div>
   </div>
   <div id="tuDetalle" hidden>
-    <div class="plato-cab"><button class="volver" id="liVolver">‹ Mis listas</button><button class="editar-btn" id="liEditar">Editar</button></div>
-    <div class="plato-titulo" id="liNombre"></div>
-    <div class="li-quien" id="liQuien"></div>
+    <div class="plato-cab"><button class="volver" id="liVolver">‹ Mis listas</button><div class="li-quien" id="liQuien"></div><button class="editar-btn" id="liEditar">Editar</button></div>
     <div class="estado-sem" id="liEstado"></div>
     <div class="add">
-      <input type="text" id="liTxt" placeholder="Añadir a la lista…" autocomplete="off" enterkeyhint="done">
-      <button class="btn" id="liAdd" aria-label="Añadir a la lista">+</button>
+      <input type="text" id="liTxt" placeholder="Añadir producto…" autocomplete="off" enterkeyhint="done">
+      <button class="btn btn-mas" id="liAdd" aria-label="Añadir"><svg class="mas" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="visto" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.7 4.7L19 7.5"/></svg></button>
     </div>
-    <div id="liCosas" class="ing-lista"></div>
+    <div class="fila-cant">
+      <div class="cant-fila" id="liCantBox"></div>
+      <button class="recent-head" id="liRecHead">Comprado recientemente</button>
+    </div>
+    <div class="recent"><div id="liRecList" hidden></div></div>
+    <div id="liCosas"></div>
     <div class="status" id="liVacia" hidden>La lista está vacía. ¡Añade algo arriba!</div>
   </div>
 </section>
@@ -769,8 +766,8 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
     <div id="edSuperBox" hidden>
       <div class="etq">Supermercado</div>
       <div class="supers" id="edSuper"></div>
-      <div class="etq">Prioridad</div>
-      <div class="seg urge-seg"><button type="button" id="edPrioYa">Comprar ya</button><button type="button" id="edPrioNormal">Normal</button><button type="button" id="edPrioNo">No urge</button></div>
+      <div id="edPrioBox"><div class="etq">Prioridad</div>
+      <div class="seg urge-seg"><button type="button" id="edPrioYa">Comprar ya</button><button type="button" id="edPrioNormal">Normal</button><button type="button" id="edPrioNo">No urge</button></div></div>
     </div>
     <div class="modal-botones">
       <button id="edCancelar">Cancelar</button>
@@ -1371,11 +1368,11 @@ $("edPrioYa").onclick = () => { edPrio = "ya"; pintarEdPrio(); };
 $("edPrioNormal").onclick = () => { edPrio = ""; pintarEdPrio(); };
 $("edPrioNo").onclick = () => { edPrio = "no"; pintarEdPrio(); };
 const prioDe = (it) => it.prio === "ya" || it.prio === "no" ? it.prio : it.nourge ? "no" : "";
-function abrirEditor(titulo, nombre, qty, unit, alGuardar, superActual, prioActual) {
+function abrirEditor(titulo, nombre, qty, unit, alGuardar, superActual, prioActual, sinPrio) {
   $("edTitulo").textContent = titulo; $("edNombre").value = nombre;
   edSuper = superActual === undefined ? null : (superActual || "");
   edPrio = prioActual || ""; pintarEdPrio();
-  $("edSuperBox").hidden = edSuper === null;
+  $("edSuperBox").hidden = edSuper === null; $("edPrioBox").hidden = !!sinPrio;
   if (edSuper !== null) pintarSupers();
   edCant.poner(qty, unit); edAlGuardar = alGuardar; $("edModal").hidden = false;
 }
@@ -1446,9 +1443,10 @@ function anotacion(it) {
   return s;
 }
 
-function render() {
-  const box = $("list"); box.innerHTML = "";
-  const pendientes = items.filter((i) => !i.done);
+// Cuadros por familias. Los usan la lista principal y las listas de "Tú".
+// acc: { marcar(it), borrar(it), editar(it) }. Devuelve si había algo que pintar.
+function pintarCuadros(box, pendientes, acc) {
+  box.innerHTML = "";
   let any = false;
   CATS.forEach((c) => {
     const group = pendientes.filter((i) => (CATS.includes(i.cat) ? i.cat : "Otros") === c);
@@ -1463,11 +1461,11 @@ function render() {
       d.className = "item cuadro" + (pr === "ya" ? " ya" : pr === "no" ? " nourge" : "");
       const ck = document.createElement("button"); ck.className = "check";
       ck.setAttribute("aria-label", "Marcar como comprado");
-      ck.onclick = () => marcar(it);
+      ck.onclick = () => acc.marcar(it);
       const x = document.createElement("button"); x.className = "del"; x.textContent = "✕"; x.setAttribute("aria-label", "Borrar");
-      x.onclick = () => save(() => deleteDoc(doc(db, "compra", it.id)));
+      x.onclick = () => acc.borrar(it);
       const cuerpo = document.createElement("button"); cuerpo.className = "cuerpo"; cuerpo.setAttribute("aria-label", "Editar " + it.name);
-      cuerpo.onclick = () => editarProducto(it);
+      cuerpo.onclick = () => acc.editar(it);
       const ic = document.createElement("span"); ic.className = "dibujo"; const dib = dibujoDe(it.name, it.cat);
       if (dib.startsWith("<svg")) ic.innerHTML = dib; else ic.textContent = dib; // los SVG son nuestros, no del usuario
       const n = document.createElement("span"); n.className = "cnombre"; n.textContent = it.name;
@@ -1480,6 +1478,13 @@ function render() {
       rejilla.appendChild(d);
     });
   });
+  return any;
+}
+
+function render() {
+  const any = pintarCuadros($("list"), items.filter((i) => !i.done), {
+    marcar, editar: editarProducto, borrar: (it) => save(() => deleteDoc(doc(db, "compra", it.id)))
+  });
   $("status").textContent = any ? "" : "La lista está vacía. ¡Añade algo arriba!";
   renderRecientes();
 }
@@ -1487,10 +1492,21 @@ function render() {
 function renderRecientes() {
   const hechos = items.filter((i) => i.done).sort((a, b) => fechaUso(b) - fechaUso(a)).slice(0, MAX_RECIENTES);
   $("recentHead").textContent = "Comprado recientemente";
-  $("recentHead").classList.toggle("open", recentOpen);
-  $("recentHead").setAttribute("aria-expanded", recentOpen ? "true" : "false");
-  const rl = $("recentList"); rl.innerHTML = ""; rl.hidden = !recentOpen;
-  if (!recentOpen) return;
+  pintarRecientes($("recentHead"), $("recentList"), hechos, recentOpen, {
+    volver: (it) => {
+      // Si se marcó como comprado hace nada (por error), se quita también del historial
+      if (it.doneAt && Date.now() - it.doneAt < 10 * 60 * 1000) save(() => deleteDoc(doc(db, "historial", it.id + "_" + it.doneAt)));
+      save(() => updateDoc(doc(db, "compra", it.id), { done: false, by: usuario, t: Date.now() }));
+    },
+    borrar: (it) => save(() => deleteDoc(doc(db, "compra", it.id)))
+  });
+}
+// acc: { volver(it), borrar(it) }
+function pintarRecientes(cabeza, rl, hechos, abierto, acc) {
+  cabeza.classList.toggle("open", abierto);
+  cabeza.setAttribute("aria-expanded", abierto ? "true" : "false");
+  rl.innerHTML = ""; rl.hidden = !abierto;
+  if (!abierto) return;
   if (!hechos.length) {
     const m = document.createElement("div"); m.className = "hint";
     m.textContent = "Aquí aparecerán los productos que vayas marcando como comprados.";
@@ -1498,16 +1514,11 @@ function renderRecientes() {
   }
   hechos.forEach((it) => {
     const d = document.createElement("div"); d.className = "item";
-    const n = crearNombre(it);
     const b = document.createElement("button"); b.className = "back"; b.textContent = "+"; b.setAttribute("aria-label", "Volver a la lista");
-    b.onclick = () => {
-      // Si se marcó como comprado hace nada (por error), se quita también del historial
-      if (it.doneAt && Date.now() - it.doneAt < 10 * 60 * 1000) save(() => deleteDoc(doc(db, "historial", it.id + "_" + it.doneAt)));
-      save(() => updateDoc(doc(db, "compra", it.id), { done: false, by: usuario, t: Date.now() }));
-    };
+    b.onclick = () => acc.volver(it);
     const x = document.createElement("button"); x.className = "del"; x.textContent = "✕"; x.setAttribute("aria-label", "Borrar del todo");
-    x.onclick = () => save(() => deleteDoc(doc(db, "compra", it.id)));
-    const partes = [n];
+    x.onclick = () => acc.borrar(it);
+    const partes = [crearNombre(it)];
     if (it.store && LOGOS[it.store]) { const l = document.createElement("span"); l.className = "logo"; l.innerHTML = LOGOS[it.store]; partes.push(l); }
     partes.push(b, x);
     d.append(...partes); rl.appendChild(d);
@@ -1797,7 +1808,7 @@ function pintarSemana() {
 
 // ---------- Nuestros platos favoritos ----------
 // ---------- Pestaña "Tú": listas personalizadas ----------
-// Colección "listas": { name, de (dueño: "alex"/"ana"), priv, flag, t, its: { id: { name, qty, unit, done, t } } }
+// Colección "listas": { name, de (dueño: "alex"/"ana"), priv, flag, t, its: { id: { name, qty, unit, store, by, t, done, doneAt } } }
 // Las cosas van en un mapa, y no en una lista, para que los dos móviles puedan cambiar cosas distintas a la vez.
 const listasCol = collection(db, "listas");
 let listas = [];
@@ -1850,7 +1861,7 @@ function renderListas() {
     txt.append(el("span", "li-nom", l.name), el("span", "li-sub", quienVe(l) + " · " + (!cosas.length ? "vacía" : faltan ? faltan + (faltan === 1 ? " pendiente" : " pendientes") : "todo hecho")));
     b.append(ico, txt);
     if (l.flag) { const f = el("span", "li-flag"); f.innerHTML = ICO_FLAG; f.setAttribute("role", "img"); f.setAttribute("aria-label", "Con indicador"); b.appendChild(f); }
-    b.onclick = () => { listaAbierta = l.id; renderListas(); window.scrollTo(0, 0); };
+    b.onclick = () => { listaAbierta = l.id; liRecAbierto = false; renderListas(); window.scrollTo(0, 0); };
     const m = el("button", "menu-btn"); m.innerHTML = ICO_PUNTOS;
     m.setAttribute("aria-label", "Opciones de " + l.name); m.setAttribute("aria-haspopup", "menu"); m.setAttribute("aria-expanded", "false");
     m.onclick = (e) => {
@@ -1859,37 +1870,40 @@ function renderListas() {
     };
     fila.append(b, m); cont.appendChild(fila);
   });
-  if (abierta) pintarLista(abierta);
+  if (abierta) pintarLista(abierta); else if (vista === "tu") $("titulo").textContent = "Tú";
 }
 
+let liRecAbierto = false;
+const liCant = crearCantidad();
+$("liCantBox").appendChild(liCant.el);
 function pintarLista(l) {
-  $("liNombre").textContent = l.name;
+  if (vista === "tu") $("titulo").textContent = l.name;
   $("liQuien").innerHTML = l.priv ? ICO_PRIV : ICO_COMP; $("liQuien").append(quienVe(l));
-  const cosas = cosasDe(l), cont = $("liCosas"); cont.innerHTML = "";
-  $("liVacia").hidden = !!cosas.length;
-  cosas.forEach((x) => {
-    const d = el("div", "li-cosa" + (x.done ? " hecha" : ""));
-    const ck = el("button", "check", x.done ? "✓" : ""); ck.setAttribute("aria-label", (x.done ? "Desmarcar " : "Marcar ") + x.name);
-    ck.onclick = () => cambiarLista(l.id, { ["its." + x.id + ".done"]: !x.done });
-    const txt = el("button", "txt"); txt.setAttribute("aria-label", "Editar " + x.name);
-    // Solo lleva dibujo lo que la app reconoce: una lista puede ser de cualquier cosa
-    const cat = adivinarCategoria(x.name);
-    if (cat !== "Otros" || dibujoDe(x.name, cat) !== DIBUJO_CAT.Otros) txt.append(dibujoHist(x.name, cat));
-    txt.append(el("span", "", x.name));
-    txt.onclick = () => abrirEditor("Editar", x.name, x.qty, x.unit, (nombre, qty, unit) => {
-      const c = "its." + x.id + "."; cambiarLista(l.id, { [c + "name"]: nombre, [c + "qty"]: qty || null, [c + "unit"]: qty ? unit : null });
-    });
-    const q = el("span", "iq", x.qty ? formatoCant(x.qty, x.unit) : "");
-    const b = el("button", "del", "✕"); b.setAttribute("aria-label", "Quitar " + x.name);
-    b.onclick = () => cambiarLista(l.id, { ["its." + x.id]: deleteField() });
-    d.append(ck, txt, q, b); cont.appendChild(d);
+  const cosas = cosasDe(l).map((x) => ({ ...x, cat: adivinarCategoria(x.name) }));
+  const cambiar = (x, datos) => cambiarLista(l.id, Object.fromEntries(Object.entries(datos).map(([k, v]) => ["its." + x.id + "." + k, v])));
+  const borrar = (x) => cambiarLista(l.id, { ["its." + x.id]: deleteField() });
+  const hay = pintarCuadros($("liCosas"), cosas.filter((x) => !x.done), {
+    marcar: (x) => cambiar(x, { done: true, doneAt: Date.now() }), borrar,
+    editar: (x) => abrirEditor("Editar producto", x.name, x.qty, x.unit, (name, qty, unit, store) => cambiar(x, { name, qty: qty || null, unit: qty ? unit : null, store: store || "" }), x.store || "", "", true)
+  });
+  $("liVacia").hidden = hay;
+  pintarRecientes($("liRecHead"), $("liRecList"), cosas.filter((x) => x.done).sort((a, b) => fechaUso(b) - fechaUso(a)), liRecAbierto, {
+    volver: (x) => cambiar(x, { done: false, by: usuario, t: Date.now() }), borrar
   });
 }
+$("liRecHead").onclick = () => { liRecAbierto = !liRecAbierto; renderListas(); };
 function anadirALista() {
-  let v = $("liTxt").value.trim(); if (!v || !listaAbierta) return;
-  const c = extraerCantidad(v); if (c) v = c.nombre;
-  $("liTxt").value = "";
-  cambiarLista(listaAbierta, { ["its." + nuevoId("c")]: { name: v, qty: c ? c.qty : null, unit: c ? c.unit : null, done: false, t: Date.now() } });
+  const l = listaDe(listaAbierta); let v = $("liTxt").value.trim(); if (!v || !l) return;
+  let { qty, unit } = liCant.valor();
+  if (!qty) { const c = extraerCantidad(v); if (c) { v = c.nombre; qty = c.qty; unit = c.unit; } }
+  $("liTxt").value = ""; liCant.limpiar();
+  celebrarAnadido($("liAdd"));
+  // Si ya se había comprado, vuelve en lugar de duplicarse
+  const previo = cosasDe(l).find((x) => x.done && normalizar(x.name) === normalizar(v));
+  if (previo) {
+    const c = "its." + previo.id + ".";
+    cambiarLista(l.id, { [c + "done"]: false, [c + "by"]: usuario, [c + "t"]: Date.now(), ...(qty ? { [c + "qty"]: qty, [c + "unit"]: unit } : {}) });
+  } else cambiarLista(l.id, { ["its." + nuevoId("c")]: { name: v, qty: qty || null, unit: qty ? unit : null, by: usuario, done: false, t: Date.now() } });
 }
 $("liAdd").onclick = anadirALista;
 $("liTxt").addEventListener("keydown", (e) => { if (e.key === "Enter") anadirALista(); });
@@ -1919,7 +1933,7 @@ function aceptarLm() {
   if (lmLista) cambiarLista(lmLista.id, lmLista.de === normalizar(usuario) ? { name, priv: lmPriv } : { name });
   else {
     const id = nuevoId("l"), datos = { name, de: normalizar(usuario), priv: lmPriv, flag: false, t: Date.now(), its: {} };
-    listas = [{ ...datos, id }, ...listas]; listaAbierta = id; renderListas(); window.scrollTo(0, 0);
+    listas = [{ ...datos, id }, ...listas]; listaAbierta = id; liRecAbierto = false; renderListas(); window.scrollTo(0, 0);
     setDoc(doc(db, "listas", id), datos).catch((e) => { listas = listas.filter((l) => l.id !== id); falloListas(e); }); // no se guardó: fuera
   }
   cerrarLm();
@@ -2611,12 +2625,8 @@ $("histModal").onclick = (e) => { if (e.target === $("histModal")) cerrarHistori
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 42, f: "30 dic 2026", c: [
-  "Nueva pestaña «Tú» con tu foto: crea tus propias listas, privadas o compartidas.",
-  "Cada lista tiene un botón de tres puntos para duplicarla, marcarla con un indicador o eliminarla.",
-  "«Lista» pasa a llamarse «Lista principal».",
-  "La foto de arriba desaparece: cambiar foto y cerrar sesión están ahora en los tres puntos.",
-  "Exportar e importar una copia de seguridad, también en los tres puntos."
+const VER = { a: "26", m: "12", n: 43, f: "30 dic 2026", c: [
+  "Tus listas de «Tú» se ven igual que la lista principal: cuadros con dibujo, por familias, con cantidad, supermercado y «Comprado recientemente»."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
@@ -2726,7 +2736,7 @@ function iniciarFotos() {
   onSnapshot(usuariosCol, (snap) => {
     fotos = {};
     snap.docs.forEach((d) => { const f = d.data().foto; if (f) fotos[d.id] = f; });
-    pintarUsuario(); render();
+    pintarUsuario(); render(); renderListas();
   }, () => {});
 }
 function pintarUsuario() {
@@ -2740,7 +2750,7 @@ function pintarUsuario() {
 function guardarFoto(f) {
   const k = claveUsuario(); if (!k) return;
   if (f) fotos[k] = f; else delete fotos[k];
-  pintarUsuario(); render();
+  pintarUsuario(); render(); renderListas();
   setDoc(doc(db, "usuarios", k), { foto: f || "", ft: Date.now() })
     .then(() => pintarNube("Guardado en la nube", true))
     .catch(() => pintarNube("Error al sincronizar", false));
