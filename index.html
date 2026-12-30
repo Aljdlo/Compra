@@ -27,18 +27,14 @@ html{background:var(--bg)}
 body{margin:0;background:transparent;color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;max-width:560px;margin-inline:auto;padding:0 16px calc(110px + env(safe-area-inset-bottom));min-height:100vh}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 34% at 12% 0%,var(--glow1),transparent 72%),radial-gradient(50% 30% at 98% 22%,rgba(232,184,74,.18),transparent 72%),radial-gradient(70% 38% at 25% 100%,rgba(241,177,178,.18),transparent 72%)}
 button{font:inherit;cursor:pointer;color:inherit}
-.glass,.login-box,.ver-fila,.dia,.modal,.tabbar,.menu{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--glass-b);box-shadow:var(--hi),var(--sh)}
+.glass,.login-box,.ver-fila,.dia,.modal,.menu{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--glass-b);box-shadow:var(--hi),var(--sh)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--card);--glass-top:var(--bg);--glass-in:var(--bg);--glass-b:var(--line)}}
 
 /* ===== Cabecera ===== */
 .top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:12px;margin:0 -16px 14px;padding:calc(22px + env(safe-area-inset-top)) 16px 10px;background:var(--glass-top);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 1px 0 var(--glass-b)}
 .menu-btn{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;padding:0;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--hi),var(--sh)}
-.menu-btn{overflow:hidden;padding:0 !important}
-.menu-btn img{width:100%;height:100%;display:block;object-fit:cover;transform:scale(1.12)}
-.menu-btn{background:linear-gradient(145deg,#661624,#2e0a11);border-color:rgba(255,255,255,.18);--logo1:#f1b1b2;--logo2:#efbb4c}
 .l1{stroke:var(--logo1)}.l2{stroke:var(--logo2)}.l2f{fill:var(--logo2)}
 h1{margin:0;min-width:0;line-height:1.1}
-.top .menu-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.25)}
 h1 small{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:1.2}
 #titulo{display:block;font-size:20px;font-weight:700;line-height:1.2;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
@@ -140,7 +136,6 @@ h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--go
 .tabbar{position:fixed;z-index:25;left:12px;right:12px;bottom:max(12px,calc(env(safe-area-inset-bottom) - 8px));max-width:420px;margin:0 auto;display:flex;gap:4px;padding:6px;border-radius:34px;-webkit-user-select:none;user-select:none}
 .tabbar .drawer-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--muted);font-size:11px;font-weight:600;padding:8px 4px 7px;border-radius:26px}
 .tabbar .drawer-item svg{width:23px;height:23px;display:block}
-.tabbar .drawer-item.on{background:var(--ac-soft);color:var(--ac);box-shadow:var(--hi);font-weight:700}
 
 /* ===== Comida semanal ===== */
 .semana-nav{display:flex;align-items:center;gap:10px;margin:0 0 12px}
@@ -244,15 +239,6 @@ html.snap-mes #modoMes > .semana-nav{scroll-snap-align:start;scroll-margin-top:2
 .modal-botones .pri{background:var(--ac);border-color:var(--ac);color:var(--on-ac);box-shadow:var(--hi)}
 
 /* ===== Usuario ===== */
-.user-btn{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;font-weight:700;font-size:16px;color:var(--text)}
-.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;color:#f8d3d4;background:linear-gradient(145deg,#a5293f,#5a1322);box-shadow:0 0 0 1.5px var(--glass-b)}
-.user-pop{position:absolute;right:12px;top:calc(100% - 4px);z-index:30;background:var(--pop);border:1px solid var(--glass-b);border-radius:16px;padding:6px;min-width:190px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.user-pop button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);font-weight:600;font-size:16px;padding:12px;border-radius:10px}
-.user-pop .rd{color:var(--red)}
-.user-pop .sep{border-top:1px solid var(--line);border-radius:0 0 10px 10px;margin-top:4px}
-.pop-l{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:8px 12px 2px}
-.av{overflow:hidden}
-.av img{width:100%;height:100%;object-fit:cover;display:block}
 .cuadro .anota{display:flex;align-items:center;justify-content:center;gap:4px;font-size:10.5px;line-height:1.2;color:var(--muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cuadro .anota img{width:14px;height:14px;border-radius:50%;object-fit:cover;flex:none}
 .login{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
@@ -290,14 +276,14 @@ html.snap-mes #modoMes > .semana-nav{scroll-snap-align:start;scroll-margin-top:2
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sheen:linear-gradient(150deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 38%,rgba(255,255,255,0) 60%,rgba(255,255,255,.05) 100%);--hi:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.16);--edge:rgba(255,255,255,.22);--tint-sh:0 8px 22px rgba(0,0,0,.35)}}
 :root[data-theme="dark"]{--sheen:linear-gradient(150deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 38%,rgba(255,255,255,0) 60%,rgba(255,255,255,.05) 100%);--hi:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.16);--edge:rgba(255,255,255,.22);--tint-sh:0 8px 22px rgba(0,0,0,.35)}
 /* Superficies de cristal: más desenfoque, más color de fondo y brillo en el borde */
-.glass,.login-box,.ver-fila,.dia,.tabbar,.msem,.item,.saludo,.semana-nav button,.mdia{background-image:var(--sheen);-webkit-backdrop-filter:blur(30px) saturate(200%);backdrop-filter:blur(30px) saturate(200%);border-color:var(--edge)}
+.glass,.login-box,.ver-fila,.dia,.msem,.item,.saludo,.semana-nav button,.mdia{background-image:var(--sheen);-webkit-backdrop-filter:blur(30px) saturate(200%);backdrop-filter:blur(30px) saturate(200%);border-color:var(--edge)}
 .msem.actual,.dia.hoy{background-image:var(--sheen),linear-gradient(135deg,var(--ac-soft),rgba(232,184,74,.10) 85%)}
 .mdia.hoy{background-image:var(--sheen),linear-gradient(135deg,var(--ac-soft),rgba(232,184,74,.10) 85%);border-color:var(--ac)}
 .msem.actual{border-color:var(--ac)}
 .dia.finde,.mdia.finde{background-image:var(--sheen),linear-gradient(135deg,rgba(232,184,74,.18),rgba(232,184,74,.05) 80%)}
 .top{background-image:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0));-webkit-backdrop-filter:blur(30px) saturate(200%);backdrop-filter:blur(30px) saturate(200%);box-shadow:inset 0 -1px 0 var(--edge)}
 /* Menús y ventanas: cristal grueso translúcido */
-.modal,.user-pop,.menu{background:color-mix(in srgb,var(--pop) 72%,transparent);background-image:var(--sheen);-webkit-backdrop-filter:blur(40px) saturate(200%);backdrop-filter:blur(40px) saturate(200%);border:1px solid var(--edge);box-shadow:var(--hi),0 18px 50px rgba(40,8,16,.28)}
+.modal,.menu{background:color-mix(in srgb,var(--pop) 72%,transparent);background-image:var(--sheen);-webkit-backdrop-filter:blur(40px) saturate(200%);backdrop-filter:blur(40px) saturate(200%);border:1px solid var(--edge);box-shadow:var(--hi),0 18px 50px rgba(40,8,16,.28)}
 .modal-bg{background:rgba(30,6,12,.22)}
 /* Botones de cristal tintado */
 .seg button.on,.plus-btn,.hoy-flot,.msem-badge,.modal-botones .pri,.dos-btn.on,.urge-seg button.on{background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0) 55%),color-mix(in srgb,var(--ac) 86%,transparent);color:var(--on-ac);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.08),var(--tint-sh)}
@@ -309,14 +295,13 @@ html.snap-mes #modoMes > .semana-nav{scroll-snap-align:start;scroll-margin-top:2
 .mc{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 .5px rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .mc.comida{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 60%),var(--gold-soft)}
 .mc.cena{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 60%),var(--ac-soft)}
-.tabbar .drawer-item.on{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 60%),var(--ac-soft);box-shadow:var(--hi)}
 /* Toque: se hunde un poco, como en iOS */
 button{transition:transform .18s cubic-bezier(.3,1.4,.5,1),filter .18s}
 button:active{transform:scale(.96)}
 .mdia:active{transform:scale(.98)}
 /* Fondo con algo más de color para que el cristal lo refracte */
 body::after{background:radial-gradient(60% 34% at 12% 0%,var(--glow1),transparent 72%),radial-gradient(50% 30% at 98% 22%,rgba(232,184,74,.22),transparent 72%),radial-gradient(70% 38% at 25% 100%,rgba(241,177,178,.24),transparent 72%),radial-gradient(45% 28% at 85% 70%,rgba(176,58,82,.10),transparent 72%)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.modal,.user-pop,.menu{background:var(--pop)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.modal,.menu{background:var(--pop)}}
 /* Días que ya han pasado: tono gris */
 .mdia.pasado{background-image:linear-gradient(rgba(128,128,132,.16),rgba(128,128,132,.16)),var(--sheen);border-color:rgba(150,150,155,.35);filter:saturate(.35)}
 .mdia.pasado .mnum small,.mdia.pasado .mnum b{color:var(--muted)}
@@ -324,7 +309,6 @@ body::after{background:radial-gradient(60% 34% at 12% 0%,var(--glow1),transparen
 
 /* Historial de compras */
 button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.user-pop.izq{left:12px;right:auto}
 .hist{max-height:94vh}
 .hist-anios{display:flex;gap:8px;overflow-x:auto;margin:10px 0 6px;padding-bottom:2px}
 .hist-anios button{flex:none;padding:8px 16px;border-radius:999px;border:1px solid var(--glass-b);background:var(--glass-in);color:var(--text);font-weight:700;font-size:15px}
@@ -391,9 +375,6 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :root:not([data-theme="light"]) .mc.vacia{opacity:.45;color:#d9bcc1;background:rgba(255,255,255,.05)}
 :root:not([data-theme="light"]) .mc .mq{color:#ffe7a8}
 :root:not([data-theme="light"]) .mc.cena .mq{color:#ffd0d3}
-:root:not([data-theme="light"]) .tabbar{background:rgba(34,9,16,.78);background-image:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,0) 60%);border-color:rgba(255,255,255,.14)}
-:root:not([data-theme="light"]) .tabbar .drawer-item{color:#e9cdd2}
-:root:not([data-theme="light"]) .tabbar .drawer-item.on{color:#fff;background:rgba(241,177,178,.22);background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 60%)}
 :root:not([data-theme="light"]) .dia{background:rgba(30,8,14,.55);background-image:none}
 :root:not([data-theme="light"]) .dia .mc,:root:not([data-theme="light"]) .dia textarea{color:#fff}
 }
@@ -420,9 +401,6 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :root[data-theme="dark"] .mc.vacia{opacity:.45;color:#d9bcc1;background:rgba(255,255,255,.05)}
 :root[data-theme="dark"] .mc .mq{color:#ffe7a8}
 :root[data-theme="dark"] .mc.cena .mq{color:#ffd0d3}
-:root[data-theme="dark"] .tabbar{background:rgba(34,9,16,.78);background-image:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,0) 60%);border-color:rgba(255,255,255,.14)}
-:root[data-theme="dark"] .tabbar .drawer-item{color:#e9cdd2}
-:root[data-theme="dark"] .tabbar .drawer-item.on{color:#fff;background:rgba(241,177,178,.22);background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 60%)}
 :root[data-theme="dark"] .dia{background:rgba(30,8,14,.55);background-image:none}
 :root[data-theme="dark"] .dia .mc,:root[data-theme="dark"] .dia textarea{color:#fff}
 
@@ -492,23 +470,115 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .buscar-fijo .buscar-plato{height:54px;margin:0;border-radius:27px;padding:0 16px;background:color-mix(in srgb,var(--pop) 70%,transparent);background-image:var(--sheen);-webkit-backdrop-filter:blur(30px) saturate(200%);backdrop-filter:blur(30px) saturate(200%);border:1px solid var(--edge,var(--glass-b));box-shadow:var(--hi),0 8px 22px rgba(0,0,0,.18)}
 @media (min-width:480px){.buscar-fijo{left:calc(50% - 224px)}}
 #platosLista{padding-bottom:84px}
+/* ===== Barra y menú Liquid Glass (26.12.00041) ===== */
+:root{--tb-bg:rgba(255,255,255,.50);--tb-bd:rgba(255,255,255,.85);--tb-tx:#7a5a60;--tb-on:#a52f48;--ln-bg:rgba(176,58,82,.13);--ln-up:rgba(255,255,255,.20);--ln-br:rgba(255,255,255,.95);--ln-sh:rgba(74,15,28,.24)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tb-bg:rgba(34,9,16,.70);--tb-bd:rgba(255,255,255,.16);--tb-tx:#e9cdd2;--tb-on:#fff;--ln-bg:rgba(241,177,178,.22);--ln-up:rgba(255,255,255,.07);--ln-br:rgba(255,255,255,.50);--ln-sh:rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--tb-bg:rgba(34,9,16,.70);--tb-bd:rgba(255,255,255,.16);--tb-tx:#e9cdd2;--tb-on:#fff;--ln-bg:rgba(241,177,178,.22);--ln-up:rgba(255,255,255,.07);--ln-br:rgba(255,255,255,.50);--ln-sh:rgba(0,0,0,.45)}
+/* La barra no lleva cristal propio: lo lleva .tb-cristal, para que la gota pueda salirse por los bordes */
+.tabbar{touch-action:none;-webkit-touch-callout:none}
+.tb-cuerpo{position:relative;flex:1;display:flex;min-width:0;margin:-6px;padding:6px}
+.tb-cristal{position:absolute;inset:0;border-radius:34px;background:var(--tb-bg);background-image:var(--sheen);border:1px solid var(--tb-bd);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);box-shadow:var(--hi),var(--sh)}
+.con-gota button{position:relative;z-index:3;opacity:0;transition:none}
+.con-gota button:active{transform:none}
+.con-gota button:focus-visible{opacity:1;color:transparent;background:none;border-color:transparent;box-shadow:none;outline:3px solid var(--ac);outline-offset:-3px}
+.tb-capa{position:absolute;inset:0;pointer-events:none;color:var(--tb-tx)}
+.tb-capa span{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:650;text-align:center}
+.tb-capa svg{width:23px;height:23px;display:block}
+.tb-lente{position:absolute;left:0;top:0;z-index:2;overflow:hidden;pointer-events:none;will-change:transform,width,height}
+.tb-lente .tb-capa{inset:auto;left:0;top:0;color:var(--tb-on)}
+.tb-lente i{position:absolute;inset:0;border-radius:inherit}
+.tb-lente .reposo{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 60%),var(--ln-bg);box-shadow:var(--hi)}
+/* Gota levantada: transparente, con brillo y un leve arcoíris en el canto */
+.tb-lente .gota{background:radial-gradient(120% 90% at 50% -20%,rgba(255,255,255,.28),rgba(255,255,255,0) 60%),var(--ln-up);box-shadow:inset 0 0 0 .75px var(--ln-br),inset 2px 2px 3px -1px var(--ln-br),inset -2px -2px 3px -1px var(--ln-br),inset 5px 0 9px -5px rgba(255,120,150,.55),inset -5px 0 9px -5px rgba(110,170,255,.55),inset 0 -7px 12px -8px rgba(232,184,74,.6)}
+.tb-sombra{position:absolute;left:0;top:0;z-index:1;pointer-events:none;box-shadow:0 8px 22px var(--ln-sh)}
+
+/* Selectores con gota: ud / g / kg y prioridad */
+.seg.con-gota,.prio-fila.con-gota{position:relative;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.prio-fila.con-gota{gap:3px;padding:3px;border-radius:15px;background:var(--glass-in);border:1px solid var(--edge);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);box-shadow:var(--hi)}
+.seg .tb-capa{color:var(--text)}
+.seg .tb-capa span{font-size:15px;font-weight:600}
+.prio-fila .tb-capa{color:var(--muted)}
+.prio-fila .tb-capa span{font-size:14px;font-weight:700}
+.seg .tb-lente,.prio-fila .tb-lente{--c:var(--ac);--t:var(--on-ac)}
+.prio-fila .tb-lente[data-i="0"],.urge-seg .tb-lente[data-i="0"]{--c:var(--red);--t:#fff}
+.prio-fila .tb-lente[data-i="1"],.urge-seg .tb-lente[data-i="2"]{--c:var(--muted);--t:var(--bg)}
+.seg .tb-lente .tb-capa,.prio-fila .tb-lente .tb-capa{color:var(--t);transition:color .15s}
+.seg .tb-lente.arriba .tb-capa,.prio-fila .tb-lente.arriba .tb-capa{color:var(--text)}
+.seg .tb-lente .reposo,.prio-fila .tb-lente .reposo{background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0) 55%),var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.55);transition:background-color .15s}
+.seg .tb-lente .gota,.prio-fila .tb-lente .gota{background:radial-gradient(120% 90% at 50% -20%,rgba(255,255,255,.3),rgba(255,255,255,0) 60%),color-mix(in srgb,var(--c) 24%,transparent)}
+
+/* Botón de añadir */
+#addBtn{position:relative;padding:0;transition:transform .35s cubic-bezier(.3,1.7,.5,1),box-shadow .3s}
+#addBtn::before{content:"";position:absolute;inset:-1px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),#30d158;opacity:0;transition:opacity .35s}
+#addBtn svg{position:absolute;inset:0;margin:auto;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#addBtn .mas{transition:transform .35s,opacity .2s}
+#addBtn .visto{stroke:#052e12;stroke-width:3;stroke-dasharray:22;stroke-dashoffset:22;opacity:0}
+#addBtn.hecho{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 24px rgba(48,209,88,.5)}
+#addBtn.hecho::before{opacity:1;transition-duration:.12s}
+#addBtn.hecho .mas{transform:rotate(90deg) scale(.4);opacity:0}
+#addBtn.hecho .visto{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .32s .12s ease-out}
+.onda{position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none}
+.onda div{position:absolute;border-radius:50%;will-change:transform,opacity;background:radial-gradient(closest-side,transparent 52%,rgba(0,150,70,.28) 64%,rgba(53,186,0,.5) 76%,rgba(140,235,90,.62) 86%,rgba(196,255,120,.7) 93%,rgba(196,255,120,0) 100%)}
+
+.menu-btn{overflow:visible;background:var(--tb-bg);background-image:var(--sheen);border:1px solid var(--tb-bd);color:var(--text);transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+.top .menu-btn,.li .menu-btn{box-shadow:var(--hi),0 4px 14px var(--ln-sh)}
+.top .menu-btn:active,.li .menu-btn:active{transform:scale(1.14)}
+.menu-btn svg,.gm .puntos svg{width:22px;height:22px;display:block}
+.menu-btn.abierto{opacity:0}
+.gm-fondo{position:fixed;inset:0;z-index:39;touch-action:none}
+.gm{position:fixed;z-index:40;overflow:hidden;color:var(--text);background:color-mix(in srgb,var(--pop) 58%,transparent);background-image:var(--sheen);border:1px solid var(--tb-bd);-webkit-backdrop-filter:blur(28px) saturate(200%);backdrop-filter:blur(28px) saturate(200%);box-shadow:var(--hi),inset 5px 0 9px -6px rgba(255,120,150,.4),inset -5px 0 9px -6px rgba(110,170,255,.4),0 16px 44px var(--ln-sh);will-change:left,top,width,height}
+.gm .puntos{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.gm-lista{position:absolute;left:0;top:0;width:max-content;min-width:232px;max-width:calc(100vw - 32px);padding:7px;transform-origin:0 0}
+.gm-lista button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px 16px 10px 12px;border:0;border-radius:20px;background:none;color:inherit;font-size:16px;font-weight:600;text-align:left}
+.gm-lista button:active{background:var(--ln-bg);transform:none}
+.gm-lista button:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+@media (hover:hover){.gm-lista button:hover{background:var(--ln-bg)}}
+.gm-lista svg{width:22px;height:22px;flex:none;color:var(--ac)}
+.gm-lista hr{height:1px;margin:5px 14px;border:0;background:var(--text);opacity:.16}
+.gm-lista .rd,.gm-lista .rd svg{color:var(--red)}
+
+/* ===== Pestaña Tú y listas personalizadas (26.12.00042) ===== */
+.tabbar .drawer-item,.tabbar .tb-capa span{white-space:nowrap;letter-spacing:-.015em}
+@media (max-width:359px){.tabbar .drawer-item,.tabbar .tb-capa span{font-size:9.5px}}
+.tu-av{width:27px;height:27px;margin:-2px 0;padding:1.5px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:12px;font-weight:800;line-height:1;overflow:hidden}
+.tu-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.li-nueva{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:9px 16px 9px 10px;margin:0 0 12px;border-radius:30px;font-size:17px;font-weight:700;color:var(--text);text-align:left;background-image:var(--sheen);border-color:var(--edge)}
+.li-nueva:active{transform:scale(.98)}
+.li-nueva .mas{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:500;line-height:1;padding-bottom:3px;color:#4a1019;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 55%),linear-gradient(145deg,#f3cf6a,#d9a02a);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.li{display:flex;align-items:center;gap:4px;margin-bottom:9px;padding-right:10px;border-radius:22px;background:var(--glass);background-image:var(--sheen);border:1px solid var(--edge);box-shadow:var(--hi),var(--sh)}
+.li-abrir{flex:1;min-width:0;display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:66px;padding:10px 6px 10px 13px;border:0;border-radius:22px;background:none;color:inherit;text-align:left}
+.li-ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--ac-soft);color:var(--ac)}
+.li-ico svg,.li-quien svg{width:21px;height:21px}
+.li-nom{display:block;font-size:16.5px;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
+.li-sub{display:block;font-size:13px;font-weight:500;color:var(--muted)}
+.li-flag{display:grid;color:#ff9500}
+.li-flag svg{width:20px;height:20px;fill:currentColor}
+.li .menu-btn{width:40px;height:40px}
+.li-quien{display:flex;align-items:center;gap:6px;margin:0 4px 14px;font-size:14px;font-weight:600;color:var(--muted)}
+.li-quien svg{width:17px;height:17px}
+.li-cosa{display:grid;grid-template-columns:28px minmax(0,1fr) auto 32px;align-items:center;gap:10px;padding:7px 8px 7px 12px;min-height:50px;border-top:1px solid var(--line)}
+.li-cosa:first-child{border-top:0}
+.li-cosa .txt{display:flex;align-items:center;gap:9px;min-height:36px;padding:0;border:0;background:none;color:inherit;font-size:16px;text-align:left;overflow-wrap:anywhere}
+.li-cosa .hist-dib,.li-cosa .hist-dib svg{width:28px;height:28px;font-size:21px;flex:none}
+.li-cosa.hecha .txt{color:var(--muted);text-decoration:line-through}
+.li-cosa.hecha .hist-dib{opacity:.45}
+.li-cosa.hecha .check{background:var(--ac);border-color:var(--ac)}
+.li-cosa .iq{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.lm-seg button{flex:1;padding:11px 6px}
+.lm-seg + .pasar-sub{margin:10px 4px 0;min-height:40px}
+.cp-lista{margin:0 0 14px;padding:0;list-style:none}
+.cp-lista:empty{display:none}
+.cp-lista li{display:flex;justify-content:space-between;gap:12px;padding:9px 4px;border-top:1px solid var(--line);font-size:15.5px}
+.cp-lista b{color:var(--ac)}
+.modal-botones button:disabled{opacity:.45}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.gm,.tb-cristal,.menu-btn{background:var(--pop)}}
 </style>
 </head>
 <body>
 <header class="top">
-<button class="menu-btn" id="menuBtn" aria-label="Menú" aria-haspopup="true"><img src="icon-192.png?v=5" alt=""></button>
-<div class="user-pop izq" id="menuPop" hidden>
-  <button id="histBtn">🧾 Historial de compras</button>
-</div>
-<h1><span id="titulo">Carro de la compra</span></h1>
+<button class="menu-btn" id="menuBtn" aria-label="Menú" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+<h1><span id="titulo">Lista principal</span></h1>
 <button class="plus-btn" id="plusBtn" hidden aria-label="Escribir las comidas de la semana">+</button>
-<button class="user-btn" id="userBtn" hidden aria-label="Usuario"><span class="av" id="userIni"></span><span id="userName"></span></button>
-<div class="user-pop" id="userPop" hidden>
-  <div class="pop-l">Foto de perfil</div>
-  <button id="fotoBtn">Añadir foto</button>
-  <button id="quitarFotoBtn" class="rd" hidden>Quitar foto</button>
-  <button id="salirBtn" class="rd sep">Cerrar sesión</button>
-</div>
 <input type="file" id="fotoInput" accept="image/*" hidden>
 </header>
 <section id="vista-carro">
@@ -537,7 +607,7 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 </div>
 <div class="add">
   <input type="text" id="txt" placeholder="Añadir producto…" autocomplete="off" enterkeyhint="done">
-  <button class="btn" id="addBtn" aria-label="Añadir">+</button>
+  <button class="btn" id="addBtn" aria-label="Añadir"><svg class="mas" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="visto" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.7 4.7L19 7.5"/></svg></button>
 </div>
 <div class="prio-fila">
   <button class="prio-btn ya" id="prioYa" type="button" aria-pressed="false">⚡ Comprar ya</button>
@@ -610,6 +680,51 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
   </div>
 </section>
 
+<section id="vista-tu" hidden>
+  <div id="tuListas">
+    <button class="li-nueva glass" id="liNueva"><span class="mas" aria-hidden="true">+</span>Añadir lista</button>
+    <div class="estado-sem" id="tuEstado"></div>
+    <h2 id="tuTitulo" hidden>Mis listas</h2>
+    <div id="tuItems"></div>
+  </div>
+  <div id="tuDetalle" hidden>
+    <div class="plato-cab"><button class="volver" id="liVolver">‹ Mis listas</button><button class="editar-btn" id="liEditar">Editar</button></div>
+    <div class="plato-titulo" id="liNombre"></div>
+    <div class="li-quien" id="liQuien"></div>
+    <div class="estado-sem" id="liEstado"></div>
+    <div class="add">
+      <input type="text" id="liTxt" placeholder="Añadir a la lista…" autocomplete="off" enterkeyhint="done">
+      <button class="btn" id="liAdd" aria-label="Añadir a la lista">+</button>
+    </div>
+    <div id="liCosas" class="ing-lista"></div>
+    <div class="status" id="liVacia" hidden>La lista está vacía. ¡Añade algo arriba!</div>
+  </div>
+</section>
+
+<div class="modal-bg" id="listaModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="lmTitulo">
+    <h3 id="lmTitulo">Nueva lista</h3>
+    <div class="etq">Nombre</div>
+    <input type="text" id="lmNombre" placeholder="Nombre de la lista" aria-label="Nombre de la lista" autocomplete="off" enterkeyhint="done">
+    <div id="lmQuienBox">
+      <div class="etq">¿Quién puede verla?</div>
+      <div class="seg lm-seg" id="lmSeg"><button type="button" id="lmPriv">Privada</button><button type="button" id="lmComp">Compartida</button></div>
+      <p class="pasar-sub" id="lmAyuda"></p>
+    </div>
+    <div class="modal-botones"><button id="lmCancelar">Cancelar</button><button class="pri" id="lmOk">Crear</button></div>
+  </div>
+</div>
+<input type="file" id="copiaInput" accept="application/json,.json" hidden>
+<div class="modal-bg" id="copiaModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cpTitulo">
+    <h3 id="cpTitulo"></h3>
+    <p class="pasar-sub" id="cpTexto" role="status"></p>
+    <ul class="cp-lista" id="cpLista"></ul>
+    <div class="seg lm-seg" id="cpSeg" hidden><button type="button" id="cpFalta">Solo lo que falta</button><button type="button" id="cpTodo">Sobrescribir</button></div>
+    <p class="pasar-sub" id="cpAyuda"></p>
+    <div class="modal-botones"><button id="cpCerrar">Cancelar</button><button class="pri" id="cpOk"></button></div>
+  </div>
+</div>
 <div class="modal-bg" id="nuevoPlatoModal" hidden>
   <div class="modal">
     <h3>Nuevo plato</h3>
@@ -674,15 +789,278 @@ button.menu-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
     <button class="login-btn" id="lgBtn">Entrar</button>
   </div>
 </div>
-<nav class="tabbar" aria-label="Secciones">
-  <button class="drawer-item" data-vista="carro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6.6"/></svg>Lista</button>
+<div class="gm-fondo" id="menuFondo" hidden></div>
+<div class="gm" id="menuPop" hidden>
+  <div class="puntos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
+  <div class="gm-lista" role="menu" aria-label="Menú">
+    <button id="histBtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2L3.5 8.3"/><path d="M3.5 3.8v4.5H8"/><path d="M12 7.5V12l3.2 2"/></svg>Historial de compras</button>
+    <hr>
+    <button id="exportarBtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5V3.5M8 7l4-3.7L16 7"/><path d="M7 11H6a2 2 0 0 0-2 2v5.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V13a2 2 0 0 0-2-2h-1"/></svg>Exportar copia de seguridad</button>
+    <button id="importarBtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M8 11l4 3.7L16 11"/><path d="M7 8.5H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1"/></svg>Importar copia de seguridad</button>
+    <hr>
+    <button id="fotoBtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5a2 2 0 0 1 2-2h1.8l1.4-2.2h5.6l1.4 2.2H18a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.6" r="3.3"/></svg><span id="fotoTxt">Añadir foto</span></button>
+    <button id="quitarFotoBtn" role="menuitem" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.8"/><path d="M4.8 20c.8-3.6 3.6-5.4 7.2-5.4s6.4 1.8 7.2 5.4M4 4l16 16"/></svg>Quitar foto</button>
+    <hr>
+    <button id="salirBtn" role="menuitem" class="rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5H7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h7M10.5 12h10M17 8.3l3.7 3.7L17 15.7"/></svg>Cerrar sesión</button>
+  </div>
+</div>
+<div class="gm" id="listaPop" hidden>
+  <div class="puntos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div>
+  <div class="gm-lista" role="menu" aria-label="Opciones de la lista">
+    <button id="liDuplicar" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.8"/><path d="M15.5 8.5V6.3a2.8 2.8 0 0 0-2.8-2.8H6.3a2.8 2.8 0 0 0-2.8 2.8v6.4a2.8 2.8 0 0 0 2.8 2.8h2.2"/></svg>Duplicar</button>
+    <button id="liIndicador" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21V4"/><path d="M5.5 4.5c4-2.6 8 2.4 13 0v9c-5 2.4-9-2.6-13 0"/></svg><span id="liIndTxt">Marcar con indicador</span></button>
+    <hr>
+    <button id="liEliminar" role="menuitem" class="rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6.5V4.8c0-.7.6-1.3 1.3-1.3h2.4c.7 0 1.3.6 1.3 1.3v1.7M6.5 6.5l.8 12c.1 1.1.9 2 2 2h5.4c1.1 0 1.9-.9 2-2l.8-12M10 10.5v6M14 10.5v6"/></svg>Eliminar</button>
+  </div>
+</div>
+<nav class="tabbar" aria-label="Secciones"><div class="tb-cuerpo"><div class="tb-cristal"></div>
+  <button class="drawer-item" data-vista="carro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6.6"/></svg>Lista principal</button>
   <button class="drawer-item" data-vista="semana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Semana</button>
   <button class="drawer-item" data-vista="platos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>Platos</button>
-</nav>
+  <button class="drawer-item" data-vista="tu"><b class="tu-av" id="tuAv"></b>Tú</button>
+</div></nav>
+
+<script>
+// ===== Liquid Glass: barra inferior y menú de tres puntos =====
+(() => {
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  // Muelle: x va hacia "a" con rigidez k y freno c
+  const muelle = (x, k, c) => ({ x, v: 0, a: x, k, c });
+  const paso = (m, dt) => { m.v += ((m.a - m.x) * m.k - m.v * m.c) * dt; m.x += m.v * dt; };
+  const parado = (m, e) => Math.abs(m.a - m.x) < e && Math.abs(m.v) < e * 20;
+  const fijar = (m) => { m.x = m.a; m.v = 0; };
+  // Anima un grupo de muelles hasta que se paran
+  function motor(ms, e, pintar, fin) {
+    let raf = 0, antes = 0;
+    const cuadro = (t) => {
+      let dt = antes ? Math.min((t - antes) / 1000, 1 / 30) : 1 / 60; antes = t;
+      for (; dt > 0; dt -= 1 / 240) ms.forEach((m) => paso(m, Math.min(dt, 1 / 240)));
+      const listo = ms.every((m) => parado(m, e));
+      if (listo) ms.forEach(fijar);
+      pintar();
+      if (listo) { raf = 0; if (fin) fin(); } else raf = requestAnimationFrame(cuadro);
+    };
+    return () => {
+      if (quieto.matches) { ms.forEach(fijar); pintar(); if (fin) fin(); return; }
+      if (!raf) { antes = 0; raf = requestAnimationFrame(cuadro); }
+    };
+  }
+  const entre = (x, a, b) => Math.min(b, Math.max(a, x));
+
+  // ---------- Gota que se desliza entre botones ----------
+  // El botón elegido es el que lleva la clase "on"; la gota lo sigue sola si la app lo cambia.
+  // op: pad (margen), sube (cuánto crece al levantarla), zoom, radio (esquina en reposo)
+  const crear = (clase, padre) => { const d = document.createElement("div"); d.className = clase; d.setAttribute("aria-hidden", "true"); padre.appendChild(d); return d; };
+  function gotear(barra, op) {
+    const cuerpo = op.cuerpo || barra, botones = [...barra.querySelectorAll("button")];
+    barra.classList.add("con-gota");
+    const copia = (padre) => { const c = crear("tb-capa", padre); c.innerHTML = botones.map((b) => "<span>" + b.innerHTML + "</span>").join(""); return c; };
+    const base = copia(cuerpo), sombra = crear("tb-sombra", cuerpo), lente = crear("tb-lente", cuerpo);
+    lente.innerHTML = '<i class="reposo"></i>';
+    const dentro = copia(lente);
+    lente.insertAdjacentHTML("beforeend", '<i class="gota"></i>');
+    const reposo = lente.querySelector(".reposo"), gota = lente.querySelector(".gota");
+    const elegido = () => botones.findIndex((b) => b.classList.contains("on"));
+
+    let W = 0, H = 0, h = 0, pos = [], actual = elegido(), dedo = null, soltadoEn = -1e9, porCodigo = false;
+    const x = muelle(0, 420, 30);     // centro de la gota
+    const alza = muelle(0, 380, 24);  // 0 = apoyada, 1 = levantada
+    const tira = muelle(0, 420, 22);  // estirón de la barra al pasarse de un extremo
+    const hay = muelle(actual < 0 ? 0 : 1, 380, 28); // 0 = ningún botón elegido, sin gota
+    const centro = (i) => pos[i].c, ult = botones.length - 1;
+    // Ancho de la gota según dónde está: pasa poco a poco del de un botón al del siguiente
+    const ancho = (l) => {
+      let i = 0; while (i < ult - 1 && l > pos[i + 1].c) i++;
+      if (!ult) return pos[0].w;
+      const t = entre((l - pos[i].c) / (pos[i + 1].c - pos[i].c), 0, 1);
+      return pos[i].w + (pos[i + 1].w - pos[i].w) * t;
+    };
+    const cercano = (l) => { let m = 0; pos.forEach((p, i) => { if (Math.abs(p.c - l) < Math.abs(pos[m].c - l)) m = i; }); return m; };
+
+    function pintar() {
+      if (!W) return;
+      const l = x.x, up = alza.x, u = entre(up, 0, 1), ve = entre(hay.x, 0, 1), tam = .7 + .3 * hay.x;
+      const veloz = Math.min(Math.abs(x.v) / 2600, .22);   // al correr se alarga y se aplana
+      const lw = (ancho(l) + op.sube * up) * (1 + veloz) * tam, lh = (h + (op.sube + 2) * up) * (1 - veloz * .55) * tam;
+      const lx = l - lw / 2, ly = H / 2 - lh / 2, r = Math.min(op.radio + (lh / 2 - op.radio) * u, lh / 2, lw / 2);
+      for (const el of [lente, sombra]) {
+        el.style.width = lw + "px"; el.style.height = lh + "px"; el.style.borderRadius = r + "px";
+        el.style.transform = `translate(${lx}px,${ly}px)`;
+      }
+      lente.style.opacity = ve; lente.dataset.i = cercano(l); lente.classList.toggle("arriba", u > .4);
+      sombra.style.opacity = u * ve; gota.style.opacity = u; reposo.style.opacity = 1 - u;
+      dentro.style.transformOrigin = `${l}px ${H / 2}px`;
+      dentro.style.transform = `translate(${-lx}px,${-ly}px) scale(${1 + op.zoom * up})`;
+      // Los textos de debajo se recortan donde está la gota, para no verlos dobles
+      const A = `A${r} ${r} 0 0 1 `;
+      base.style.clipPath = ve < .5 ? "none" : `path(evenodd,"M-40-40H${W + 40}V${H + 40}H-40ZM${lx + r} ${ly}H${lx + lw - r}${A}${lx + lw} ${ly + r}V${ly + lh - r}${A}${lx + lw - r} ${ly + lh}H${lx + r}${A}${lx} ${ly + lh - r}V${ly + r}${A}${lx + r} ${ly}Z")`;
+      const s = tira.x;
+      cuerpo.style.transformOrigin = s < 0 ? "100% 50%" : "0 50%";
+      cuerpo.style.transform = Math.abs(s) < .01 ? "" : `scale(${1 + Math.abs(s) / W},${1 - Math.abs(s) / W * .7})`;
+    }
+    const mover = motor([x, alza, tira, hay], .05, pintar);
+
+    function medir() {
+      W = cuerpo.clientWidth; H = cuerpo.clientHeight; h = H - op.pad * 2;
+      if (!W) return; // oculta: se medirá cuando se vea
+      pos = botones.map((b) => ({ c: b.offsetLeft + b.offsetWidth / 2, w: b.offsetWidth }));
+      for (const capa of [base, dentro]) [...capa.children].forEach((s, i) => {
+        const b = botones[i];
+        s.style.cssText = `left:${b.offsetLeft}px;top:${b.offsetTop}px;width:${b.offsetWidth}px;height:${b.offsetHeight}px`;
+      });
+      dentro.style.width = W + "px"; dentro.style.height = H + "px";
+      if (!dedo) { if (actual >= 0) x.a = centro(actual); fijar(x); }
+      pintar();
+    }
+    // La app ha cambiado el botón elegido (o ha quitado la elección)
+    function sincronizar() {
+      actual = elegido();
+      if (dedo) return;
+      hay.a = actual < 0 ? 0 : 1;
+      if (!W) { fijar(hay); return; }
+      if (actual >= 0) { x.a = centro(actual); if (hay.x < .05) fijar(x); }
+      mover();
+    }
+    function seguir(cx) {
+      const p = cx - dedo.izq, min = centro(0), max = centro(ult);
+      const pasa = p < min ? p - min : p > max ? p - max : 0;
+      const goma = Math.sign(pasa) * 46 * (1 - 1 / (Math.abs(pasa) / 90 + 1)); // cada vez cuesta más
+      x.a = entre(p, min, max) + goma * .1;
+      tira.a = goma * .4;
+    }
+    function elegir(i) {
+      actual = i; x.a = centro(i);
+      porCodigo = true; try { botones[i].click(); } finally { porCodigo = false; }
+    }
+    barra.addEventListener("pointerdown", (e) => {
+      if (dedo || !e.isPrimary || e.button || !W) return;
+      dedo = { id: e.pointerId, x0: e.clientX, izq: cuerpo.getBoundingClientRect().left + cuerpo.clientLeft, movido: false };
+      try { barra.setPointerCapture(e.pointerId); } catch (_) {}
+      x.k = 620; x.c = 40; alza.a = 1; seguir(e.clientX);
+      if (hay.x < .05) fijar(x);
+      hay.a = 1; mover();
+    });
+    barra.addEventListener("pointermove", (e) => {
+      if (!dedo || e.pointerId !== dedo.id) return;
+      if (Math.abs(e.clientX - dedo.x0) > 8) dedo.movido = true;
+      if (dedo.movido) { seguir(e.clientX); mover(); }
+    });
+    const soltar = (e, vale) => {
+      if (!dedo || e.pointerId !== dedo.id) return;
+      const i = cercano(x.a), movido = dedo.movido;
+      dedo = null; soltadoEn = performance.now();
+      x.k = 420; x.c = 30; tira.a = 0;
+      if (actual >= 0) x.a = centro(actual); else hay.a = 0;
+      // Un toque rápido también levanta la gota un instante
+      setTimeout(() => { if (!dedo) { alza.a = 0; mover(); } }, movido ? 60 : 150);
+      if (vale && (i !== actual || !movido)) { elegir(i); sincronizar(); }
+      mover();
+    };
+    barra.addEventListener("pointerup", (e) => soltar(e, true));
+    barra.addEventListener("pointercancel", (e) => soltar(e, false));
+    barra.addEventListener("lostpointercapture", (e) => soltar(e, false));
+    // El clic que manda el navegador tras soltar ya está atendido (teclado y VoiceOver sí pasan)
+    barra.addEventListener("click", (e) => {
+      if (!porCodigo && performance.now() - soltadoEn < 500) { e.stopPropagation(); e.preventDefault(); }
+    }, true);
+    barra.addEventListener("contextmenu", (e) => e.preventDefault());
+    const mira = new MutationObserver(sincronizar);
+    botones.forEach((b) => mira.observe(b, { attributes: true, attributeFilter: ["class"] }));
+    // Si cambia el contenido de un botón (la foto de "Tú"), se rehacen las copias que se ven
+    const calca = new MutationObserver(() => { for (const capa of [base, dentro]) [...capa.children].forEach((s, i) => { s.innerHTML = botones[i].innerHTML; }); });
+    botones.forEach((b) => calca.observe(b, { childList: true, subtree: true, characterData: true }));
+    new ResizeObserver(medir).observe(cuerpo);
+    medir();
+  }
+  const navegacion = document.querySelector(".tabbar");
+  gotear(navegacion, { cuerpo: navegacion.querySelector(".tb-cuerpo"), pad: 6, sube: 16, zoom: .16, radio: 99 });
+  gotear(document.querySelector(".prio-fila"), { pad: 3, sube: 10, zoom: .08, radio: 12 });
+  // Para los selectores que crea la app (ud / g / kg y la prioridad al editar)
+  window.gotearSelector = (seg) => gotear(seg, { pad: 3, sube: 10, zoom: .14, radio: 11 });
+
+  // ---------- Botón de añadir: se hincha, se pone verde, dibuja el check y suelta una onda ----------
+  let vuelta = 0;
+  window.celebrarAnadido = (b) => {
+    clearTimeout(vuelta); b.classList.remove("hecho"); void b.offsetWidth; b.classList.add("hecho");
+    vuelta = setTimeout(() => b.classList.remove("hecho"), 1000);
+    if (quieto.matches || !b.animate) return;
+    b.animate([{ transform: "scale(.9)" }, { transform: "scale(1.24,1.16)", offset: .3 }, { transform: "scale(.95,1.02)", offset: .55 }, { transform: "scale(1.04)", offset: .78 }, { transform: "scale(1)" }], { duration: 720, easing: "ease-out" });
+    document.querySelectorAll(".onda").forEach((o) => o.remove());
+    const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    // Radio justo para que el aro salga entero por la esquina más lejana
+    const R = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) / .5;
+    const onda = crear("onda", document.body), aro = crear("", onda);
+    aro.style.cssText = `left:${cx - R}px;top:${cy - R}px;width:${2 * R}px;height:${2 * R}px`;
+    aro.animate([{ transform: "scale(.02)", opacity: .95 }, { opacity: .8, offset: .55 }, { transform: "scale(1)", opacity: 0 }], { duration: 950, delay: 90, easing: "cubic-bezier(.3,.1,.4,1)", fill: "both" }).onfinish = () => onda.remove();
+  };
+
+  // ---------- Menús de tres puntos ----------
+  // El botón cae como una gota y se abre. Si está a la derecha crece hacia la izquierda,
+  // y si no cabe por debajo se abre hacia arriba.
+  const fondo = document.getElementById("menuFondo");
+  function menuCristal(gm) {
+    const lista = gm.querySelector(".gm-lista"), puntos = gm.querySelector(".puntos");
+    const cae = muelle(0, 300, 24), crece = muelle(0, 260, 23);
+    let btn = null, abierto = false, o = null, fw = 0, fh = 0, dcha = false, sube = false;
+    function pintarMenu() {
+      if (!o) return;
+      const c = crece.x, g = Math.max(c, 0);
+      // Al caer, la gota se estira un poco
+      const est = entre(cae.v / 90, -.16, .16) * (1 - entre(c, 0, 1));
+      const an = (o.width + (fw - o.width) * g) * (1 - est), al = (o.height + (fh - o.height) * g) * (1 + est), baja = (o.height + 8) * cae.x;
+      gm.style.left = (dcha ? o.left + o.width - an : o.left) + "px";
+      gm.style.top = (sube ? o.top + o.height - baja - al : o.top + baja) + "px";
+      gm.style.width = an + "px"; gm.style.height = al + "px";
+      gm.style.borderRadius = Math.min(27, al / 2) + "px";
+      puntos.style.opacity = 1 - entre(c * 3, 0, 1);
+      lista.style.opacity = entre((c - .35) / .5, 0, 1);
+      lista.style.transform = `scale(${.75 + .25 * entre(c, 0, 1.06)})`;
+    }
+    const animarMenu = motor([cae, crece], .002, pintarMenu, () => {
+      if (!abierto) { gm.hidden = true; btn.classList.remove("abierto"); }
+    });
+    function abrir(b, teclado) {
+      if (abierto) return;
+      if (btn && btn !== b) { btn.classList.remove("abierto"); gm.hidden = true; }
+      abierto = true; btn = b;
+      if (gm.hidden) {
+        // offsetWidth no cuenta la escala del botón mientras se pulsa
+        const r = btn.getBoundingClientRect(), d = btn.offsetWidth;
+        o = { left: r.left + (r.width - d) / 2, top: r.top + (r.height - d) / 2, width: d, height: d };
+        cae.x = cae.v = crece.x = crece.v = 0;
+        gm.hidden = false; fw = lista.offsetWidth + 2; fh = lista.offsetHeight + 2;
+        dcha = o.left + fw > innerWidth - 12;
+        sube = o.top + o.height + 8 + fh > innerHeight - 20 && o.top - 8 - fh > 0;
+        lista.style.left = dcha ? "auto" : "0"; lista.style.right = dcha ? "0" : "auto";
+        lista.style.top = sube ? "auto" : "0"; lista.style.bottom = sube ? "0" : "auto";
+        lista.style.transformOrigin = (dcha ? "100% " : "0 ") + (sube ? "100%" : "0");
+      }
+      gm.inert = false; fondo.hidden = false;
+      btn.classList.add("abierto"); btn.setAttribute("aria-expanded", "true");
+      cae.a = 1; crece.a = 1; pintarMenu(); animarMenu();
+      if (teclado) lista.querySelector("button").focus();
+    }
+    function cerrar(foco) {
+      if (!abierto) return;
+      abierto = false; fondo.hidden = true; gm.inert = true; btn.setAttribute("aria-expanded", "false");
+      cae.a = 0; crece.a = 0; animarMenu();
+      if (foco) btn.focus();
+    }
+    fondo.addEventListener("click", () => cerrar());
+    lista.addEventListener("click", (e) => { if (e.target.closest("button")) cerrar(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && abierto) cerrar(true); });
+    window.addEventListener("resize", () => cerrar());
+    return abrir;
+  }
+  const abrirMenu = menuCristal(document.getElementById("menuPop"));
+  document.getElementById("menuBtn").addEventListener("click", (e) => abrirMenu(e.currentTarget, e.detail === 0));
+  window.abrirMenuLista = menuCristal(document.getElementById("listaPop"));
+})();
+</script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, getDoc,
+import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, getDoc, query, where, deleteField, writeBatch,
   getDocsFromServer, waitForPendingWrites, disableNetwork, enableNetwork }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut }
@@ -953,6 +1331,7 @@ function crearCantidad() {
   function pintar() { botones.forEach((b, i) => b.classList.toggle("on", UNIDADES[i] === unidad)); }
   pintar();
   cont.append(inp, seg);
+  gotearSelector(seg);
   return {
     el: cont,
     valor() { const q = leerNumero(inp.value); return q ? { qty: q, unit: unidad } : { qty: null, unit: null }; },
@@ -986,6 +1365,7 @@ function pintarSupers() {
 }
 // Prioridad: "ya" = comprar ya, "" = normal, "no" = no urge
 let edPrio = "";
+gotearSelector(document.querySelector(".urge-seg"));
 function pintarEdPrio() { $("edPrioYa").classList.toggle("on", edPrio === "ya"); $("edPrioNormal").classList.toggle("on", edPrio === ""); $("edPrioNo").classList.toggle("on", edPrio === "no"); }
 $("edPrioYa").onclick = () => { edPrio = "ya"; pintarEdPrio(); };
 $("edPrioNormal").onclick = () => { edPrio = ""; pintarEdPrio(); };
@@ -1170,6 +1550,7 @@ function add() {
   let { qty, unit } = cantCarro.valor();
   if (!qty) { const p = extraerCantidad(v); if (p) { v = p.nombre; qty = p.qty; unit = p.unit; } }
   $("txt").value = ""; cantCarro.limpiar();
+  celebrarAnadido($("addBtn"));
   // Si ya estaba en "Recientes", lo recuperamos en vez de duplicarlo
   const previo = items.find((i) => i.done && normalizar(i.name) === normalizar(v));
   if (previo) {
@@ -1196,7 +1577,7 @@ $("recentHead").onclick = () => {
 
 // ---------- Menú lateral y pantallas ----------
 let vista = "carro";
-try { const g = localStorage.getItem("vista"); vista = ["carro", "semana", "platos"].includes(g) ? g : "carro"; } catch (e) {}
+try { const g = localStorage.getItem("vista"); vista = ["carro", "semana", "platos", "tu"].includes(g) ? g : "carro"; } catch (e) {}
 
 function mostrarVista(v) {
   volcarPlatos();
@@ -1205,10 +1586,13 @@ function mostrarVista(v) {
   $("vista-carro").hidden = v !== "carro";
   $("vista-semana").hidden = v !== "semana";
   $("vista-platos").hidden = v !== "platos";
-  $("titulo").textContent = { carro: "Carro de la compra", semana: "Comida semanal", platos: "Nuestros platos favoritos" }[v];
+  $("vista-tu").hidden = v !== "tu";
+  $("titulo").textContent = { carro: "Lista principal", semana: "Comida semanal", platos: "Nuestros platos favoritos", tu: "Tú" }[v];
   document.querySelectorAll(".drawer-item").forEach((b) => b.classList.toggle("on", b.dataset.vista === v));
+  document.querySelectorAll(".drawer-item").forEach((b) => b.dataset.vista === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   if (v === "semana") { if (datosIniciados) ponerModo("mes"); else pintarSemana(); }
   if (v === "platos") { platoAbierto = null; renderPlatos(); }
+  if (v === "tu") { listaAbierta = null; renderListas(); }
   if (typeof modoMesVisible === "function" && datosIniciados) modoMesVisible();
 }
 
@@ -1412,6 +1796,155 @@ function pintarSemana() {
 }
 
 // ---------- Nuestros platos favoritos ----------
+// ---------- Pestaña "Tú": listas personalizadas ----------
+// Colección "listas": { name, de (dueño: "alex"/"ana"), priv, flag, t, its: { id: { name, qty, unit, done, t } } }
+// Las cosas van en un mapa, y no en una lista, para que los dos móviles puedan cambiar cosas distintas a la vez.
+const listasCol = collection(db, "listas");
+let listas = [];
+let listasMias = [], listasComp = [];
+let listaAbierta = null; // id de la lista que se está viendo
+let listaMenu = null;    // id de la lista cuyo menú de tres puntos está abierto
+let errorListas = "";
+const svgLista = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>";
+const ICO_PRIV = svgLista('<rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V7.7a4 4 0 0 1 8 0v2.8"/>');
+const ICO_COMP = svgLista('<circle cx="9" cy="8.5" r="3.4"/><path d="M2.8 19.5c.6-3.3 3-5 6.2-5s5.6 1.7 6.2 5"/><path d="M15.5 5.4a3.4 3.4 0 0 1 0 6.2M17.5 14.800c2 .6 3.3 2.2 3.7 4.7"/>');
+const ICO_FLAG = svgLista('<path d="M5.5 21V4"/><path d="M5.5 4.5c4-2.6 8 2.4 13 0v9c-5 2.4-9-2.6-13 0"/>');
+const ICO_PUNTOS = $("menuBtn").innerHTML;
+const nuevoId = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const otroUsuario = () => normalizar(usuario) === "ana" ? "Alex" : "Ana";
+const listaDe = (id) => listas.find((l) => l.id === id);
+const cosasDe = (l) => Object.entries(l.its || {}).map(([id, x]) => ({ ...x, id })).sort((a, b) => !!a.done - !!b.done || (a.t || 0) - (b.t || 0));
+const quienVe = (l) => l.priv ? "Privada" : "Compartida con " + otroUsuario();
+
+function falloListas(e) {
+  errorListas = e && e.code === "permission-denied"
+    ? "⚠️ Firebase no deja usar las listas. Falta permitir la colección «listas» en las reglas de Firestore."
+    : "⚠️ No se pudo guardar la lista (" + ((e && e.code) || "error") + ").";
+  renderListas();
+}
+function guardarLista(p) { p.then(() => { if (errorListas) { errorListas = ""; renderListas(); } }).catch(falloListas); }
+function cambiarLista(id, datos) { guardarLista(updateDoc(doc(db, "listas", id), datos)); }
+
+// Dos consultas: las mías y las compartidas. Las privadas del otro ni se piden.
+function iniciarListas() {
+  const oir = (campo, valor, poner) => onSnapshot(query(listasCol, where(campo, "==", valor)), (snap) => {
+    poner(snap.docs.map((d) => ({ ...d.data(), id: d.id })));
+    listas = [...new Map([...listasMias, ...listasComp].map((l) => [l.id, l])).values()].sort((a, b) => (b.t || 0) - (a.t || 0));
+    renderListas();
+  }, falloListas);
+  oir("de", normalizar(usuario), (x) => { listasMias = x; });
+  oir("priv", false, (x) => { listasComp = x; });
+}
+
+function renderListas() {
+  const abierta = listaAbierta ? listaDe(listaAbierta) : null;
+  if (!abierta) listaAbierta = null; // la han borrado o ya no es compartida
+  $("tuListas").hidden = !!abierta; $("tuDetalle").hidden = !abierta;
+  [$("tuEstado"), $("liEstado")].forEach((e) => { e.textContent = errorListas; e.className = "estado-sem error"; });
+  $("tuTitulo").hidden = !listas.length;
+  const cont = $("tuItems"); cont.innerHTML = "";
+  listas.forEach((l) => {
+    const cosas = cosasDe(l), faltan = cosas.filter((x) => !x.done).length;
+    const fila = el("div", "li"), b = el("button", "li-abrir"), ico = el("span", "li-ico"), txt = el("span");
+    ico.innerHTML = l.priv ? ICO_PRIV : ICO_COMP;
+    txt.append(el("span", "li-nom", l.name), el("span", "li-sub", quienVe(l) + " · " + (!cosas.length ? "vacía" : faltan ? faltan + (faltan === 1 ? " pendiente" : " pendientes") : "todo hecho")));
+    b.append(ico, txt);
+    if (l.flag) { const f = el("span", "li-flag"); f.innerHTML = ICO_FLAG; f.setAttribute("role", "img"); f.setAttribute("aria-label", "Con indicador"); b.appendChild(f); }
+    b.onclick = () => { listaAbierta = l.id; renderListas(); window.scrollTo(0, 0); };
+    const m = el("button", "menu-btn"); m.innerHTML = ICO_PUNTOS;
+    m.setAttribute("aria-label", "Opciones de " + l.name); m.setAttribute("aria-haspopup", "menu"); m.setAttribute("aria-expanded", "false");
+    m.onclick = (e) => {
+      listaMenu = l.id; $("liIndTxt").textContent = l.flag ? "Quitar indicador" : "Marcar con indicador";
+      abrirMenuLista(m, e.detail === 0);
+    };
+    fila.append(b, m); cont.appendChild(fila);
+  });
+  if (abierta) pintarLista(abierta);
+}
+
+function pintarLista(l) {
+  $("liNombre").textContent = l.name;
+  $("liQuien").innerHTML = l.priv ? ICO_PRIV : ICO_COMP; $("liQuien").append(quienVe(l));
+  const cosas = cosasDe(l), cont = $("liCosas"); cont.innerHTML = "";
+  $("liVacia").hidden = !!cosas.length;
+  cosas.forEach((x) => {
+    const d = el("div", "li-cosa" + (x.done ? " hecha" : ""));
+    const ck = el("button", "check", x.done ? "✓" : ""); ck.setAttribute("aria-label", (x.done ? "Desmarcar " : "Marcar ") + x.name);
+    ck.onclick = () => cambiarLista(l.id, { ["its." + x.id + ".done"]: !x.done });
+    const txt = el("button", "txt"); txt.setAttribute("aria-label", "Editar " + x.name);
+    // Solo lleva dibujo lo que la app reconoce: una lista puede ser de cualquier cosa
+    const cat = adivinarCategoria(x.name);
+    if (cat !== "Otros" || dibujoDe(x.name, cat) !== DIBUJO_CAT.Otros) txt.append(dibujoHist(x.name, cat));
+    txt.append(el("span", "", x.name));
+    txt.onclick = () => abrirEditor("Editar", x.name, x.qty, x.unit, (nombre, qty, unit) => {
+      const c = "its." + x.id + "."; cambiarLista(l.id, { [c + "name"]: nombre, [c + "qty"]: qty || null, [c + "unit"]: qty ? unit : null });
+    });
+    const q = el("span", "iq", x.qty ? formatoCant(x.qty, x.unit) : "");
+    const b = el("button", "del", "✕"); b.setAttribute("aria-label", "Quitar " + x.name);
+    b.onclick = () => cambiarLista(l.id, { ["its." + x.id]: deleteField() });
+    d.append(ck, txt, q, b); cont.appendChild(d);
+  });
+}
+function anadirALista() {
+  let v = $("liTxt").value.trim(); if (!v || !listaAbierta) return;
+  const c = extraerCantidad(v); if (c) v = c.nombre;
+  $("liTxt").value = "";
+  cambiarLista(listaAbierta, { ["its." + nuevoId("c")]: { name: v, qty: c ? c.qty : null, unit: c ? c.unit : null, done: false, t: Date.now() } });
+}
+$("liAdd").onclick = anadirALista;
+$("liTxt").addEventListener("keydown", (e) => { if (e.key === "Enter") anadirALista(); });
+$("liVolver").onclick = () => { listaAbierta = null; renderListas(); };
+
+// Ventana para crear una lista o cambiarla. Al crearla no hay nada elegido: pregunta siempre quién la ve.
+let lmLista = null, lmPriv = null;
+gotearSelector($("lmSeg"));
+function pintarLm() {
+  $("lmPriv").classList.toggle("on", lmPriv === true); $("lmComp").classList.toggle("on", lmPriv === false);
+  $("lmPriv").setAttribute("aria-pressed", lmPriv === true); $("lmComp").setAttribute("aria-pressed", lmPriv === false);
+  $("lmAyuda").textContent = lmPriv === null ? "Elige una opción para poder crear la lista." : lmPriv ? "Solo aparecerá en tu usuario." : otroUsuario() + " también la verá y podrá cambiarla.";
+  $("lmOk").disabled = !$("lmNombre").value.trim() || ((!lmLista || lmLista.de === normalizar(usuario)) && lmPriv === null);
+}
+function abrirLm(l) {
+  lmLista = l; lmPriv = l ? !!l.priv : null;
+  $("lmTitulo").textContent = l ? "Editar lista" : "Nueva lista"; $("lmOk").textContent = l ? "Guardar" : "Crear";
+  $("lmNombre").value = l ? l.name : ""; $("lmComp").textContent = "Compartida con " + otroUsuario();
+  $("lmQuienBox").hidden = !!l && l.de !== normalizar(usuario); // solo quien la creó decide quién la ve
+  pintarLm(); $("listaModal").hidden = false;
+  if (!l) setTimeout(() => $("lmNombre").focus(), 60);
+}
+function cerrarLm() { $("listaModal").hidden = true; }
+function aceptarLm() {
+  if ($("lmOk").disabled) return;
+  const name = $("lmNombre").value.trim();
+  if (lmLista) cambiarLista(lmLista.id, lmLista.de === normalizar(usuario) ? { name, priv: lmPriv } : { name });
+  else {
+    const id = nuevoId("l"), datos = { name, de: normalizar(usuario), priv: lmPriv, flag: false, t: Date.now(), its: {} };
+    listas = [{ ...datos, id }, ...listas]; listaAbierta = id; renderListas(); window.scrollTo(0, 0);
+    setDoc(doc(db, "listas", id), datos).catch((e) => { listas = listas.filter((l) => l.id !== id); falloListas(e); }); // no se guardó: fuera
+  }
+  cerrarLm();
+}
+$("lmPriv").onclick = () => { lmPriv = true; pintarLm(); };
+$("lmComp").onclick = () => { lmPriv = false; pintarLm(); };
+$("lmNombre").addEventListener("input", pintarLm);
+$("lmNombre").addEventListener("keydown", (e) => { if (e.key === "Enter") { if ($("lmOk").disabled) $("lmNombre").blur(); else aceptarLm(); } });
+$("lmOk").onclick = aceptarLm;
+$("lmCancelar").onclick = cerrarLm;
+$("listaModal").onclick = (e) => { if (e.target === $("listaModal")) cerrarLm(); };
+$("liNueva").onclick = () => abrirLm(null);
+$("liEditar").onclick = () => { const l = listaDe(listaAbierta); if (l) abrirLm(l); };
+
+// Menú de tres puntos de cada lista
+$("liDuplicar").onclick = () => {
+  const l = listaDe(listaMenu); if (!l) return;
+  guardarLista(setDoc(doc(db, "listas", nuevoId("l")), { name: l.name + " (copia)", de: normalizar(usuario), priv: !!l.priv, flag: false, t: Date.now(), its: l.its || {} }));
+};
+$("liIndicador").onclick = () => { const l = listaDe(listaMenu); if (l) cambiarLista(l.id, { flag: !l.flag }); };
+$("liEliminar").onclick = () => {
+  const l = listaDe(listaMenu); if (!l) return;
+  if (window.confirm("¿Eliminar la lista «" + l.name + "»?" + (l.priv ? "" : " " + otroUsuario() + " también dejará de verla."))) guardarLista(deleteDoc(doc(db, "listas", l.id)));
+};
+
 const platosCol = collection(db, "platos");
 let platos = [];
 let platoAbierto = null;
@@ -1820,6 +2353,152 @@ function iniciarLista() { onSnapshot(col,
   () => { $("status").textContent = "Error de conexión. Revisa las reglas de Firestore."; }
 ); }
 
+// ---------- Copia de seguridad ----------
+// Un archivo .json con todo lo que ve este usuario. No lleva las fotos de perfil ni las listas privadas del otro.
+const COPIA = [["compra", "Lista principal", "productos"], ["menu", "Comidas", "semanas"], ["platos", "Platos", "platos"], ["historial", "Historial de compras", "compras"], ["listas", "Mis listas", "listas"]];
+let copiaTurno = 0, copiaArchivo = null, copiaDatos = null, copiaModo = "falta", copiaPlanes = null, copiaAccion = null, copiaOcupada = false;
+gotearSelector($("cpSeg"));
+
+async function leerNube() { // { datos: { coleccion: { id: {...} } }, fallos: [colecciones] }
+  volcarPlatos(); volcarPendientes();
+  try { await conLimite(waitForPendingWrites(db), 5000); } catch (e) {}
+  const datos = {}, fallos = [];
+  await Promise.all(COPIA.map(async ([c]) => {
+    try {
+      const refs = c === "listas" ? [query(listasCol, where("de", "==", normalizar(usuario))), query(listasCol, where("priv", "==", false))] : [collection(db, c)];
+      const r = {};
+      for (const s of await Promise.all(refs.map((x) => conLimite(getDocsFromServer(x), 20000)))) s.docs.forEach((d) => { r[d.id] = d.data(); });
+      datos[c] = r;
+    } catch (e) { fallos.push(c); }
+  }));
+  return { datos, fallos };
+}
+const nombresCopia = (cs) => COPIA.filter(([c]) => cs.includes(c)).map((x) => x[1]).join(", ");
+function ventanaCopia(titulo, texto) {
+  $("cpTitulo").textContent = titulo; $("cpTexto").textContent = texto; $("cpAyuda").textContent = "";
+  $("cpLista").innerHTML = ""; $("cpSeg").hidden = true; $("cpOk").hidden = true; $("cpOk").disabled = false;
+  $("cpCerrar").textContent = "Cancelar"; copiaAccion = null; $("copiaModal").hidden = false;
+}
+function contarCopia(cuantos) {
+  const ul = $("cpLista"); ul.innerHTML = "";
+  COPIA.forEach(([c, nombre, que]) => { if (cuantos[c] == null) return; const li = el("li", "", nombre); li.append(el("b", "", cuantos[c] + " " + (cuantos[c] === 1 ? que.replace(/s$/, "") : que))); ul.appendChild(li); });
+}
+const cuantosDe = (d) => Object.fromEntries(Object.entries(d).map(([c, x]) => [c, Array.isArray(x) ? x.length : Object.keys(x).length]));
+function cerrarCopia() { if (copiaOcupada) return; copiaTurno++; $("copiaModal").hidden = true; }
+$("cpCerrar").onclick = cerrarCopia;
+$("copiaModal").onclick = (e) => { if (e.target === $("copiaModal")) cerrarCopia(); };
+$("cpOk").onclick = () => { if (copiaAccion) copiaAccion(); };
+
+// Exportar: primero se prepara y luego se guarda con otro toque (el iPhone solo deja compartir justo al tocar)
+$("exportarBtn").onclick = async () => {
+  const turno = ++copiaTurno;
+  ventanaCopia("Exportar copia", "Preparando la copia…");
+  const { datos, fallos } = await leerNube();
+  if (turno !== copiaTurno) return;
+  if (!Object.keys(datos).length) { $("cpTexto").textContent = "No se pudo leer la nube. Comprueba la conexión e inténtalo de nuevo."; $("cpCerrar").textContent = "Cerrar"; return; }
+  const h = new Date(), dos = (n) => String(n).padStart(2, "0");
+  const nombre = "telmo-copia-" + h.getFullYear() + "-" + dos(h.getMonth() + 1) + "-" + dos(h.getDate()) + ".json";
+  copiaArchivo = new File([JSON.stringify({ app: "telmo", formato: 1, version: verS(), fecha: h.toISOString(), usuario, datos }, null, 1)], nombre, { type: "application/json" });
+  $("cpTexto").textContent = "La copia está lista. Guárdala en Archivos o donde prefieras.";
+  contarCopia(cuantosDe(datos));
+  $("cpAyuda").textContent = (fallos.length ? "⚠️ No se pudo leer y no va en la copia: " + nombresCopia(fallos) + ". " : "") + "No incluye las fotos de perfil ni las listas privadas de " + otroUsuario() + ".";
+  $("cpOk").textContent = "Guardar copia"; $("cpOk").hidden = false; copiaAccion = guardarCopia;
+};
+async function guardarCopia() {
+  const movil = matchMedia("(pointer: coarse)").matches;
+  if (movil && navigator.canShare && navigator.canShare({ files: [copiaArchivo] })) {
+    try { await navigator.share({ files: [copiaArchivo] }); cerrarCopia(); return; }
+    catch (e) { if (e && e.name === "AbortError") return; } // si no deja compartir, se descarga
+  }
+  const a = el("a"); a.href = URL.createObjectURL(copiaArchivo); a.download = copiaArchivo.name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  cerrarCopia();
+}
+
+// Importar: nunca borra nada. Por defecto solo añade lo que falta.
+$("importarBtn").onclick = () => $("copiaInput").click();
+const esObjeto = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+function revisarCopia(j) {
+  if (!esObjeto(j) || j.app !== "telmo" || j.formato !== 1 || !esObjeto(j.datos)) return null;
+  const r = {}, yo = normalizar(usuario);
+  COPIA.forEach(([c]) => {
+    if (!esObjeto(j.datos[c])) return;
+    const buenos = Object.entries(j.datos[c]).filter(([id, d]) => id && id.length < 300 && !/^\.\.?$|\/|^__.*__$/.test(id) && esObjeto(d) && (c === "menu" || typeof d.name === "string") && (c !== "listas" || (typeof d.de === "string" && (d.priv === false || d.de === yo))));
+    if (buenos.length) r[c] = Object.fromEntries(buenos);
+  });
+  return Object.keys(r).length ? r : null;
+}
+// Mismo contenido, aunque los campos vengan en otro orden
+const huella = (x) => JSON.stringify(x, (k, v) => esObjeto(v) ? Object.fromEntries(Object.keys(v).sort().map((c) => [c, v[c]])) : v);
+function planCopia(copia, nube, modo) { // { coleccion: [[id, datos, mezclar]] }
+  const plan = {}, yo = normalizar(usuario);
+  Object.keys(copia).forEach((c) => {
+    if (!nube[c]) return; // no se pudo leer: mejor no tocarla
+    const ya = nube[c], w = plan[c] = [];
+    const enLaLista = new Set(c === "compra" ? Object.values(ya).filter((x) => !x.done).map((x) => normalizar(x.name || "")) : []);
+    Object.entries(copia[c]).forEach(([id0, d]) => {
+      // Una lista del otro que ya no veo puede ser ahora privada: se recupera aparte, sin pisar la suya
+      const id = c === "listas" && d.de !== yo && !ya[id0] ? id0 + "-r" : id0;
+      const hay = ya[id];
+      if (!hay) { if (c !== "compra" || d.done || !enLaLista.has(normalizar(d.name))) w.push([id, d, false]); return; }
+      if (modo === "todo") { if (huella(hay) !== huella(d)) w.push([id, d, false]); return; }
+      if (c !== "menu") return;
+      // De una semana que ya existe solo se rellenan los días que están vacíos
+      const dias = Object.entries(d).filter(([k, v]) => esObjeto(v) && Object.values(v).some(Boolean) && !(esObjeto(hay[k]) && Object.values(hay[k]).some(Boolean)) && !(typeof hay[k] === "string" && hay[k]));
+      if (dias.length) w.push([id, Object.fromEntries(dias), true]);
+    });
+  });
+  return plan;
+}
+$("copiaInput").onchange = async (e) => {
+  const inp = e.target, f = inp.files[0]; inp.value = ""; if (!f) return;
+  const turno = ++copiaTurno;
+  ventanaCopia("Importar copia", "Leyendo la copia…");
+  const mal = (t) => { $("cpTexto").textContent = t; $("cpCerrar").textContent = "Cerrar"; };
+  let j = null; try { j = JSON.parse(await f.text()); } catch (x) {}
+  if (turno !== copiaTurno) return;
+  copiaDatos = revisarCopia(j);
+  if (!copiaDatos) return mal("Este archivo no es una copia de seguridad de Telmo.");
+  const { datos, fallos } = await leerNube();
+  if (turno !== copiaTurno) return;
+  const sin = fallos.filter((c) => copiaDatos[c]); sin.forEach((c) => delete copiaDatos[c]);
+  if (!Object.keys(copiaDatos).length) return mal("No se pudo leer la nube. Comprueba la conexión e inténtalo de nuevo.");
+  copiaPlanes = { falta: planCopia(copiaDatos, datos, "falta"), todo: planCopia(copiaDatos, datos, "todo") };
+  const d = new Date(j.fecha);
+  $("cpTexto").textContent = "Copia" + (isNaN(d) ? "" : " del " + d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })) + (typeof j.usuario === "string" && j.usuario ? ", hecha por " + j.usuario : "") + ". Esto es lo que cambiará:" + (sin.length ? " (No se pudo leer: " + nombresCopia(sin) + ".)" : "");
+  $("cpSeg").hidden = false; copiaModo = "falta"; pintarImportar();
+  $("cpOk").textContent = "Importar"; $("cpOk").hidden = false; copiaAccion = importarCopia;
+};
+function pintarImportar() {
+  $("cpFalta").classList.toggle("on", copiaModo === "falta"); $("cpTodo").classList.toggle("on", copiaModo === "todo");
+  const n = cuantosDe(copiaPlanes[copiaModo]), total = Object.values(n).reduce((a, b) => a + b, 0);
+  contarCopia(n); $("cpOk").disabled = !total;
+  $("cpAyuda").textContent = !total ? "No hay nada que importar: ya lo tienes todo."
+    : copiaModo === "falta" ? "Añade lo que ya no está. Lo que tienes ahora no cambia."
+    : "Lo que haya cambiado vuelve a quedar como en la copia, también para " + otroUsuario() + ". Lo añadido después no se borra. No se puede deshacer.";
+}
+$("cpFalta").onclick = () => { copiaModo = "falta"; pintarImportar(); };
+$("cpTodo").onclick = () => { copiaModo = "todo"; pintarImportar(); };
+async function importarCopia() {
+  copiaOcupada = true; copiaAccion = null; $("cpOk").disabled = true; $("cpSeg").hidden = true; $("cpAyuda").textContent = "";
+  $("cpTexto").textContent = "Importando…";
+  const { datos } = await leerNube(); // por si algo cambió con la ventana abierta
+  const plan = planCopia(copiaDatos, datos, copiaModo), hechos = {}, fallos = Object.keys(copiaDatos).filter((c) => !plan[c]);
+  for (const c of Object.keys(plan)) {
+    hechos[c] = 0;
+    try {
+      for (let i = 0; i < plan[c].length; i += 200) {
+        const grupo = plan[c].slice(i, i + 200), b = writeBatch(db);
+        grupo.forEach(([id, d, mezclar]) => mezclar ? b.set(doc(db, c, id), d, { merge: true }) : b.set(doc(db, c, id), d));
+        await conLimite(b.commit(), 30000); hechos[c] += grupo.length;
+      }
+    } catch (e) { fallos.push(c); }
+  }
+  copiaOcupada = false;
+  $("cpTexto").textContent = fallos.length ? "⚠️ No se pudo confirmar todo: " + nombresCopia(fallos) + ". Comprueba la conexión y vuelve a importar la copia." : "✓ Copia importada.";
+  contarCopia(hechos); $("cpOk").hidden = true; $("cpCerrar").textContent = "Cerrar";
+}
+
 // ---------- Historial de compras ----------
 // Cada vez que se marca algo como comprado se guarda una línea en la colección "historial"
 // (id = producto_fecha, así no se duplica aunque lo escriban los dos móviles).
@@ -1918,7 +2597,6 @@ function pintarHist() {
   });
 }
 function abrirHistorial() {
-  $("menuPop").hidden = true;
   histAnio = new Date().getFullYear();
   $("histCuerpo").innerHTML = '<p class="hist-vacio">Cargando…</p>'; $("histAnios").innerHTML = "";
   $("histModal").hidden = false;
@@ -1927,16 +2605,18 @@ function abrirHistorial() {
     () => { $("histCuerpo").innerHTML = '<p class="hist-vacio">No se pudo leer el historial. Revisa que las reglas de Firestore permitan la colección "historial".</p>'; });
 }
 function cerrarHistorial() { $("histModal").hidden = true; if (histUnsub) { histUnsub(); histUnsub = null; } }
-$("menuBtn").onclick = (e) => { e.stopPropagation(); $("menuPop").hidden = !$("menuPop").hidden; };
-document.addEventListener("click", (e) => { if (!$("menuPop").hidden && !$("menuPop").contains(e.target)) $("menuPop").hidden = true; });
 $("histBtn").onclick = abrirHistorial;
 $("histCerrar").onclick = cerrarHistorial;
 $("histModal").onclick = (e) => { if (e.target === $("histModal")) cerrarHistorial(); };
 
 // ---------- Versión de la app ----------
 // Cada cambio publicado suma 1 a "n". Formato: Año.Mes.00000
-const VER = { a: "26", m: "12", n: 39, f: "26 dic 2026", c: [
-  "Dibujos nuevos: desodorante Ana (roll-on blanco) y desodorante Alex (roll-on verde)."
+const VER = { a: "26", m: "12", n: 42, f: "30 dic 2026", c: [
+  "Nueva pestaña «Tú» con tu foto: crea tus propias listas, privadas o compartidas.",
+  "Cada lista tiene un botón de tres puntos para duplicarla, marcarla con un indicador o eliminarla.",
+  "«Lista» pasa a llamarse «Lista principal».",
+  "La foto de arriba desaparece: cambiar foto y cerrar sesión están ahora en los tres puntos.",
+  "Exportar e importar una copia de seguridad, también en los tres puntos."
 ] };
 const verS = () => VER.a + "." + VER.m + "." + String(VER.n).padStart(5, "0");
 $("verNum").textContent = verS();
@@ -2009,17 +2689,16 @@ const correo = (n) => n.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\
 const nombreDe = (u) => { const n = ((u && u.email) || "").split("@")[0]; return n.charAt(0).toUpperCase() + n.slice(1); };
 function iniciarDatos() {
   if (datosIniciados) return; datosIniciados = true;
-  iniciarLista(); iniciarNube(); iniciarPlatos(); cargarSemana(); iniciarFotos(); ponerModo(modoMenu);
+  iniciarLista(); iniciarNube(); iniciarPlatos(); iniciarListas(); cargarSemana(); iniciarFotos(); ponerModo(modoMenu);
 }
 onAuthStateChanged(auth, (u) => {
   if (u) {
     usuario = nombreDe(u);
     $("login").hidden = true;
-    $("userName").textContent = usuario; pintarUsuario();
-    $("userBtn").hidden = false;
+    pintarUsuario();
     pintarSaludo(); iniciarDatos();
   } else {
-    usuario = ""; $("userBtn").hidden = true; $("userPop").hidden = true;
+    usuario = "";
     $("login").hidden = false; pintarSaludo();
   }
 });
@@ -2039,8 +2718,6 @@ async function entrar() {
 $("lgBtn").onclick = entrar;
 $("lgPass").addEventListener("keydown", (e) => { if (e.key === "Enter") entrar(); });
 $("lgUser").addEventListener("keydown", (e) => { if (e.key === "Enter") $("lgPass").focus(); });
-$("userBtn").onclick = (e) => { e.stopPropagation(); $("userPop").hidden = !$("userPop").hidden; };
-document.addEventListener("click", (e) => { if (!$("userPop").hidden && !$("userPop").contains(e.target)) $("userPop").hidden = true; });
 
 // ---------- Foto de perfil (igual que en Gastos: recorte cuadrado de 256 px) ----------
 const usuariosCol = collection(db, "usuarios");
@@ -2053,11 +2730,11 @@ function iniciarFotos() {
   }, () => {});
 }
 function pintarUsuario() {
-  const f = fotos[claveUsuario()], av = $("userIni");
+  const f = fotos[claveUsuario()], av = $("tuAv");
   av.innerHTML = "";
   if (f) { const im = document.createElement("img"); im.src = f; im.alt = ""; av.appendChild(im); }
   else av.textContent = usuario.charAt(0);
-  $("fotoBtn").textContent = f ? "Cambiar foto" : "Añadir foto";
+  $("fotoTxt").textContent = f ? "Cambiar foto" : "Añadir foto";
   $("quitarFotoBtn").hidden = !f;
 }
 function guardarFoto(f) {
@@ -2068,8 +2745,8 @@ function guardarFoto(f) {
     .then(() => pintarNube("Guardado en la nube", true))
     .catch(() => pintarNube("Error al sincronizar", false));
 }
-$("fotoBtn").onclick = () => { $("userPop").hidden = true; $("fotoInput").click(); };
-$("quitarFotoBtn").onclick = () => { $("userPop").hidden = true; guardarFoto(""); };
+$("fotoBtn").onclick = () => { $("fotoInput").click(); };
+$("quitarFotoBtn").onclick = () => { guardarFoto(""); };
 $("fotoInput").onchange = (e) => {
   const el = e.target, file = el.files[0]; el.value = ""; if (!file) return;
   const r = new FileReader();
@@ -2086,7 +2763,7 @@ $("fotoInput").onchange = (e) => {
   };
   r.readAsDataURL(file);
 };
-$("salirBtn").onclick = () => { $("userPop").hidden = true; signOut(auth).then(() => location.reload()); };
+$("salirBtn").onclick = () => { signOut(auth).then(() => location.reload()); };
 </script>
 <script>
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
